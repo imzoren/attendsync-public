@@ -1,0 +1,957 @@
+/* ============================================
+   SETTINGS MODULE STYLES
+   ============================================ */
+
+/* Settings Toast Notification & Container */
+#settingsNotificationContainer {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    z-index: 1045 !important;
+    pointer-events: none !important;
+    max-width: 400px !important;
+    min-width: 280px !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.settings-notification-toast,
+#settingsNotificationContainer > div,
+.settings-notification {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    padding: 10px 14px !important;
+    border-radius: 8px !important;
+    font-weight: 500 !important;
+    font-size: 0.84rem !important;
+    line-height: 1.4 !important;
+    box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.08), 0 2px 4px -1px rgba(15, 23, 42, 0.03) !important;
+    z-index: 1045 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    min-width: 280px !important;
+    max-width: 400px !important;
+    animation: toastSlideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    transition: opacity 0.2s ease, transform 0.2s ease !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #e2e8f0 !important;
+    border-left: 3.5px solid #10b981 !important;
+    pointer-events: auto !important;
+    margin-bottom: 8px !important;
+}
+
+#settingsNotificationContainer > div,
+.settings-notification {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+}
+
+.settings-notification-toast.toast-success {
+    border-left-color: #10b981 !important;
+}
+
+.settings-notification-toast.toast-error,
+.settings-notification-toast.toast-danger {
+    border-left-color: #ef4444 !important;
+}
+
+.settings-notification-toast.toast-info {
+    border-left-color: #3b82f6 !important;
+}
+
+.settings-notification-toast.toast-warning {
+    border-left-color: #f59e0b !important;
+}
+
+/* Toast Close Button */
+.settings-toast-close,
+#settingsNotificationContainer button,
+.settings-notification button {
+    background: transparent !important;
+    border: none !important;
+    cursor: pointer !important;
+    font-size: 1.15rem !important;
+    padding: 0 4px !important;
+    margin-left: auto !important;
+    opacity: 0.5 !important;
+    color: #64748b !important;
+    line-height: 1 !important;
+    border-radius: 4px !important;
+    transition: opacity 0.15s ease, color 0.15s ease !important;
+    flex-shrink: 0 !important;
+}
+
+.settings-toast-close:hover,
+#settingsNotificationContainer button:hover,
+.settings-notification button:hover {
+    opacity: 1 !important;
+    color: #1e293b !important;
+}
+
+/* Manual Message Modal Backdrop Overlay */
+.telegram-modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1040;
+}
+
+/* ============================================
+   MESSAGES — STUDENT LIST
+   ============================================ */
+
+.student-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    border: 1px solid transparent;
+    position: relative;
+}
+
+.student-item:hover {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    transform: translateX(2px);
+}
+
+.student-item.selected {
+    background: rgba(139, 26, 26, 0.05);
+    border-color: var(--school-maroon, #7A0F14);
+    box-shadow: 0 0 0 2px rgba(139, 26, 26, 0.12);
+    transform: translateX(2px);
+}
+
+.student-item.selected .info .name {
+    color: var(--school-maroon, #7A0F14);
+}
+
+/* Selection indicator */
+.student-item.selected::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    background: var(--school-maroon, #7A0F14);
+    border-radius: 0 2px 2px 0;
+}
+
+.avatar-sm {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.75rem;
+    color: white;
+    flex-shrink: 0;
+}
+
+.student-item .info .name {
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: #0f172a;
+}
+
+.student-item .info .details {
+    font-size: 0.72rem;
+    color: #94a3b8;
+}
+
+/* ============================================
+   MESSAGES — FILTER AREA
+   ============================================ */
+
+.messages-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: #f8fafc;
+    border-radius: 10px;
+    border: 1px solid #e8ecf1;
+    margin-bottom: 16px;
+}
+
+.messages-filters .filter-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.messages-filters .filter-group label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.messages-filters .search-wrapper {
+    flex: 2;
+    min-width: 160px;
+    max-width: 320px;
+    position: relative;
+}
+
+.messages-filters .search-wrapper input {
+    width: 100%;
+    padding: 6px 12px 6px 32px;
+    height: 36px;
+    border-radius: 8px;
+    border: 2px solid #e5e7eb;
+    font-size: 0.85rem;
+    background: #fafbfc;
+    transition: all 0.25s ease;
+}
+
+.messages-filters .search-wrapper input:focus {
+    border-color: var(--school-gold);
+    box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.12);
+    background: white;
+    outline: none;
+}
+
+.messages-filters .search-wrapper i {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+.messages-filters select {
+    padding: 4px 28px 4px 10px;
+    height: 36px;
+    border-radius: 8px;
+    border: 2px solid #e5e7eb;
+    font-size: 0.8rem;
+    background: white;
+    color: #1e293b;
+    min-width: 100px;
+    flex: 0 1 auto;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364758b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    transition: all 0.25s ease;
+}
+
+.messages-filters select:focus {
+    border-color: var(--school-gold);
+    box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.1);
+    outline: none;
+}
+
+/* ============================================
+   MESSAGES — TELEGRAM BADGES
+   ============================================ */
+
+.badge-telegram {
+    font-size: 0.65rem;
+    padding: 3px 14px;
+    border-radius: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.badge-telegram i {
+    font-size: 0.7rem;
+}
+
+.badge-telegram.linked {
+    background: #ecfdf5;
+    color: #065f46;
+}
+
+.badge-telegram.pending {
+    background: #fffbeb;
+    color: #92400e;
+}
+
+.badge-telegram.error {
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+/* ============================================
+   MESSAGES — MODAL
+   ============================================ */
+
+.messages-modal .modal-content {
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.messages-modal .modal-header {
+    background: #ffffff;
+    border-bottom: 1px solid #e8ecf1;
+    padding: 14px 20px;
+}
+
+.messages-modal .modal-header h5 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--school-red);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.messages-modal .modal-body {
+    padding: 20px 24px;
+    max-height: calc(90vh - 120px);
+    overflow-y: auto;
+}
+
+.modal #modalStudentList,
+.messages-modal #modalStudentList {
+    max-height: 280px;
+    overflow-y: auto;
+    border: 1px solid #e8ecf1;
+    border-radius: 8px;
+    padding: 4px;
+}
+
+.messages-composer {
+    padding: 16px 20px;
+}
+
+.messages-composer .form-group {
+    margin-bottom: 12px;
+}
+
+#modalMessageContent {
+    min-height: 70px;
+    max-height: 130px;
+    resize: vertical;
+    font-size: 0.85rem;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 2px solid #e5e7eb;
+    transition: all 0.25s ease;
+}
+
+#modalMessageContent:focus {
+    border-color: var(--school-gold);
+    box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.1);
+    outline: none;
+}
+
+#modalPreview {
+    min-height: 50px;
+    max-height: 100px;
+    overflow-y: auto;
+    padding: 10px 14px;
+    background: #f8fafc;
+    border-radius: 8px;
+    border: 1px solid #e8ecf1;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+/* ============================================
+   MESSAGES — EMPTY STATE
+   ============================================ */
+
+.empty-state-messages {
+    text-align: center;
+    padding: 40px 20px;
+    background: #f8fafc;
+    border-radius: 12px;
+    border: 2px dashed #e2e8f0;
+}
+
+.empty-state-messages .empty-icon {
+    font-size: 2.5rem;
+    color: #cbd5e1;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.empty-state-messages .empty-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+
+.empty-state-messages .empty-subtitle {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+/* ============================================
+   MESSAGES — BUTTONS
+   ============================================ */
+
+/* Enabled state — primary action */
+.btn-send-message {
+    background: var(--school-red);
+    color: white;
+    border: none;
+    padding: 8px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.btn-send-message:hover:not(:disabled) {
+    background: var(--school-red-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(139, 26, 26, 0.3);
+}
+
+/* Disabled state — clear and obvious */
+.btn-send-message:disabled {
+    background: #e2e8f0;
+    color: #94a3b8;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* ============================================
+   MESSAGES — PANEL VISUAL BALANCE
+   ============================================ */
+
+.messages-panel .panel-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e8ecf1;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #0f172a;
+    min-height: 48px;        /* Consistent height */
+}
+
+.messages-panel .panel-header i {
+    color: var(--school-gold);
+    font-size: 0.95rem;
+}
+
+/* Removed redundant settings-card, form-control, and btn-save styles to inherit from global style.css */
+
+/* ============================================
+   SETTINGS — SECTION SPACING
+   ============================================ */
+
+.settings-page .section-spacing {
+    margin-bottom: 24px;
+}
+
+.settings-page .section-spacing-sm {
+    margin-bottom: 16px;
+}
+
+.settings-page .section-spacing-lg {
+    margin-bottom: 32px;
+}
+
+/* ============================================
+   SETTINGS — SIDEBAR
+   ============================================ */
+
+.settings-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px;
+    border: none;
+    background: none;
+    color: #64748b;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-left: 3px solid transparent;
+    text-align: left;
+    width: 100%;
+    border-radius: 0 8px 8px 0;
+}
+
+.settings-nav-item:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.settings-nav-item.active {
+    background: rgba(139, 26, 26, 0.08);
+    color: var(--school-maroon, #7A0F14);
+    border-left-color: var(--school-maroon, #7A0F14);
+    font-weight: 600;
+}
+
+.settings-nav-item i {
+    font-size: 1.1rem;
+    width: 20px;
+    text-align: center;
+}
+
+/* ============================================
+   SETTINGS — RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+    .settings-wrapper {
+        flex-direction: column;
+        border-radius: 8px;
+    }
+    
+    .settings-sidebar {
+        width: 100%;
+        min-width: unset;
+        border-right: none;
+        border-bottom: 1px solid #e2e8f0;
+        padding: 8px 0;
+    }
+    
+    .settings-nav {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 0 12px 4px;
+        gap: 4px;
+    }
+    
+    .settings-nav-item {
+        width: auto;
+        flex: 0 0 auto;
+        padding: 10px 14px;
+        border-left: none;
+        border-bottom: 3px solid transparent;
+        white-space: nowrap;
+        font-size: 0.8rem;
+        border-radius: 0;
+    }
+    
+    .settings-nav-item.active {
+        border-left: none;
+        border-bottom-color: var(--school-red);
+    }
+    
+    .settings-content {
+        padding: 16px;
+    }
+    
+    .settings-card {
+        padding: 16px;
+    }
+}
+
+/* ============================================
+   PASSWORD TOGGLE
+   ============================================ */
+
+.password-input-wrapper {
+    position: relative;
+}
+
+.password-input-wrapper input {
+    padding-right: 44px;
+}
+
+.password-toggle-btn {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.password-toggle-btn:hover {
+    color: #475569;
+    background: #f1f5f9;
+}
+
+.password-toggle-btn:focus-visible {
+    outline: 2px solid var(--school-gold);
+    outline-offset: 2px;
+}
+
+/* ============================================
+   TELEGRAM TEMPLATES
+   ============================================ */
+
+.telegram-template-group {
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.telegram-template-group:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.telegram-template-group label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 4px;
+    display: block;
+}
+
+.telegram-template-group textarea {
+    font-size: 0.85rem;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 2px solid #e5e7eb;
+    background: #fafbfc;
+    transition: all 0.25s ease;
+    min-height: 60px;
+    resize: vertical;
+    width: 100%;
+}
+
+.telegram-template-group textarea:focus {
+    border-color: var(--school-gold);
+    box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.1);
+    outline: none;
+    background: white;
+}
+
+.telegram-template-group .helper-text {
+    font-size: 0.7rem;
+    color: #94a3b8;
+    margin-top: 4px;
+    display: block;
+}
+
+.telegram-template-group .helper-text code {
+    background: #f1f5f9;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    color: #1e293b;
+}
+
+/* ============================================
+   SCHOOL ADDRESS
+   ============================================ */
+
+#asSchoolAddress {
+    min-height: 38px;
+    width: 100%;
+}
+
+/* ============================================
+   SIDEBAR NAV FOCUS
+   ============================================ */
+
+.settings-nav-item:focus-visible {
+    outline: 2px solid var(--school-gold);
+    outline-offset: -2px;
+    border-radius: 4px;
+}
+
+/* ============================================
+   TEACHER SETTINGS - ALIGN WITH ADMIN
+   ============================================ */
+.teacher-settings-page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 20px;
+}
+.teacher-settings-page .settings-card {
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+.teacher-settings-page .card-header h6 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #0f172a;
+}
+.auto-save-indicator {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+    transition: opacity 0.2s ease;
+}
+.auto-save-indicator.show {
+    display: inline-flex !important;
+}
+@media (max-width: 768px) {
+    .teacher-settings-page { padding: 16px; }
+}
+
+/* ============================================
+   APPEARANCE & ACCESSIBILITY
+   ============================================ */
+.pref-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+.pref-group:last-of-type { border-bottom: none; }
+.pref-label { font-size: 0.85rem; font-weight: 600; color: #0f172a; margin: 0; }
+.pref-desc { font-size: 0.7rem; color: #64748b; margin: 2px 0 0; }
+.pref-group > div:first-child { flex: 1; }
+
+.segmented-control {
+    display: inline-flex;
+    background: #f1f5f9;
+    border-radius: 8px;
+    padding: 3px;
+    gap: 2px;
+}
+.seg-btn {
+    border: none;
+    background: transparent;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.seg-btn.active {
+    background: white;
+    color: var(--school-red);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    border: 1px solid #e2e8f0;
+}
+.seg-btn:focus-visible { outline: 2px solid var(--school-gold); outline-offset: 2px; }
+
+/* Switch */
+.switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+    position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+    background: #cbd5e1; transition: .2s; border-radius: 24px;
+}
+.slider:before {
+    position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px;
+    background: white; transition: .2s; border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+input:checked + .slider { background: var(--school-red); }
+input:checked + .slider:before { transform: translateX(20px); }
+input:focus-visible + .slider { outline: 2px solid var(--school-gold); outline-offset: 2px; }
+
+/* Global appearance hooks - keep branding */
+html.text-small { font-size: 14px; }
+html.text-large { font-size: 18px; }
+html.text-xlarge { font-size: 20px; }
+html.density-compact .settings-card,
+html.density-compact .card,
+html.density-compact .table-wrapper-official,
+html.density-compact .attendance-official td,
+html.density-compact .attendance-official th {
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+}
+html.density-compact .settings-card-body { padding: 12px !important; }
+html.density-compact .btn { padding: 4px 10px !important; font-size: 0.8rem !important; }
+
+/* Theme - preserve maroon/gold */
+html.theme-dark {
+    background: #0f172a;
+    color-scheme: dark;
+}
+html.theme-dark body { background: #0f172a; color: #e2e8f0; }
+html.theme-dark .settings-card,
+html.theme-dark .card,
+html.theme-dark .settings-sidebar,
+html.theme-dark .table-wrapper-official {
+    background: #1e293b; color: #e2e8f0; border-color: #334155;
+}
+html.theme-dark .settings-nav-item { color: #94a3b8; }
+html.theme-dark .settings-nav-item.active { background: #334155; color: #f8fafc; border-left-color: var(--school-gold); }
+html.theme-dark .form-control,
+html.theme-dark .form-select {
+    background: #0f172a; color: #e2e8f0; border-color: #334155;
+}
+
+/* Eye comfort - subtle warm */
+html.eye-comfort { filter: sepia(0.06) saturate(0.92) brightness(0.98); }
+html.eye-comfort body { background: #fdf8f3; }
+
+/* Reduce motion - keep functional */
+html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+}
+html.reduce-motion .spinner-border,
+html.reduce-motion .loading-overlay-official,
+html.reduce-motion [class*="scan"] {
+    animation-duration: 0.6s !important;
+}
+
+/* High contrast */
+html.high-contrast { filter: contrast(1.08); }
+html.high-contrast body { color: #020617; }
+html.high-contrast .form-control,
+html.high-contrast .form-select,
+html.high-contrast .btn {
+    border-width: 2px;
+}
+html.high-contrast .settings-nav-item.active {
+    outline: 2px solid var(--school-gold);
+}
+
+@media (max-width: 768px) {
+    .pref-group { flex-direction: column; align-items: flex-start; }
+    .segmented-control { width: 100%; justify-content: space-between; }
+    .seg-btn { flex: 1; text-align: center; }
+}
+
+/* ============================================
+   SETTINGS — INSTITUTIONAL REFINEMENTS V2
+   ============================================ */
+
+/* Settings Form Controls — institutional gold focus */
+.settings-container .form-control:focus,
+.settings-container .form-select:focus {
+    border-color: #c1a84c !important;
+    box-shadow: 0 0 0 3px rgba(193, 168, 76, 0.22) !important;
+    outline: none !important;
+}
+
+/* Settings Nav Active — institutional maroon */
+.settings-nav-item.active {
+    color: var(--school-red, #7A0F14) !important;
+    background: rgba(122, 15, 20, 0.06) !important;
+    border-left: 3px solid var(--school-red, #7A0F14) !important;
+    font-weight: 600 !important;
+}
+
+.settings-nav-item:hover {
+    color: var(--school-red, #7A0F14) !important;
+    background: rgba(122, 15, 20, 0.03) !important;
+}
+
+/* Settings Save Buttons — institutional maroon */
+.settings-container .btn-primary {
+    background: linear-gradient(135deg, #6f161b 0%, #8b1a1a 100%) !important;
+    border: 1px solid rgba(111, 22, 27, 0.45) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 4px 12px -2px rgba(111, 22, 27, 0.32) !important;
+}
+
+.settings-container .btn-primary:hover {
+    background: linear-gradient(135deg, #551014 0%, #6f161b 100%) !important;
+    box-shadow: 0 6px 18px -3px rgba(111, 22, 27, 0.42) !important;
+}
+
+/* Settings Secondary Buttons */
+.settings-container .btn-secondary,
+.settings-container .btn-outline-secondary {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    color: #475569 !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+}
+
+.settings-container .btn-secondary:hover,
+.settings-container .btn-outline-secondary:hover {
+    background: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+    color: #334155 !important;
+}
+
+/* Settings Wrapper — institutional elevation */
+.settings-wrapper {
+    border: 1px solid rgba(120, 83, 58, 0.12) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 16px 36px -24px rgba(65, 28, 28, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.03) !important;
+}
+
+/* Settings Sidebar — warm surface */
+.settings-sidebar {
+    background: linear-gradient(180deg, #faf8f5, #f8f5f1) !important;
+    border-right: 1px solid rgba(120, 83, 58, 0.1) !important;
+}
+
+/* Admin Avatar — maroon instead of Bootstrap blue */
+.settings-container .avatar-large,
+.settings-container .rounded-circle.bg-primary {
+    background: linear-gradient(135deg, #6f161b, #8b1a1a) !important;
+    color: #ffffff !important;
+}
+
+/* Profile Summary Card */
+.settings-container .profile-summary {
+    border: 1px solid rgba(120, 83, 58, 0.12) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 8px 20px -16px rgba(65, 28, 28, 0.12), 0 1px 3px rgba(15, 23, 42, 0.02) !important;
+}
+
+/* Role Badge — maroon */
+.settings-container .role-badge {
+    background: rgba(122, 15, 20, 0.08) !important;
+    color: var(--school-red, #7A0F14) !important;
+    border: 1px solid rgba(122, 15, 20, 0.18) !important;
+    border-radius: 20px !important;
+    font-weight: 600 !important;
+    padding: 4px 14px !important;
+    font-size: 0.75rem !important;
+}
+
+/* Section Group Headings */
+.settings-container .section-group {
+    border: 1px solid rgba(120, 83, 58, 0.10) !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+}
+
+.settings-container .section-header {
+    background: linear-gradient(180deg, #faf8f5, #f5f2ee) !important;
+    color: #475569 !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+    padding: 10px 16px !important;
+    border-bottom: 1px solid rgba(120, 83, 58, 0.08) !important;
+}

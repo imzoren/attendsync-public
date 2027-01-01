@@ -1,0 +1,266 @@
+<!-- Teacher Settings - Aligned with Admin Structure -->
+<div class="settings-container">
+    <!-- Preserved DOM hook for teacher settings -->
+    <span id="tsHeaderGradeSection" class="d-none">Grade --  Section --</span>
+
+    <div class="settings-wrapper">
+        <!-- Sidebar -->
+        <div class="settings-sidebar">
+            <div class="settings-nav">
+                <button class="settings-nav-item active" data-target="account">
+                    <i class="bi bi-person-circle"></i><span>Account</span>
+                </button>
+                <button class="settings-nav-item" data-target="preferences">
+                    <i class="bi bi-palette"></i><span>Preferences</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="settings-content">
+            <!-- ACCOUNT SECTION -->
+            <div class="settings-section active" id="section-account">
+                <div class="profile-summary" id="profileSummary" style="margin-bottom:20px;">
+                    <div class="avatar-large" id="tsAvatarLarge">JD</div>
+                    <div class="summary-info">
+                        <h4 id="tsDisplayName">Loading...</h4>
+                        <span class="role-badge" id="tsRoleBadge">Teacher</span>
+                    </div>
+                    <div class="summary-stats">
+                        <div class="stat-item">
+                            <div class="label">Status</div>
+                            <div class="value"><span class="badge bg-success bg-opacity-10 text-success">Active</span></div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="label">Last Login</div>
+                            <div class="value" id="tsLastLogin">--</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="label">Member Since</div>
+                            <div class="value" id="tsMemberSince">--</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-card" id="profileCard">
+                    <div class="card-header">
+                        <h6><i class="bi bi-person"></i> My Profile</h6>
+                        <div>
+                            <button class="btn btn-primary" onclick="saveTeacherProfile()" id="tsProfileSaveBtn">
+                                <i class="bi bi-save me-1"></i> Save Profile
+                            </button>
+                        </div>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-3 form-group">
+                            <label class="form-label">First Name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control form-control-sm" id="tsFirstName" required>
+                        </div>
+                        <div class="col-md-3 form-group">
+                            <label class="form-label">Middle Name</label>
+                            <input type="text" class="form-control form-control-sm" id="tsMiddleName">
+                        </div>
+                        <div class="col-md-3 form-group">
+                            <label class="form-label">Last Name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control form-control-sm" id="tsLastName" required>
+                        </div>
+                        <div class="col-md-3 form-group">
+                            <label class="form-label">Suffix</label>
+                            <select class="form-select form-select-sm" id="tsSuffix">
+                                <option value="">None</option>
+                                <option value="Jr.">Jr.</option>
+                                <option value="Sr.">Sr.</option>
+                                <option value="II">II</option>
+                                <option value="III">III</option>
+                                <option value="IV">IV</option>
+                            </select>
+                        </div>
+                        <div class="col-12 form-group">
+                            <div class="name-preview">
+                                <span class="label">Name Preview</span>
+                                <span id="tsNamePreview">Name will appear here</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-card" id="securityCard">
+                    <div class="card-header">
+                        <h6><i class="bi bi-shield-lock"></i> Security</h6>
+                        <div>
+                            <button class="btn btn-outline-secondary btn-sm" onclick="resetSecurityForm()">
+                                <i class="bi bi-arrow-counterclockwise"></i> Reset
+                            </button>
+                            <button class="btn btn-primary" onclick="changeTeacherPassword()" id="tsPasswordSaveBtn" disabled>
+                                <i class="bi bi-key me-1"></i> Change Password
+                            </button>
+                        </div>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-4 form-group">
+                            <label class="form-label">Username</label>
+                            <input type="text" class="form-control form-control-sm" id="tsUsername" placeholder="Enter username" autocomplete="username">
+                        </div>
+                        <div class="col-md-4 form-group">
+                            <label class="form-label">Current Password <span class="text-danger">*</span></label>
+                            <div class="password-toggle-wrapper">
+                                <input type="password" class="form-control form-control-sm" id="tsCurrentPassword" placeholder="Enter your current password">
+                                <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('tsCurrentPassword', this)" tabindex="-1">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                            <div class="invalid-feedback-custom" id="currentPasswordError" style="display:none;">
+                                <i class="bi bi-exclamation-circle"></i>
+                                <span>Incorrect current password. Please enter your current password again.</span>
+                            </div>
+                        </div>
+                        <div class="col-md-4 form-group">
+                            <label class="form-label">New Password</label>
+                            <div class="password-toggle-wrapper">
+                                <input type="password" class="form-control form-control-sm" id="tsNewPassword" placeholder="Enter new password">
+                                <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('tsNewPassword', this)" tabindex="-1">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                            <div class="password-strength-container" id="passwordStrengthContainer" style="display:none;">
+                                <div class="password-strength-bar">
+                                    <div class="strength-fill" id="strengthFill" style="width:0%;"></div>
+                                </div>
+                                <div class="password-strength-label">
+                                    <span class="strength-text" id="strengthText">Weak</span>
+                                    <span id="strengthPercentage">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 offset-md-4 form-group">
+                            <label class="form-label">Confirm Password</label>
+                            <div class="password-toggle-wrapper">
+                                <input type="password" class="form-control form-control-sm" id="tsConfirmPassword" placeholder="Confirm new password">
+                                <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('tsConfirmPassword', this)" tabindex="-1">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                            <div class="invalid-feedback-custom" id="confirmPasswordError" style="display:none;">
+                                <i class="bi bi-exclamation-circle"></i>
+                                <span>Passwords do not match.</span>
+                            </div>
+                            <div class="valid-feedback-custom" id="confirmPasswordSuccess" style="display:none;">
+                                <i class="bi bi-check-circle"></i>
+                                <span>Passwords match.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-card" id="classCard">
+                    <div class="card-header">
+                        <h6><i class="bi bi-mortarboard"></i> Assigned Class</h6>
+                        <span class="badge bg-secondary bg-opacity-10 text-secondary" style="font-weight:400; font-size:0.7rem;">
+                            <i class="bi bi-lock me-1"></i> Read Only
+                        </span>
+                    </div>
+                    <div class="class-info">
+                        <div class="class-item">
+                            <span class="label">Grade</span>
+                            <span class="value" id="tsGrade">--</span>
+                        </div>
+                        <div class="class-item">
+                            <span class="label">Section</span>
+                            <span class="value" id="tsSection">--</span>
+                        </div>
+                        <div class="class-meta">
+                            <i class="bi bi-info-circle me-1"></i>
+                            Managed by Administrator
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PREFERENCES SECTION -->
+            <div class="settings-section" id="section-preferences">
+                <div class="settings-card" id="preferencesCard">
+                    <div class="card-header">
+                        <h6><i class="bi bi-palette"></i> Preferences</h6>
+                        <div>
+                            <span class="auto-save-indicator" id="autoSaveIndicator" style="display:none;">
+                                <span class="spinner-border spinner-border-sm" role="status"></span>
+                                <span id="autoSaveText">Saving...</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-6 form-group">
+                            <label class="form-label">Text Size</label>
+                            <select class="form-select form-select-sm" id="tsTextSize">
+                                <option value="small">Small</option>
+                                <option value="default" selected>Default</option>
+                                <option value="large">Large</option>
+                                <option value="xlarge">Extra Large</option>
+                            </select>
+                            <div class="text-size-slider-wrap" style="display:flex; align-items:center; gap:6px; margin-top:8px;">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" id="tsTextSizeMinus" aria-label="Decrease text size" style="width:28px; height:28px; padding:0; display:flex; align-items:center; justify-content:center; border-radius:6px;"></button>
+                                <input type="range" id="tsTextSizeSlider" min="80" max="140" step="20" value="100" aria-label="Text size" style="flex:1; accent-color: var(--school-red); height:6px;">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" id="tsTextSizePlus" aria-label="Increase text size" style="width:28px; height:28px; padding:0; display:flex; align-items:center; justify-content:center; border-radius:6px;">+</button>
+                                <span class="badge bg-light text-dark" id="tsTextSizeValue" style="font-size:0.65rem; min-width:40px; text-align:center;">100%</span>
+                            </div>
+                            <small class="text-muted" style="font-size:0.7rem;">Applies globally</small>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label class="form-label">Density</label>
+                            <select class="form-select form-select-sm" id="tsDensity">
+                                <option value="comfortable" selected>Comfortable</option>
+                                <option value="compact">Compact</option>
+                            </select>
+                            <small class="text-muted" style="font-size:0.7rem;">Compact reduces spacing</small>
+                        </div>
+                        <div class="col-md-4 form-group">
+                            <label class="form-label">Theme</label>
+                            <select class="form-select form-select-sm" id="tsTheme">
+                                <option value="light"> Light</option>
+                                <option value="dark"> Dark</option>
+                                <option value="system"> System</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 form-group">
+                            <label class="form-label">Eye Comfort</label>
+                            <select class="form-select form-select-sm" id="tsEyeComfort">
+                                <option value="0" selected>Off</option>
+                                <option value="1">On</option>
+                            </select>
+                            <small class="text-muted" style="font-size:0.7rem;">Warmer tones</small>
+                        </div>
+                        <div class="col-md-4 form-group">
+                            <label class="form-label">Reduce Motion</label>
+                            <select class="form-select form-select-sm" id="tsReduceMotion">
+                                <option value="0" selected>Off</option>
+                                <option value="1">On</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 form-group">
+                            <label class="form-label">High Contrast</label>
+                            <select class="form-select form-select-sm" id="tsHighContrast">
+                                <option value="0" selected>Off</option>
+                                <option value="1">On</option>
+                            </select>
+                        </div>
+                    </div>
+                    <small class="text-muted" style="font-size:0.68rem; display:block; margin-top:10px;">Changes apply instantly and persist per account. Admin settings unaffected.</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PASSWORD SUCCESS MODAL -->
+<div class="password-success-modal" id="passwordSuccessModal">
+    <div class="modal-container">
+        <div class="success-icon">
+            <i class="bi bi-check-lg"></i>
+        </div>
+        <h3>Password Changed Successfully!</h3>
+        <p>Your password has been updated successfully. You can now use your new password to log in.</p>
+        <button class="modal-btn" onclick="closePasswordSuccessModal()">
+            <i class="bi bi-check-circle me-1"></i> Done
+        </button>
+    </div>
+</div>

@@ -1,0 +1,11 @@
+# Deny direct access to Cloudflare Worker source kept in this directory.
+# Nothing here is meant to be served over HTTP; the Worker source is a copy for
+# reference and for redeploying from the Cloudflare dashboard / wrangler.
+# Works on Apache 2.4 / LiteSpeed (mod_authz_core) and older 2.2-style servers.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order Deny,Allow
+    Deny from all
+</IfModule>

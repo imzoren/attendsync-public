@@ -1,0 +1,10 @@
+/* ============================================
+   ATTENDANCE REQUESTS MODULE STYLES
+   ============================================ */
+
+/* Field Validation Error Highlight */
+.request-field-invalid {
+    border-color: #ef4444 !important;
+    border-width: 2px !important;
+    border-style: solid !important;
+}

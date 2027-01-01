@@ -1,0 +1,35 @@
+﻿
+ Γ¢à∩╕Å wrangler 4.169.0
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+Resource location: remote 
+
+≡ƒîÇ Executing on remote database attendsync-staging (11a5ee25-b8a9-492f-9331-cca5a4691ab8):
+≡ƒîÇ To execute on your local development database, remove the --remote flag from your wrangler command.
+≡ƒÜú Executed 1 command in 0.19ms
+[
+  {
+    "results": [
+      {
+        "sql": "CREATE TABLE attendance (\n  id                  INTEGER PRIMARY KEY AUTOINCREMENT,\n  student_id          INTEGER NOT NULL,\n  attendance_date     TEXT NOT NULL,\n  session             TEXT DEFAULT 'morning' CHECK (session IN ('morning','afternoon')),\n  morning_status      TEXT,\n  afternoon_status    TEXT,\n  time_in             TEXT,\n  time_out            TEXT,\n  status              TEXT NOT NULL DEFAULT 'Present'\n                      CHECK (status IN ('Present','Late','Absent','Excused','Half-Day')),\n  scanner_source      TEXT,\n  remarks             TEXT,\n  notes               TEXT,\n  notification_sent   TEXT,\n  notification_sent_at TEXT,\n  created_at          TEXT DEFAULT CURRENT_TIMESTAMP,\n  updated_at          TEXT DEFAULT CURRENT_TIMESTAMP,\n  updated_by          INTEGER,\n  excuse_proof_path   TEXT,\n  excuse_proof_mime   TEXT,\n  excuse_proof_original TEXT,\n  UNIQUE (student_id, attendance_date, session),\n  FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE,\n  FOREIGN KEY (updated_by) REFERENCES users(id) ON DELETE SET NULL\n)"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "served_by": "v3-prod",
+      "served_by_region": "APAC",
+      "served_by_colo": "HKG",
+      "served_by_primary": true,
+      "timings": {
+        "sql_duration_ms": 0.1875
+      },
+      "duration": 0.1875,
+      "changes": 0,
+      "last_row_id": 0,
+      "changed_db": false,
+      "size_after": 1507328,
+      "rows_read": 131,
+      "rows_written": 0,
+      "total_attempts": 1
+    }
+  }
+]

@@ -1,0 +1,4 @@
+=== SAFE ISOLATED QR SCANNER TEST ENVIRONMENT (LOCAL) ===
+Local only | base=http://127.0.0.1:8798 | TODAY(Manila)=2026-11-07 | now=17:41 | persist=./.d1qr-iso-env/state
+No production D1 writes. No production settings changes. No deploy. No real Telegram (no token).
+

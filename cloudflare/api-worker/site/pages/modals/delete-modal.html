@@ -1,0 +1,40 @@
+﻿<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="border-radius: 16px; overflow: hidden; border: none; box-shadow: 0 20px 60px rgba(0,0,0,0.3);">
+            <div class="modal-header as-header--danger border-0" style="background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); padding: 20px 28px;">
+                <div class="d-flex align-items-center" style="gap: 12px;">
+                    <div class="rounded-circle bg-white bg-opacity-20 p-2" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-trash3-fill text-white" style="font-size: 1.3rem;"></i>
+                    </div>
+                    <div>
+                        <h5 class="modal-title fw-bold text-white mb-0">Delete Student</h5>
+                        <small class="text-white-50">This action cannot be undone</small>
+                    </div>
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body py-4" style="background: #f8f9fa;">
+                <p class="text-center mb-3" style="font-size: 1rem;">
+                    Are you sure you want to delete <strong id="deleteUserName" style="color: #8b1a1a;">this student</strong>?
+                </p>
+                <div class="alert alert-danger text-center" style="border-radius: 10px; border-left: 4px solid #dc2626; font-size: 0.85rem;">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    This will permanently remove the student from the system.
+                    <br>
+                    <small>All attendance records and QR codes will also be deleted.</small>
+                </div>
+                <input type="hidden" id="deleteUserId">
+            </div>
+            <div class="modal-footer border-0 justify-content-center gap-2" style="background: #f8f9fa; padding: 12px 20px;">
+                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">
+                    <i class="bi bi-x-circle me-1"></i> Cancel
+                </button>
+                <button type="button" class="btn btn-danger btn-sm" id="confirmDeleteBtn">
+                    <i class="bi bi-trash3 me-1"></i> Delete Student
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+

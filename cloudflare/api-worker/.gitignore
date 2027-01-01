@@ -1,0 +1,10 @@
+node_modules/
+.wrangler/
+.dev.vars
+*.log
+.dryrun/
+.d1test/
+.r2test/
+.d1tmp/
+.d1man/
+.d1abs/

@@ -1,0 +1,896 @@
+/* AttendSync - Risk Management Module Styles */
+
+.risk-management-container {
+    padding: 1rem;
+    max-width: 1400px;
+}
+
+.risk-header {
+    margin-bottom: 1rem;
+}
+
+.risk-header .page-head {
+    font-weight: 600;
+    color: var(--bs-body-color);
+}
+
+/* Tabs */
+.risk-tabs {
+    display: flex;
+    gap: 0.25rem;
+    border-bottom: 2px solid #e9ecef;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.risk-tab {
+    padding: 0.5rem 1rem;
+    border: none;
+    background: transparent;
+    color: #6c757d;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s ease;
+}
+
+.risk-tab:hover {
+    color: #495057;
+    background: #f8f9fa;
+}
+
+.risk-tab.active {
+    color: #0d6efd;
+    border-bottom-color: #0d6efd;
+}
+
+/* Tab Content */
+.risk-tab-content {
+    display: none;
+}
+
+.risk-tab-content.active {
+    display: block;
+}
+
+/* Summary Cards */
+.risk-summary-cards {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.risk-card {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.75rem;
+    border-radius: 8px;
+    background: #fff;
+    border: 1px solid #e9ecef;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+}
+
+.risk-card:hover {
+    border-color: #adb5bd;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transform: translateY(-1px);
+}
+
+.risk-card:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+
+.risk-card:focus-visible {
+    outline: 2px solid #0d6efd;
+    outline-offset: 2px;
+}
+
+.risk-card.active {
+    border-color: #0d6efd;
+    background: rgba(13, 110, 253, 0.04);
+    box-shadow: 0 2px 8px rgba(13, 110, 253, 0.15);
+}
+
+.risk-card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.risk-card-total .risk-card-icon { background: #e3f2fd; color: #1976d2; }
+.risk-card-low .risk-card-icon { background: #e8f5e9; color: #2e7d32; }
+.risk-card-moderate .risk-card-icon { background: #fff3e0; color: #e65100; }
+.risk-card-high .risk-card-icon { background: #fce4ec; color: #c62828; }
+.risk-card-intervention .risk-card-icon { background: #f3e5f5; color: #7b1fa2; }
+.risk-card-alerts .risk-card-icon { background: #fff8e1; color: #f57f17; }
+
+.risk-card-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.risk-card-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.risk-card-label {
+    font-size: 0.75rem;
+    color: #6c757d;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Sections */
+.risk-section {
+    margin-bottom: 1.5rem;
+}
+
+.risk-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+}
+
+.risk-section-header h6 {
+    margin: 0;
+    font-weight: 600;
+}
+
+/* Tables */
+.risk-table-wrapper {
+    overflow-x: auto;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.risk-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+.risk-table th {
+    background: #f8f9fa;
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+    font-weight: 600;
+    color: #495057;
+    border-bottom: 2px solid #e9ecef;
+    white-space: nowrap;
+}
+
+.risk-table td {
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: middle;
+}
+
+.risk-table tbody tr:hover {
+    background: #f8f9fa;
+}
+
+.risk-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Risk Badges */
+.risk-badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.risk-badge-low { background: #e8f5e9; color: #2e7d32; }
+.risk-badge-moderate { background: #fff3e0; color: #e65100; }
+.risk-badge-high { background: #fce4ec; color: #c62828; }
+
+/* Status Badges */
+.risk-status-badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.risk-status-active { background: #fce4ec; color: #c62828; }
+.risk-status-acknowledged { background: #fff3e0; color: #e65100; }
+.risk-status-resolved { background: #e8f5e9; color: #2e7d32; }
+.risk-status-open { background: #fce4ec; color: #c62828; }
+.risk-status-in_progress { background: #fff3e0; color: #e65100; }
+
+/* Intervention Required Flag */
+.risk-intervention-flag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.15rem 0.5rem;
+    background: #f3e5f5;
+    color: #7b1fa2;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.risk-intervention-link {
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.risk-intervention-link:hover {
+    background: #7b1fa2;
+    color: #fff;
+}
+
+/* Student name link */
+.risk-student-link {
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+
+.risk-student-link:hover {
+    color: #0d6efd;
+    text-decoration: underline;
+}
+
+/* Row highlight animation */
+.risk-row-highlight {
+    animation: riskHighlightPulse 3s ease-out;
+}
+
+@keyframes riskHighlightPulse {
+    0% { background-color: #bbdefb; }
+    100% { background-color: transparent; }
+}
+
+/* Filters */
+.risk-filters {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-end;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.risk-filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.risk-filter-group label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #6c757d;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.risk-filter-group select,
+.risk-filter-group input {
+    padding: 0.4rem 0.6rem;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    background: #fff;
+    min-width: 140px;
+}
+
+.risk-filter-group select:focus,
+.risk-filter-group input:focus {
+    outline: none;
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.2rem rgba(13,110,253,0.15);
+}
+
+/* Loading & Empty States */
+.risk-loading {
+    text-align: center;
+    padding: 2rem;
+    color: #6c757d;
+    font-size: 0.875rem;
+}
+
+.risk-empty {
+    text-align: center;
+    padding: 2rem;
+    color: #6c757d;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px dashed #dee2e6;
+}
+
+.risk-empty i {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.5rem;
+    opacity: 0.5;
+}
+
+.risk-error {
+    text-align: center;
+    padding: 1.5rem;
+    color: #dc3545;
+    background: #fff5f5;
+    border-radius: 8px;
+    border: 1px solid #fecdd3;
+}
+
+/* Action Buttons */
+.risk-btn {
+    padding: 0.3rem 0.7rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid;
+    transition: all 0.15s ease;
+}
+
+.risk-btn-acknowledge {
+    background: #fff3e0;
+    border-color: #e65100;
+    color: #e65100;
+}
+
+.risk-btn-acknowledge:hover {
+    background: #e65100;
+    color: #fff;
+}
+
+.risk-btn-resolve {
+    background: #e8f5e9;
+    border-color: #2e7d32;
+    color: #2e7d32;
+}
+
+.risk-btn-resolve:hover {
+    background: #2e7d32;
+    color: #fff;
+}
+
+.risk-btn-notes {
+    background: #e3f2fd;
+    border-color: #1976d2;
+    color: #1976d2;
+}
+
+.risk-btn-notes:hover {
+    background: #1976d2;
+    color: #fff;
+}
+
+.risk-btn[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Config Section */
+.risk-config-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+.risk-config-item {
+    background: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.risk-config-item label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.risk-config-item input,
+.risk-config-item select {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+.risk-config-item .config-hint {
+    font-size: 0.75rem;
+    color: #6c757d;
+    margin-top: 0.25rem;
+}
+
+.risk-config-save {
+    margin-top: 1rem;
+    text-align: right;
+}
+
+/* Analytics */
+.risk-analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 1rem;
+}
+
+.risk-analytics-card {
+    background: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.risk-analytics-card h6 {
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: #495057;
+}
+
+/* Actions Bar */
+.risk-actions-bar {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e9ecef;
+    display: flex;
+    align-items: center;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .risk-summary-cards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .risk-summary-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .risk-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .risk-filter-group select,
+    .risk-filter-group input {
+        min-width: auto;
+        width: 100%;
+    }
+    .risk-analytics-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .risk-filter-group select,
+    .risk-filter-group input {
+        border: 1px solid #dee2e6;
+        border-radius: 6px;
+        font-size: 0.875rem;
+        background: #fff;
+        min-width: 0;
+        width: 100%;
+    }
+}
+
+.risk-filter-group select:focus,
+.risk-filter-group input:focus {
+    outline: none;
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.2rem rgba(13,110,253,0.15);
+}
+
+/* Loading & Empty States */
+.risk-loading {
+    text-align: center;
+    padding: 2rem;
+    color: #6c757d;
+    font-size: 0.875rem;
+}
+
+.risk-empty {
+    text-align: center;
+    padding: 2rem;
+    color: #6c757d;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px dashed #dee2e6;
+}
+
+.risk-empty i {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.5rem;
+    opacity: 0.5;
+}
+
+.risk-error {
+    text-align: center;
+    padding: 1.5rem;
+    color: #dc3545;
+    background: #fff5f5;
+    border-radius: 8px;
+    border: 1px solid #fecdd3;
+}
+
+/* Action Buttons */
+.risk-btn {
+    padding: 0.3rem 0.7rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid;
+    transition: all 0.15s ease;
+}
+
+.risk-btn-acknowledge {
+    background: #fff3e0;
+    border-color: #e65100;
+    color: #e65100;
+}
+
+.risk-btn-acknowledge:hover {
+    background: #e65100;
+    color: #fff;
+}
+
+.risk-btn-resolve {
+    background: #e8f5e9;
+    border-color: #2e7d32;
+    color: #2e7d32;
+}
+
+.risk-btn-resolve:hover {
+    background: #2e7d32;
+    color: #fff;
+}
+
+.risk-btn-notes {
+    background: #e3f2fd;
+    border-color: #1976d2;
+    color: #1976d2;
+}
+
+.risk-btn-notes:hover {
+    background: #1976d2;
+    color: #fff;
+}
+
+.risk-btn[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Config Section */
+.risk-config-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+.risk-config-item {
+    background: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.risk-config-item label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.risk-config-item input,
+.risk-config-item select {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+.risk-config-item .config-hint {
+    font-size: 0.75rem;
+    color: #6c757d;
+    margin-top: 0.25rem;
+}
+
+.risk-config-save {
+    margin-top: 1rem;
+    text-align: right;
+}
+
+/* Analytics */
+.risk-analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 1rem;
+}
+
+.risk-analytics-card {
+    background: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.risk-analytics-card h6 {
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: #495057;
+}
+
+/* Actions Bar */
+.risk-actions-bar {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e9ecef;
+    display: flex;
+    align-items: center;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .risk-summary-cards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .risk-summary-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .risk-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .risk-filter-group select,
+    .risk-filter-group input {
+        min-width: auto;
+        width: 100%;
+    }
+    .risk-analytics-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .risk-summary-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================
+   RISK MODULE — INSTITUTIONAL REFINEMENTS V2
+   ============================================ */
+
+/* Tabs — Institutional Maroon Active */
+.risk-tab.active {
+    color: var(--school-red, #7A0F14) !important;
+    border-bottom-color: var(--school-red, #7A0F14) !important;
+}
+
+.risk-tab:hover {
+    color: var(--school-red, #7A0F14);
+    background: rgba(122, 15, 20, 0.04);
+}
+
+.risk-tab:focus-visible {
+    outline: 2px solid var(--school-red, #7A0F14) !important;
+    outline-offset: 2px;
+}
+
+/* Tab Bottom Border — Institutional Warm */
+.risk-tabs {
+    border-bottom-color: rgba(120, 83, 58, 0.15) !important;
+    gap: 0.15rem !important;
+}
+
+/* Summary Cards — Elevated to Dashboard KPI Master Standard */
+.risk-card {
+    position: relative !important;
+    overflow: hidden !important;
+    border-radius: 20px !important;
+    border: 1px solid rgba(120, 83, 58, 0.12) !important;
+    background: #ffffff !important;
+    box-shadow: 0 16px 36px -24px rgba(65, 28, 28, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.02) !important;
+    padding: 14px 16px !important;
+    min-height: 84px !important;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease !important;
+}
+
+.risk-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 18px;
+    width: 38px;
+    height: 3.5px;
+    border-radius: 0 0 3px 3px;
+    z-index: 2;
+}
+
+.risk-card-total::before { background: var(--dashboard-maroon, #6f161b); }
+.risk-card-low::before { background: var(--dashboard-success, #10b981); }
+.risk-card-moderate::before { background: var(--dashboard-gold, #c1a84c); }
+.risk-card-high::before { background: var(--dashboard-danger, #ef4444); }
+.risk-card-intervention::before { background: var(--dashboard-purple, #7c3aed); }
+.risk-card-alerts::before { background: #d97706; }
+
+.risk-card:hover {
+    border-color: rgba(120, 83, 58, 0.25) !important;
+    box-shadow: 0 24px 44px -24px rgba(65, 28, 28, 0.32), 0 6px 14px -4px rgba(15, 23, 42, 0.05) !important;
+    transform: translateY(-2px);
+}
+
+.risk-card.active {
+    border-color: var(--dashboard-maroon, #6f161b) !important;
+    background: #ffffff !important;
+    box-shadow: 0 0 0 2px rgba(111, 22, 27, 0.18), 0 16px 36px -20px rgba(65, 28, 28, 0.28) !important;
+}
+
+.risk-card:focus-visible {
+    outline: 2px solid var(--dashboard-maroon, #6f161b) !important;
+    outline-offset: 2px;
+}
+
+/* Card Icons — Warm Institutional Tints Matching Dashboard */
+.risk-card-icon {
+    border-radius: 13px !important;
+    width: 44px !important;
+    height: 44px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.75), 0 8px 16px -12px rgba(15, 23, 42, 0.2) !important;
+}
+
+.risk-card-total .risk-card-icon {
+    background: linear-gradient(135deg, rgba(111, 22, 27, 0.14), rgba(111, 22, 27, 0.05)) !important;
+    color: var(--dashboard-maroon, #6f161b) !important;
+    border: 1px solid rgba(111, 22, 27, 0.18) !important;
+}
+
+.risk-card-low .risk-card-icon {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(16, 185, 129, 0.05)) !important;
+    color: #059669 !important;
+    border: 1px solid rgba(16, 185, 129, 0.20) !important;
+}
+
+.risk-card-moderate .risk-card-icon {
+    background: linear-gradient(135deg, rgba(193, 168, 76, 0.18), rgba(193, 168, 76, 0.06)) !important;
+    color: #a16207 !important;
+    border: 1px solid rgba(193, 168, 76, 0.25) !important;
+}
+
+.risk-card-high .risk-card-icon {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.16), rgba(239, 68, 68, 0.05)) !important;
+    color: #dc2626 !important;
+    border: 1px solid rgba(239, 68, 68, 0.22) !important;
+}
+
+.risk-card-intervention .risk-card-icon {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.16), rgba(124, 58, 237, 0.05)) !important;
+    color: #7c3aed !important;
+    border: 1px solid rgba(124, 58, 237, 0.20) !important;
+}
+
+.risk-card-alerts .risk-card-icon {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(245, 158, 11, 0.06)) !important;
+    color: #d97706 !important;
+    border: 1px solid rgba(245, 158, 11, 0.22) !important;
+}
+
+/* Card Value Typography — Dashboard Tabular Master Standard */
+.risk-card-value {
+    font-size: clamp(1.45rem, 1.8vw, 1.85rem) !important;
+    font-weight: 700 !important;
+    font-variant-numeric: tabular-nums !important;
+    letter-spacing: -0.03em !important;
+    color: #0f172a !important;
+    line-height: 1.1 !important;
+}
+
+.risk-card-label {
+    font-size: 0.70rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.12em !important;
+    color: #6b7280 !important;
+    display: block;
+    margin-top: 2px;
+}
+
+/* Risk Management Container — Clean Spacing */
+.risk-management-container {
+    padding: 0.5rem 0 !important;
+}
+
+/* Table within Risk — Institutional Wrapper */
+.risk-tab-content .table-responsive,
+.risk-tab-content .card {
+    border-radius: 18px !important;
+    border: 1px solid rgba(120, 83, 58, 0.12) !important;
+    box-shadow: 0 16px 36px -24px rgba(65, 28, 28, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.03) !important;
+    overflow: hidden !important;
+}
+
+.risk-tab-content .table thead th {
+    background: linear-gradient(180deg, #faf8f5, #f5f2ee) !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    color: #475569 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    border-bottom: 2px solid rgba(120, 83, 58, 0.12) !important;
+}
+
+.risk-tab-content .table tbody tr:hover {
+    background: rgba(111, 22, 27, 0.025) !important;
+}
+
+/* Risk Level Badges — Semantic Colors */
+.risk-tab-content .badge {
+    font-size: 0.68rem !important;
+    font-weight: 600 !important;
+    padding: 4px 10px !important;
+    border-radius: 20px !important;
+}
+
+/* Risk Buttons — Institutional */
+.risk-tab-content .btn-primary {
+    background: linear-gradient(135deg, #6f161b 0%, #8b1a1a 100%) !important;
+    border: 1px solid rgba(111, 22, 27, 0.45) !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+}
+
+.risk-tab-content .btn-primary:hover {
+    background: linear-gradient(135deg, #551014 0%, #6f161b 100%) !important;
+}
+
+/* Pagination within Risk */
+.risk-tab-content .pagination .page-item.active .page-link {
+    background-color: var(--school-red, #7A0F14) !important;
+    border-color: var(--school-red, #7A0F14) !important;
+}
+
+/* Search/Filter Inputs — Gold Focus */
+.risk-tab-content input:focus,
+.risk-tab-content select:focus {
+    border-color: #c1a84c !important;
+    box-shadow: 0 0 0 3px rgba(193, 168, 76, 0.22) !important;
+    outline: none !important;
+}

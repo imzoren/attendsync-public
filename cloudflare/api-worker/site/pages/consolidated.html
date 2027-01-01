@@ -1,0 +1,745 @@
+
+
+<!-- ============================================ -->
+<!-- SF2 / SF4 TABS -->
+<!-- ============================================ -->
+<div class="sf-tabs no-print" id="sfTabs">
+    <button class="sf-tab active" data-tab="sf2" onclick="switchTab('sf2')">
+        <i class="bi bi-table me-1"></i> SF2 - Attendance
+    </button>
+    <button class="sf-tab" data-tab="sf4" onclick="switchTab('sf4')">
+        <i class="bi bi-file-text me-1"></i> SF4 - Learner Status
+    </button>
+</div>
+
+<!-- ============================================ -->
+<!-- SF2 CONTENT - OFFICIAL ATTENDANCE SHEET -->
+<!-- ============================================ -->
+<div id="sf2Content" class="tab-content active">
+
+<!-- ============================================ -->
+<!-- FILTER TOOLBAR -->
+<!-- ============================================ -->
+<div class="attendance-toolbar no-print" id="attendanceToolbar">
+    <div class="toolbar-group" id="gradeFilterGroup">
+        <label>Grade</label>
+        <select id="gradeFilter" class="filter-select">
+            <option value="">Loading...</option>
+        </select>
+    </div>
+    <div class="toolbar-group" id="sectionFilterGroup">
+        <label>Section</label>
+        <select id="sectionFilter" class="filter-select">
+            <option value="">Select grade</option>
+        </select>
+    </div>
+    <div class="toolbar-group">
+        <label>Month</label>
+        <select id="monthFilter" class="filter-select">
+            <option value="1">January</option>
+            <option value="2">February</option>
+            <option value="3">March</option>
+            <option value="4">April</option>
+            <option value="5">May</option>
+            <option value="6">June</option>
+            <option value="7" selected>July</option>
+            <option value="8">August</option>
+            <option value="9">September</option>
+            <option value="10">October</option>
+            <option value="11">November</option>
+            <option value="12">December</option>
+        </select>
+    </div>
+    <div class="toolbar-group">
+        <label>School Year</label>
+        <select id="schoolYearFilter" class="filter-select">
+            <option value="2025-2026">2025-2026</option>
+            <option value="2026-2027" selected>2026-2027</option>
+        </select>
+    </div>
+        
+    <div class="toolbar-actions">
+        <div id="searchGroup" style="display: none;">
+            <input type="text" id="studentSearchInput" placeholder="Search student..." onkeyup="filterAttendanceTable(this.value)">
+        </div>
+        <button class="btn-toolbar" onclick="printSF2()" title="Print Attendance Sheet">
+            <i class="bi bi-printer"></i> <span class="d-none d-md-inline">Print</span>
+        </button>
+        <button class="btn-toolbar" id="excelBtn" title="Export to Excel" onclick="if(typeof exportSF2Excel==='function'){exportSF2Excel();}else if(typeof window.exportSF2Excel==='function'){window.exportSF2Excel();} return false;">
+            <i class="bi bi-file-excel" style="color:#22c55e;"></i> <span class="d-none d-md-inline">Export</span>
+        </button>
+        <button class="btn-toolbar" id="searchToggleBtn" title="Search Students (Ctrl+Shift+F)" onclick="toggleSearchInput()">
+            <i class="bi bi-search"></i>
+        </button>
+        <button class="btn-toolbar" id="sf2ResetBtn" title="Reset SF2 Records (handover/destructive)" data-bs-toggle="modal" data-bs-target="#sf2ResetModal" style="border-left:3px solid #dc2626;">
+            <i class="bi bi-arrow-counterclockwise" style="color:#dc2626;"></i> <span class="d-none d-md-inline">Reset SF2</span>
+        </button>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SF2 RESET MODAL -->
+<!-- ============================================ -->
+<div class="modal fade" id="sf2ResetModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content" style="border:2px solid #dc2626; border-radius:14px;">
+            <div class="modal-header" style="background:#fef2f2; border-radius:12px 12px 0 0;">
+                <div class="d-flex align-items-center" style="gap:12px;">
+                    <div class="rounded-circle bg-white p-2" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;">
+                        <i class="bi bi-exclamation-triangle-fill text-danger" style="font-size:1.3rem;"></i>
+                    </div>
+                    <div>
+                        <h5 class="modal-title fw-bold mb-0" style="color:#991b1b;">Reset SF2 Records</h5>
+                        <small class="text-muted">School turnover / final handover only — destructive, irreversible</small>
+                    </div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body small" style="line-height:1.55;">
+                <div class="alert alert-warning" style="padding:0.75rem 0.9rem; margin-bottom:0.75rem;">
+                    <strong><i class="bi bi-shield-exclamation me-1"></i>Read this carefully before proceeding.</strong>
+                    <ul class="mb-0 mt-2" style="padding-left:1.1rem;">
+                        <li>This <strong>deletes ALL attendance records</strong> (Present, Late, Absent, Excused, Half-Day), <strong>QR/scanner audit logs</strong> and the <strong>notification ledger</strong>.</li>
+                        <li>It is intended only for the final school-day handover, not regular operations.</li>
+                        <li>Permanent school records — students, guardians, users, settings, school calendar — are <strong>NOT</strong> deleted.</li>
+                        <li>Backup is required and verified before the reset fires. Both absence switches (<code>absence_automation_enabled</code>, <code>absence_notifications_enabled</code>) will be set to <code>'0'</code> after success.</li>
+                        <li>Cloudflare Cron remains <code>*/1 * * * *</code> — the engine simply skips work when the switches are off.</li>
+                    </ul>
+                </div>
+
+                <div class="mb-2 d-flex justify-content-between align-items-center">
+                    <span class="text-muted">Current SF2 inventory</span>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="sf2PreviewBtn"><i class="bi bi-arrow-clockwise me-1"></i>Refresh preview</button>
+                </div>
+                <div id="sf2PreviewTable" class="table-responsive" style="max-height:220px; overflow:auto; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px;">
+                    <table class="table table-sm small mb-0" id="sf2PreviewCounts"><thead><tr><th>Record</th><th class="text-end">Rows</th><th>Preserved?</th></tr></thead><tbody><tr><td colspan="3" class="text-muted">Loading preview…</td></tr></tbody></table>
+                </div>
+
+                <div class="mt-3">
+                    <label class="form-label" for="sf2BackupReason"><strong>Reason for reset</strong> <span class="text-muted">(required)</span></label>
+                    <input type="text" class="form-control form-control-sm" id="sf2BackupReason" placeholder="e.g. final handover after school-year verification" autocomplete="off">
+                </div>
+
+                <div class="mt-2 d-flex gap-2 align-items-center">
+                    <button type="button" class="btn btn-sm btn-outline-primary" id="sf2CreateBackupBtn"><i class="bi bi-shield-lock me-1"></i>Create verified backup</button>
+                    <span class="small text-muted" id="sf2BackupStatus">No backup selected.</span>
+                </div>
+                <div class="mt-2" id="sf2BackupList" style="display:none;">
+                    <div class="d-flex justify-content-between align-items-center mb-1"><span class="small text-muted">Available verified backups</span><select class="form-select form-select-sm w-auto" id="sf2BackupSelect"><option value="">— select a verified backup —</option></select></div>
+                </div>
+
+                <div class="mt-3 pt-3 border-top">
+                    <label class="form-label fw-semibold text-danger" for="sf2ConfirmPhrase">Type <code>RESET SF2 RECORDS</code> to confirm</label>
+                    <input type="text" class="form-control" id="sf2ConfirmPhrase" placeholder="RESET SF2 RECORDS" autocomplete="off" spellcheck="false" style="letter-spacing:0.04em;">
+                    <div class="form-text">The exact phrase is required to prevent accidental destruction.</div>
+                </div>
+                <div id="sf2ResetMsg" class="small mt-2" role="alert" style="min-height:1.25rem;"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><i class="bi bi-x-lg me-1"></i>Cancel</button>
+                <button type="button" class="btn btn-danger" id="sf2ExecuteResetBtn" disabled><i class="bi bi-arrow-counterclockwise me-1"></i>Reset SF2 Records</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ============================================ -->
+<!-- TEACHER CLASS BANNER -->
+<!-- ============================================ -->
+
+<!-- ============================================ -->
+<!-- ATTENDANCE SHEET HEADER -->
+<!-- ============================================ -->
+<div class="sheet-header-official" id="sheetHeader">
+    <!-- Republic of the Philippines -->
+    <div class="sheet-dept">
+        Republic of the Philippines  Department of Education
+    </div>
+    
+    <!-- School Name -->
+    <div class="sheet-school" data-school-name>
+        Agusan del Sur National Science High School
+    </div>
+    
+    <!-- Document Title -->
+    <div class="sheet-title">
+        <span>ATTENDANCE SHEET</span>
+    </div>
+    
+    <!-- Month and Year -->
+    <div class="sheet-meta">
+        <span class="sheet-meta-item">
+            <span class="label">Month:</span> 
+            <strong id="displayMonth">July</strong>
+        </span>
+        <span class="sheet-meta-item">
+            <span class="label">Year:</span> 
+            <strong id="displayYear">2026</strong>
+        </span>
+    </div>
+    
+    <!-- Adviser and Date -->
+    <div class="sheet-footer">
+        <span class="sheet-meta-item">
+            <span class="label">Adviser:</span> 
+            <strong class="adviser-line" id="sf2Adviser">Not assigned</strong>
+        </span>
+        <span class="sheet-meta-item">
+            <span class="label">Date:</span> 
+            <strong id="displayDate"></strong>
+        </span>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SF2 PRINT-ONLY HEADER (visible only in print) -->
+<!-- Matches Excel form structure exactly -->
+<!-- ============================================ -->
+<div class="sf2-print-header" style="display:none;">
+    <div class="sf2h-republic">Republic of the Philippines</div>
+    <div class="sf2h-dept">Department of Education</div>
+    <div class="sf2h-school-name" id="sf2PrintSchoolName" data-school-name>Agusan del Sur National Science High School</div>
+    <div class="sf2h-school-id">School ID: <span id="sf2PrintSchoolID"></span></div>
+    <div class="sf2h-title">SCHOOL FORM 2 (SF 2)</div>
+    <div class="sf2h-title" style="font-size:8pt; font-weight:400; margin-top:0;">Daily Attendance Report of Learners for the Month of <span id="sf2PrintMonthYear">July 2026</span></div>
+    <div class="sf2h-meta">
+        <span>Grade: <strong id="sf2PrintGrade"></strong></span>
+        <span>Section: <strong id="sf2PrintSection"></strong></span>
+        <span>School Year: <strong id="sf2PrintSY"></strong></span>
+        <span>Month: <strong id="sf2PrintMonth"></strong></span>
+        <span>Days: <strong id="sf2PrintDays"></strong></span>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- ATTENDANCE LEGEND - UPDATED WITH HALF-DAY -->
+<!-- ============================================ -->
+<div class="legend-official no-print">
+    <span class="legend-item"><span class="legend-symbol" style="color:#10b981;">&#10003;</span> Present</span>
+    <span class="legend-item"><span class="legend-symbol" style="color:#f59e0b;">L</span> Late</span>
+    <span class="legend-item"><span class="legend-symbol" style="color:#8b5cf6;">&frac12;</span> Half-Day</span>
+    <span class="legend-item"><span class="legend-symbol" style="color:#ef4444;">&times;</span> Absent</span>
+    <span class="legend-item"><span class="legend-symbol" style="color:#0ea5e9;">E</span> Excused</span>
+    <span class="legend-item"><span class="legend-symbol" style="color:#94a3b8;">&mdash;</span> No Record</span>
+    <span class="legend-item" style="color:#64748b; font-size:0.7rem; margin-left:auto;">
+        Tap a date cell to edit &middot; tap a date header for bulk actions
+    </span>
+</div>
+
+
+<!-- ============================================ -->
+<!-- ATTENDANCE TABLE -->
+<!-- ============================================ -->
+<div class="table-wrapper-official">
+    <div class="table-scroll-official">
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay-official" style="display:none;">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+        
+        <table class="attendance-official" id="attendanceMatrix">
+            <thead id="matrixHead"></thead>
+            <tbody id="matrixBody"></tbody>
+        </table>
+        
+        <!-- No Data Message -->
+        <div id="noDataMessage" class="no-data-official" style="display:none;">
+            <i class="bi bi-inbox"></i>
+            <p>No students found for the selected grade and section.</p>
+        </div>
+    </div>
+    
+    <!-- Table Footer -->
+    <div class="table-footer-official">
+        <span>If dropped out, state reason. If transferred out, write the name of school.</span>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SF2 PRINT-ONLY FOOTER (visible only in print) -->
+<!-- Clean signature area only -->
+<!-- ============================================ -->
+<div class="sf2-print-footer" style="display:none;">
+    <div class="sf2f-signatures">
+        <div class="sf2f-sig-block">
+            <span class="sf2f-sig-cert">Certified correct:</span>
+            <span class="sf2f-sig-line"></span>
+            <span class="sf2f-sig-label">Class Adviser</span>
+            <span class="sf2f-sig-name" id="sf2PrintAdviserName"></span>
+        </div>
+        <div class="sf2f-sig-block">
+            <span class="sf2f-sig-cert">&nbsp;</span>
+            <span class="sf2f-sig-line"></span>
+            <span class="sf2f-sig-label">School Principal</span>
+            <span class="sf2f-sig-name" id="sf2PrintPrincipalName"></span>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- TEACHER ATTENDANCE MODAL - UPDATED WITH HALF-DAY & RESEND -->
+<!-- ============================================ -->
+<div class="modal-overlay" id="teacherModal" style="display:none;">
+    <div class="modal-container">
+        <div class="modal-header">
+            <h4><i class="bi bi-pencil-square"></i> Update Attendance</h4>
+            <button class="modal-close" onclick="closeTeacherModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <!-- Student Info -->
+            <div class="student-info-card">
+                <div class="student-avatar" id="modalStudentAvatar">JD</div>
+                <div class="student-details">
+                    <h5 id="modalStudentName">Juan Dela Cruz</h5>
+                    <span id="modalStudentId">ID: 2026-001</span>
+                    <span id="modalStudentClass">Grade 8 - Section D</span>
+                </div>
+            </div>
+            
+            <!-- Status Selection - ADDED Half-Day -->
+            <div class="status-selector">
+                <button class="status-btn present" data-status="Present" onclick="selectStatus('Present')"><i class="bi bi-check-lg me-1"></i> Present</button>
+                <button class="status-btn late" data-status="Late" onclick="selectStatus('Late')"><i class="bi bi-clock-history me-1"></i> Late</button>
+                <button class="status-btn half-day" data-status="Half-Day" onclick="selectStatus('Half-Day')"><i class="bi bi-circle-half me-1"></i> Half-Day</button>
+                <button class="status-btn absent" data-status="Absent" onclick="selectStatus('Absent')"><i class="bi bi-x-lg me-1"></i> Absent</button>
+                <button class="status-btn excused" data-status="Excused" onclick="selectStatus('Excused')"><i class="bi bi-file-earmark-text me-1"></i> Excused</button>
+            </div>
+            
+            <div style="display: flex; gap: 12px; margin-bottom: 12px;">
+                <!-- Session Field -->
+                <div class="form-group" style="flex: 1;">
+                    <label>Session</label>
+                    <select id="modalSession" class="form-control">
+                        <option value="morning">Morning</option>
+                        <option value="afternoon">Afternoon</option>
+                    </select>
+                </div>
+                
+                <!-- Date Field -->
+                <div class="form-group" style="flex: 1;">
+                    <label>Attendance Date</label>
+                    <input type="date" id="modalAttendanceDate" class="form-control">
+                </div>
+            </div>
+            
+            <!-- Time Fields -->
+            <div class="time-fields">
+                <div class="form-group">
+                    <label>Time In</label>
+                    <input type="time" id="modalTimeIn" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Time Out</label>
+                    <input type="time" id="modalTimeOut" class="form-control">
+                </div>
+            </div>
+            
+            <!-- Remarks & Notes -->
+            <div class="remarks-fields">
+                <div class="form-group">
+                    <label>Remarks</label>
+                    <input type="text" id="modalRemarks" class="form-control" placeholder="e.g., Excused, Sick, etc.">
+                </div>
+                <div class="form-group">
+                    <label>Notes</label>
+                    <textarea id="modalNotes" class="form-control" rows="2" placeholder="Additional notes..."></textarea>
+                </div>
+            </div>
+            
+            <!-- Hidden Attendance ID for Resend -->
+            <input type="hidden" id="modalAttendanceId">
+            
+            <!-- Action Buttons - ADDED Resend Telegram -->
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeTeacherModal()">Cancel</button>
+                <button class="btn-outline" onclick="resendTelegram(document.getElementById('modalAttendanceId').value)" style="margin-right:auto; display:inline-flex; align-items:center; gap:6px; padding:6px 14px; border-radius:6px; border:1px solid #e2e8f0; background:white; color:#475569; cursor:pointer; font-size:0.85rem; transition:all 0.2s;">
+                    <i class="bi bi-telegram" style="color:#2563eb;"></i> Resend Notification
+                </button>
+                <button class="btn-primary" onclick="submitTeacherAttendance()">
+                    <i class="bi bi-check-circle"></i> Save Attendance
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- ADD STUDENT MODAL -->
+<!-- ============================================ -->
+<div class="modal-overlay" id="addStudentModal" style="display:none;">
+    <div class="modal-container" style="max-width:600px;">
+        <div class="modal-header">
+            <h4><i class="bi bi-person-plus"></i> Add New Student</h4>
+            <button class="modal-close" onclick="closeAddStudentModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="addStudentForm">
+                <div class="row g-3">
+                    <!-- School ID -->
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label>School ID <span style="color:red;">*</span></label>
+                            <input type="text" id="add_school_id" class="form-control" placeholder="e.g., 2025-1001" required>
+                            <small class="text-muted" style="font-size:0.65rem;">Must be unique. Student ID will be auto-generated (e.g., STU-2026-000001).</small>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label>First Name <span style="color:red;">*</span></label>
+                            <input type="text" id="add_first_name" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label>Middle Name</label>
+                            <input type="text" id="add_middle_name" class="form-control">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label>Last Name <span style="color:red;">*</span></label>
+                            <input type="text" id="add_last_name" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Gender <span style="color:red;">*</span></label>
+                            <select id="add_gender" class="form-control" required>
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Birthdate <span style="color:red;">*</span></label>
+                            <input type="date" id="add_birthdate" class="form-control" required>
+                            <small class="text-muted" style="font-size:0.65rem;">Required for student records.</small>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Grade <span style="color:red;">*</span></label>
+                            <select id="add_grade" class="form-control" required>
+                                <option value="">Select Grade</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Section <span style="color:red;">*</span></label>
+                            <select id="add_section" class="form-control" required>
+                                <option value="">Select Section</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Guardian Name <span style="color:red;">*</span></label>
+                            <input type="text" id="add_guardian_name" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Guardian Contact <span style="color:red;">*</span></label>
+                            <input type="text" id="add_guardian_contact" class="form-control" placeholder="e.g., 09123456789" required>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group">
+                            <label>Address</label>
+                            <input type="text" id="add_address" class="form-control" placeholder="Complete address">
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group" style="background:#f8fafc; padding:8px 12px; border-radius:6px; border:1px solid #e2e8f0;">
+                            <small class="text-muted">
+                                <i class="bi bi-info-circle"></i> 
+                                Student ID will be auto-generated (e.g., STU-2026-000001). QR codes will be created automatically.
+                            </small>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-actions" style="margin-top:16px; border-top:1px solid #e8ecf1; padding-top:16px;">
+                    <button type="button" class="btn-secondary" onclick="closeAddStudentModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">
+                        <i class="bi bi-save"></i> Add Student
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- DELETE CONFIRMATION MODAL -->
+<!-- ============================================ -->
+<script>
+function closeDeleteConfirmModal() {
+    var modal = document.getElementById("deleteConfirmModal");
+    if (modal) modal.style.display = "none";
+    var idInput = document.getElementById("deleteStudentId");
+    if (idInput) idInput.value = "";
+    var nameEl = document.getElementById("deleteStudentName");
+    if (nameEl) nameEl.textContent = "";
+}
+function confirmDeleteStudent() {
+    var idInput = document.getElementById("deleteStudentId");
+    var id = idInput ? idInput.value : "";
+    if (!id) { closeDeleteConfirmModal(); return; }
+    var btn = document.querySelector("#deleteConfirmModal .btn-primary");
+    if (btn) { btn.disabled = true; btn.innerHTML = '<i class="bi bi-hourglass-split"></i> Deleting...'; }
+    fetch(APP.BACKEND + "student_api.php?action=delete&id=" + encodeURIComponent(id), { method: "POST", credentials: "include" })
+        .then(function (response) { return response.json(); })
+        .then(function (result) {
+            if (btn) { btn.disabled = false; btn.innerHTML = '<i class="bi bi-trash"></i> Delete Permanently'; }
+            closeDeleteConfirmModal();
+            if (result.success) {
+                if (typeof showNotification === "function") showNotification("Student deleted successfully", "success");
+                else alert("Student deleted successfully");
+                if (typeof loadStudents === "function") loadStudents(AttendSync.Students.list.state.currentPage);
+                else if (typeof loadAttendance === "function") loadAttendance();
+            } else { alert(result.message || "Failed to delete student"); }
+        })
+        .catch(function (err) {
+            console.error("Delete student failed:", err);
+            if (btn) { btn.disabled = false; btn.innerHTML = '<i class="bi bi-trash"></i> Delete Permanently'; }
+            alert("Connection error while deleting student");
+        });
+}
+window.closeDeleteConfirmModal = closeDeleteConfirmModal;
+window.confirmDeleteStudent = confirmDeleteStudent;
+</script>
+<div class="modal-overlay" id="deleteConfirmModal" style="display:none;">
+    <div class="modal-container" style="max-width:420px;">
+        <div class="modal-header" style="border-bottom-color:#ef4444;">
+            <h4 style="color:#ef4444;"><i class="bi bi-exclamation-triangle-fill"></i> Delete Student</h4>
+            <button class="modal-close" onclick="closeDeleteConfirmModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p style="font-size:1rem; margin-bottom:8px;">Are you sure you want to delete <strong id="deleteStudentName"></strong>?</p>
+            <p style="font-size:0.85rem; color:#64748b;">This action cannot be undone. All attendance records will also be permanently removed.</p>
+            <input type="hidden" id="deleteStudentId">
+            <div class="modal-actions" style="margin-top:16px; border-top:1px solid #e8ecf1; padding-top:16px;">
+                <button class="btn-secondary" onclick="closeDeleteConfirmModal()">Cancel</button>
+                <button class="btn-primary" onclick="confirmDeleteStudent()" style="background:#ef4444;">
+                    <i class="bi bi-trash"></i> Delete Permanently
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- DROP CONFIRMATION MODAL -->
+<!-- ============================================ -->
+<div class="modal-overlay" id="dropConfirmModal" style="display:none;">
+    <div class="modal-container" style="max-width:420px;">
+        <div class="modal-header" style="border-bottom-color:#f59e0b;">
+            <h4 style="color:#f59e0b;"><i class="bi bi-box-arrow-right"></i> Drop Student</h4>
+            <button class="modal-close" onclick="closeDropConfirmModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p style="font-size:1rem; margin-bottom:12px;">Drop <strong id="dropStudentName"></strong> from the class?</p>
+            <div class="form-group">
+                <label>Reason for Dropping <span style="color:red;">*</span></label>
+                <select id="dropReason" class="form-control">
+                    <option value="Transferred Out">Transferred Out</option>
+                    <option value="NLPA">NLPA</option>
+                </select>
+            </div>
+            <input type="hidden" id="dropStudentId">
+            <div class="modal-actions" style="margin-top:16px; border-top:1px solid #e8ecf1; padding-top:16px;">
+                <button class="btn-secondary" onclick="closeDropConfirmModal()">Cancel</button>
+                <button class="btn-primary" onclick="confirmDropStudent()" style="background:#f59e0b; color:#333;">
+                    <i class="bi bi-box-arrow-right"></i> Drop Student
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- QUICK ATTENDANCE POPOVER - UPDATED WITH HALF-DAY + EXCUSED PROOF -->
+<!-- ============================================ -->
+<div id="quickPopover" class="quick-popover quick-edit-modal" style="display:none;">
+    <div class="quick-popover-inner">
+        <div class="quick-popover-header">
+            <span class="quick-popover-student" id="popoverStudentName">Student</span>
+            <button type="button" class="quick-popover-close" onclick="closeQuickPopover()" aria-label="Close">&times;</button>
+        </div>
+        <div class="quick-popover-meta">
+            <span class="quick-popover-id" id="popoverStudentId">&mdash;</span>
+            <span class="quick-popover-date" id="popoverDate">&mdash;</span>
+        </div>
+        <div class="quick-popover-current">
+            Current status: <strong id="popoverCurrentStatus">No Record</strong>
+        </div>
+        <div class="quick-popover-actions">
+            <button class="quick-action present" data-status="Present" onclick="handleQuickAction('Present')">
+                <span class="quick-icon">&#10003;</span>
+                <span class="quick-label">Present</span>
+            </button>
+            <button class="quick-action late" data-status="Late" onclick="handleQuickAction('Late')">
+                <span class="quick-icon">L</span>
+                <span class="quick-label">Late</span>
+            </button>
+            <button class="quick-action half-day" data-status="Half-Day" onclick="handleQuickAction('Half-Day')">
+                <span class="quick-icon">&frac12;</span>
+                <span class="quick-label">Half-Day</span>
+            </button>
+            <button class="quick-action absent" data-status="Absent" onclick="handleQuickAction('Absent')">
+                <span class="quick-icon">&times;</span>
+                <span class="quick-label">Absent</span>
+            </button>
+            <button class="quick-action excused" data-status="Excused" onclick="handleQuickAction('Excused')">
+                <span class="quick-icon">E</span>
+                <span class="quick-label">Excused</span>
+            </button>
+        </div>
+        <!-- EXCUSED PROOF SECTION (shown only when Excused selected) -->
+        <div id="excusedProofSection" style="display:none; border-top:1px solid #e2e8f0; margin-top:12px; padding-top:12px;">
+            <div style="font-size:0.8rem; font-weight:600; color:#0ea5e9; margin-bottom:8px;"><i class="bi bi-paperclip"></i> Excused Proof (optional but recommended)</div>
+            <div class="form-group" style="margin-bottom:8px;">
+                <label style="font-size:0.75rem;">Excuse Reason / Remarks</label>
+                <textarea id="excuseReasonInput" class="form-control" rows="2" placeholder="e.g., Medical certificate, family emergency..." style="font-size:0.85rem;"></textarea>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+                <label for="excuseProofFile" class="btn btn-sm" style="background:#f1f5f9; border:1px solid #cbd5e1; color:#334155; cursor:pointer; font-size:0.75rem; padding:6px 10px; border-radius:6px; display:inline-flex; align-items:center; gap:6px;">
+                    <i class="bi bi-upload"></i> Upload Proof
+                    <input type="file" id="excuseProofFile" accept="image/jpeg,image/jpg,image/png,image/webp" style="display:none;" onchange="handleExcuseFileSelect(this)">
+                </label>
+                <button type="button" class="btn btn-sm" onclick="openExcuseCamera()" style="background:#f1f5f9; border:1px solid #cbd5e1; color:#334155; font-size:0.75rem; padding:6px 10px; border-radius:6px; display:inline-flex; align-items:center; gap:6px;">
+                    <i class="bi bi-camera"></i> Capture
+                </button>
+                <button type="button" class="btn btn-sm" onclick="clearExcuseProof()" style="background:white; border:1px solid #e2e8f0; color:#64748b; font-size:0.75rem; padding:6px 10px; border-radius:6px;">Clear</button>
+            </div>
+            <!-- Camera live preview (desktop) -->
+            <div id="excuseCameraWrap" style="display:none; margin-bottom:8px;">
+                <video id="excuseCameraVideo" autoplay playsinline style="width:100%; max-height:220px; object-fit:cover; border-radius:8px; border:1px solid #e2e8f0; background:#000;"></video>
+                <div style="display:flex; gap:8px; margin-top:6px;">
+                    <button type="button" class="btn btn-sm btn-primary" onclick="captureExcusePhoto()" style="font-size:0.75rem;">Take Photo</button>
+                    <button type="button" class="btn btn-sm" onclick="closeExcuseCamera()" style="font-size:0.75rem; background:white; border:1px solid #e2e8f0;">Cancel</button>
+                </div>
+                <canvas id="excuseCameraCanvas" style="display:none;"></canvas>
+            </div>
+            <!-- File preview -->
+            <div id="excuseProofPreviewWrap" style="display:none; margin-bottom:8px; padding:8px; border:1px dashed #cbd5e1; border-radius:8px; background:#f8fafc;">
+                <div style="font-size:0.7rem; color:#64748b; margin-bottom:4px;">Preview:</div>
+                <img id="excuseProofPreviewImg" src="" alt="Proof preview" style="max-width:100%; max-height:200px; border-radius:6px; display:none; border:1px solid #e2e8f0;">
+                <div id="excuseProofFileName" style="font-size:0.7rem; color:#334155; word-break:break-all;"></div>
+                <a id="excuseProofViewLink" href="#" target="_blank" style="font-size:0.7rem; display:none;">View full size</a>
+            </div>
+            <div style="display:flex; gap:8px; justify-content:flex-end;">
+                <button type="button" class="btn btn-sm" onclick="closeQuickPopover()" style="background:white; border:1px solid #e2e8f0; font-size:0.8rem;">Cancel</button>
+                <button type="button" class="btn btn-sm btn-primary" onclick="submitExcusedWithProof()" style="font-size:0.8rem; background:#0ea5e9; border-color:#0ea5e9;"><i class="bi bi-check-circle"></i> Save Excused</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- EXCUSED DETAILS MODAL (view proof) -->
+<div id="excusedDetailsModal" class="modal-overlay" style="display:none;">
+    <div class="modal-container" style="max-width:520px;">
+        <div class="modal-header" style="border-bottom-color:#0ea5e9;">
+            <h4 style="color:#0ea5e9;"><i class="bi bi-file-earmark-text"></i> Excused Details</h4>
+            <button class="modal-close" onclick="closeExcusedDetailsModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div style="background:#f0f9ff; padding:10px 12px; border-radius:8px; margin-bottom:12px; border:1px solid #bae6fd;">
+                <div style="font-size:0.85rem; font-weight:600; color:#0c4a6e;" id="excusedDetailStudent">Student</div>
+                <div style="font-size:0.75rem; color:#475569;">Date: <span id="excusedDetailDate"></span>  Status: <span style="background:#0ea5e9; color:white; padding:2px 6px; border-radius:4px; font-size:0.65rem;">Excused</span></div>
+            </div>
+            <div class="form-group" style="margin-bottom:10px;">
+                <label style="font-size:0.75rem; font-weight:600;">Excuse Reason / Remarks</label>
+                <div id="excusedDetailReason" style="background:#f8fafc; padding:8px 10px; border-radius:6px; border:1px solid #e2e8f0; font-size:0.85rem; min-height:32px; white-space:pre-wrap;"></div>
+            </div>
+            <div class="form-group">
+                <label style="font-size:0.75rem; font-weight:600;">Proof</label>
+                <div id="excusedDetailProofWrap" style="padding:8px; border:1px dashed #cbd5e1; border-radius:8px; background:#f8fafc; text-align:center;">
+                    <img id="excusedDetailProofImg" src="" alt="Proof" style="max-width:100%; max-height:300px; border-radius:6px; display:none; border:1px solid #e2e8f0;">
+                    <div id="excusedDetailProofDoc" style="display:none; padding:12px;">
+                        <i class="bi bi-file-earmark" style="font-size:2rem; color:#64748b;"></i>
+                        <div id="excusedDetailProofDocName" style="font-size:0.75rem; margin-top:6px; word-break:break-all;"></div>
+                        <a id="excusedDetailProofDocLink" href="#" target="_blank" class="btn btn-sm" style="margin-top:8px; background:#0ea5e9; color:white; font-size:0.75rem; padding:6px 12px; border-radius:6px; text-decoration:none;">Open Document</a>
+                    </div>
+                    <div id="excusedDetailNoProof" style="display:none; color:#64748b; font-size:0.8rem; padding:12px;">
+                        <i class="bi bi-inbox" style="font-size:1.5rem; display:block; margin-bottom:4px;"></i>
+                        No proof attached for this excused record.
+                    </div>
+                </div>
+                <a id="excusedDetailViewLink" href="#" target="_blank" style="font-size:0.75rem; display:none; margin-top:6px;">View / Open proof in new tab</a>
+            </div>
+            <div class="modal-actions" style="margin-top:16px; border-top:1px solid #e8ecf1; padding-top:12px; display:flex; justify-content:flex-end; gap:8px;">
+                <button class="btn-secondary" onclick="closeExcusedDetailsModal()">Close</button>
+                <button class="btn-primary" onclick="editExcusedFromDetails()" style="background:#0ea5e9; border-color:#0ea5e9;">Edit Excused</button>
+            </div>
+        </div>
+    </div>
+</div>
+</div><!-- End SF2 Content -->
+
+<!-- ============================================ -->
+<!-- SF4 CONTENT - LEARNER STATUS REPORT -->
+<!-- ============================================ -->
+<!--  SF4 is now shown for all users -->
+<!--  EMPTY CONTAINER - JavaScript will render content here -->
+<div id="sf4Content" class="tab-content">
+    <div class="sf4-container">
+        
+        <!-- SF4 Toolbar - Clean, Minimal, Professional -->
+        <div class="sf4-toolbar no-print hidden-toolbar" id="sf4Toolbar">
+            
+            <div class="d-flex align-items-center gap-2" style="margin-right:auto;">
+                <span style="font-size:0.75rem; font-weight:600; color:#475569; text-transform:uppercase; letter-spacing:0.5px;">
+                    <i class="bi bi-file-text me-1"></i> School Form 4 (SF4)
+                </span>
+                <span class="badge" style="background:#dbeafe; color:#1e40af; font-size:0.6rem; font-weight:600; padding:2px 10px; border-radius:12px;">All Classes</span>
+            </div>
+            
+            <div class="d-flex align-items-center gap-3 flex-wrap">
+                <div class="toolbar-group">
+                    <label>Month</label>
+                    <select id="sf4MonthFilter" class="filter-select">
+                        <option value="1">January</option>
+                        <option value="2">February</option>
+                        <option value="3">March</option>
+                        <option value="4">April</option>
+                        <option value="5">May</option>
+                        <option value="6">June</option>
+                        <option value="7">July</option>
+                        <option value="8">August</option>
+                        <option value="9">September</option>
+                        <option value="10">October</option>
+                        <option value="11">November</option>
+                        <option value="12">December</option>
+                    </select>
+                </div>
+                <div class="toolbar-group">
+                    <label>School Year</label>
+                    <select id="sf4SchoolYearFilter" class="filter-select"></select>
+                </div>
+            </div>
+            
+            <div class="action-group d-flex gap-2">
+                <button class="btn-toolbar" onclick="exportSF4Excel()" title="Export to Excel">
+                    <i class="bi bi-file-earmark-excel" style="color:#22c55e;"></i> Export Excel
+                </button>
+                <button class="btn-toolbar" onclick="printSF4()" title="Print SF4">
+                    <i class="bi bi-printer"></i> Print SF4
+                </button>
+            </div>
+            
+            <span class="record-count" id="sf4RecordCount"></span>
+        </div>
+        
+        <!-- SF4 Content Area - JavaScript will render here -->
+        <div id="sf4ContentArea">
+            <!-- Initial loading state shown by JavaScript -->
+        </div>
+    </div>
+</div>

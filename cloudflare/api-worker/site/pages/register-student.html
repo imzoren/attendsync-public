@@ -1,0 +1,718 @@
+
+
+<!-- Success Modal - Enhanced UI -->
+<div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <!-- Institutional Header -->
+            <div class="modal-header d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-3">
+                    <div id="successStudentPhotoContainer" style="width: 44px; height: 44px; border-radius: 6px; overflow: hidden; border: 1px solid var(--school-gold, #c9a84c); flex-shrink: 0; display: none;">
+                        <img id="successStudentPhoto" src="" alt="Student Photo" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div id="successStudentInitials" style="width: 44px; height: 44px; border-radius: 6px; background: var(--school-maroon, #8b1a1a); display: flex; align-items: center; justify-content: center; color: white; font-size: 16px; font-weight: 700; flex-shrink: 0; border: 1px solid var(--school-gold, #c9a84c);">
+                        S
+                    </div>
+                    <div>
+                        <h5 class="modal-title fw-bold mb-0" style="font-size: 1.05rem;">Student Registration Complete</h5>
+                        <small class="text-muted" id="successStudentNameHeader">Student credentials and attendance QR codes are ready</small>
+                    </div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body py-3">
+                <!-- Status Summary Chips -->
+                <div class="row g-2 mb-3">
+                    <div class="col-sm-3 col-6 text-center">
+                        <div class="p-2 rounded-2 bg-light border">
+                            <span class="text-muted d-block" style="font-size: 0.68rem; font-weight: 600; text-transform: uppercase;">Student ID</span>
+                            <span class="fw-bold text-dark" style="font-size: 0.85rem;" id="successStudentIdShort">---</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-3 col-6 text-center">
+                        <div class="p-2 rounded-2 bg-light border">
+                            <span class="text-muted d-block" style="font-size: 0.68rem; font-weight: 600; text-transform: uppercase;">Attendance QR</span>
+                            <span class="badge bg-success-subtle text-success" style="font-size: 0.72rem;">Generated</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-3 col-6 text-center">
+                        <div class="p-2 rounded-2 bg-light border">
+                            <span class="text-muted d-block" style="font-size: 0.68rem; font-weight: 600; text-transform: uppercase;">Guardian Link</span>
+                            <span class="badge bg-warning-subtle text-warning" style="font-size: 0.72rem;">Pending</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-3 col-6 text-center">
+                        <div class="p-2 rounded-2 bg-light border">
+                            <span class="text-muted d-block" style="font-size: 0.68rem; font-weight: 600; text-transform: uppercase;">Status</span>
+                            <span class="badge bg-success-subtle text-success" style="font-size: 0.72rem;">Active</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Student & Guardian QR Cards -->
+                <div class="row g-3">
+                    <!-- Student QR -->
+                    <div class="col-md-6">
+                        <div class="card h-100 border p-3 text-center">
+                            <div class="mb-2">
+                                <span class="badge bg-light text-dark border px-2 py-1" style="font-size: 0.72rem; font-weight: 600;">
+                                    Student Attendance QR
+                                </span>
+                            </div>
+                            <div style="width: 140px; height: 140px; margin: 0 auto; background: #ffffff; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: center; padding: 8px;">
+                                <img id="successStudentQR" src="" alt="Student QR" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                            </div>
+                            <h6 class="fw-bold mb-0 mt-2 text-dark" id="successStudentName">Student Name</h6>
+                            <p class="text-muted small mb-3" id="successStudentId">ID: ---</p>
+                            <div class="d-flex justify-content-center gap-2 mt-auto">
+                                <button class="btn btn-outline-primary btn-sm" onclick="window.downloadStudentQRFromSuccess()">
+                                    <i class="bi bi-download"></i> Download
+                                </button>
+                                <button class="btn btn-secondary btn-sm" onclick="window.printStudentQRFromSuccess()">
+                                    <i class="bi bi-printer"></i> Print
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Guardian QR -->
+                    <div class="col-md-6">
+                        <div class="card h-100 border p-3 text-center">
+                            <div class="mb-2">
+                                <span class="badge bg-light text-dark border px-2 py-1" style="font-size: 0.72rem; font-weight: 600;">
+                                    Guardian Notification QR
+                                </span>
+                            </div>
+                            <div style="width: 140px; height: 140px; margin: 0 auto; background: #ffffff; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: center; padding: 8px;">
+                                <img id="successGuardianQR" src="" alt="Guardian QR" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                            </div>
+                            <div class="mt-2">
+                                <span class="badge bg-warning-subtle text-warning border border-warning-subtle" id="telegramStatusBadge">
+                                    Pending Linking
+                                </span>
+                            </div>
+                            <div class="text-start text-muted mt-2 p-2 rounded bg-light" style="font-size: 0.72rem; border: 1px solid #eef2f6;">
+                                <div class="mb-1">1. Open Telegram on guardian's phone</div>
+                                <div class="mb-1">2. Scan this QR code</div>
+                                <div>3. Tap "START" to activate SMS/notifications</div>
+                            </div>
+                            <div class="d-flex justify-content-center gap-2 mt-auto pt-2">
+                                <button class="btn btn-outline-primary btn-sm" onclick="window.downloadGuardianQRFromSuccess()">
+                                    <i class="bi bi-download"></i> Download
+                                </button>
+                                <button class="btn btn-secondary btn-sm" onclick="window.printGuardianQRFromSuccess()">
+                                    <i class="bi bi-printer"></i> Print
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer border-top justify-content-end gap-2" style="background: #fafbfc; padding: 12px 20px;">
+                <button class="btn btn-outline-primary btn-sm" onclick="window.printBothQRFromSuccess()">
+                    <i class="bi bi-printer me-1"></i> Print Both
+                </button>
+                <button class="btn btn-primary btn-sm" onclick="window.registerAnother()">
+                    <i class="bi bi-plus-circle me-1"></i> Register Another
+                </button>
+                <button class="btn btn-secondary btn-sm" onclick="window.goToStudents()">
+                    <i class="bi bi-people me-1"></i> View Students
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+@keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    70% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes qrPulse {
+    0% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(40, 167, 69, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0); }
+}
+
+.live-qr-active {
+    animation: qrPulse 2s infinite;
+}
+
+/* ============================================
+   PHASE 4.2 - PENDING ERRORS PANEL STYLES
+   ============================================ */
+.pending-errors-panel {
+    border: 1px solid #ffc107;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 1rem;
+}
+
+.pending-errors-panel .card-header {
+    background-color: #fff3cd;
+    border-bottom: 1px solid #ffc107;
+    padding: 10px 16px;
+}
+
+.pending-errors-panel .card-header h6 {
+    color: #856404;
+    font-weight: 600;
+}
+
+.pending-errors-panel .card-body {
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 8px;
+    background: #f8f9fa;
+}
+
+.pending-error-item {
+    background: #ffffff;
+    border-left: 4px solid #dc3545;
+    padding: 10px 14px;
+    margin-bottom: 6px;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    transition: all 0.2s ease;
+}
+
+.pending-error-item:hover {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    transform: translateX(4px);
+}
+
+.pending-error-item .student-name {
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.pending-error-item .error-message {
+    color: #dc3545;
+    font-size: 0.8rem;
+}
+
+.pending-error-item .badge-secondary {
+    background-color: #6c757d;
+}
+
+/* Field highlight for missing fields */
+.field-missing {
+    border-color: #dc3545 !important;
+    background-color: #fff8f8 !important;
+}
+
+.field-missing:focus {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25) !important;
+}
+
+/* Import Error Badge */
+#importErrorBadge {
+    border-left: 4px solid #ffc107 !important;
+    border-radius: 8px;
+}
+
+#importErrorBadge .btn-close {
+    font-size: 0.75rem;
+    padding: 0.5rem;
+}
+
+#validationIssuesList {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+#validationIssuesList li {
+    padding: 2px 0;
+    font-size: 0.85rem;
+}
+
+/* Scrollbar for pending errors */
+.pending-errors-panel .card-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.pending-errors-panel .card-body::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.pending-errors-panel .card-body::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.pending-errors-panel .card-body::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .pending-error-item .d-flex {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .pending-error-item .fix-error-btn {
+        width: 100%;
+    }
+}
+</style>
+
+<form id="studentForm" method="POST" enctype="multipart/form-data">
+
+    <!-- ============================================ -->
+    <!-- PHASE 4.2 - HIDDEN IMPORT ERROR ID FIELD     -->
+    <!-- ============================================ -->
+    <input type="hidden" id="importErrorId" name="import_error_id" value="">
+    
+    <div class="d-flex justify-content-end mb-3">
+        <button type="button" class="btn btn-secondary-outline btn-sm d-flex align-items-center gap-1" onclick="loadPage('students')">
+            <i class="bi bi-arrow-left"></i> Back to Students
+        </button>
+    </div>
+
+    <div class="row g-3">
+        <!-- LEFT COLUMN - Student Information -->
+        <div class="col-lg-7">
+            
+            <!-- STUDENT IDENTITY -->
+            <div class="card shadow-sm border-0 rounded-3 mb-3">
+                <div class="card-header bg-white border-bottom-0 pt-3 pb-0">
+                    <h6 class="fw-bold mb-0" style="color:var(--school-red);">
+                        <i class="bi bi-person-vcard me-2" style="color:var(--school-gold);"></i>Student Identity
+                    </h6>
+                </div>
+                <div class="card-body">
+                    
+                    <!-- Photo Upload area integrated -->
+                    <div class="row mb-4 align-items-center bg-light p-3 rounded mx-0">
+                        <div class="col-md-3 text-center">
+                            <div class="photo-preview-wrapper" style="width:100px; height:100px; margin:0 auto; border:2px dashed #dee2e6; border-radius:8px; overflow:hidden; background:#fff; display:flex; align-items:center; justify-content:center; position:relative;">
+                                <div id="photoPreview" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; flex-direction:column; color:#adb5bd;">
+                                    <i class="bi bi-person" style="font-size:3rem;"></i>
+                                </div>
+                                <img id="photoPreviewImg" style="width:100%; height:100%; object-fit:cover; display:none;" alt="Student Photo">
+                                <input type="hidden" id="photo_filename" name="photo_filename" value="">
+                            </div>
+                        </div>
+                        <div class="col-md-9">
+                            <div class="d-flex flex-wrap gap-2 mb-2">
+                                <button type="button" class="btn btn-outline-primary btn-sm" id="captureCameraBtn">
+                                    <i class="bi bi-camera me-1"></i> Camera
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm" id="uploadImageBtn">
+                                    <i class="bi bi-upload me-1"></i> Upload
+                                </button>
+                                <button type="button" class="btn btn-outline-danger btn-sm" id="removePhotoBtn" style="display:none;">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                            <div class="text-muted small">Max 5MB (JPG, PNG, WEBP)</div>
+                            <input type="file" id="fileInput" name="student_photo" accept=".jpg,.jpeg,.png,.webp" style="display:none;">
+                            <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none;">
+                            
+                            <!-- Camera Container -->
+                            <div id="cameraContainer" style="display:none; margin-top:10px; position:relative; width:100%; max-width:200px; height:150px; background:#000; border-radius:8px; overflow:hidden;">
+                                <video id="cameraVideo" style="width:100%; height:100%; object-fit:cover;" autoplay></video>
+                                <div style="position:absolute; bottom:5px; left:0; right:0; text-align:center; background:rgba(0,0,0,0.6); padding:5px;">
+                                    <button type="button" class="btn btn-success btn-sm" id="capturePhotoBtn">
+                                        <i class="bi bi-camera"></i> Capture
+                                    </button>
+                                    <button type="button" class="btn btn-secondary btn-sm" id="closeCameraBtn">
+                                        <i class="bi bi-x"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small" for="school_id">School ID <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="school_id" name="school_id" placeholder="ASNHS-2026-0001 or numbers only" required>
+                            <div class="invalid-feedback">School ID is required</div>
+                        </div>
+                        <div class="col-md-6"></div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small" for="first_name">First Name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="first_name" name="first_name" placeholder="First Name" required>
+                            <div class="invalid-feedback">First Name is required</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small" for="middle_name">Middle Name</label>
+                            <input type="text" class="form-control" id="middle_name" name="middle_name" placeholder="Middle Name">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small" for="last_name">Last Name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="last_name" name="last_name" placeholder="Last Name" required>
+                            <div class="invalid-feedback">Last Name is required</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small" for="gender">Gender <span class="text-danger">*</span></label>
+                            <select class="form-select" id="gender" name="gender" required>
+                                <option selected disabled>Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <div class="invalid-feedback">Gender is required</div>
+                        </div>
+                        <!-- Other Gender Options -->
+                        <div class="col-md-6" id="otherGenderContainer" style="display:none;">
+                            <label class="form-label fw-semibold small" for="other_gender">Specify Gender</label>
+                            <select class="form-select" id="other_gender" name="other_gender">
+                                <option selected disabled>Select...</option>
+                                <option value="Gay">Gay</option>
+                                <option value="Lesbian">Lesbian</option>
+                                <option value="Transgender">Transgender</option>
+                                <option value="Non-binary">Non-binary</option>
+                                <option value="Prefer not to say">Prefer not to say</option>
+                            </select>
+                            <div class="invalid-feedback">Please specify your gender</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small" for="birthdate">Birthdate</label>
+                            <input type="date" class="form-control" id="birthdate" name="birthdate">
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label fw-semibold small" for="address">Address <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="address" name="address" placeholder="Student Address" required>
+                            <div class="invalid-feedback">Address is required</div>
+                            <small class="text-muted">Enter the complete address including Purok/Zone, Barangay, City/Municipality, Province, and Region.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACADEMIC INFORMATION -->
+            <div class="card shadow-sm border-0 rounded-3 mb-3">
+                <div class="card-header bg-white border-bottom-0 pt-3 pb-0">
+                    <h6 class="fw-bold mb-0" style="color:var(--school-red);">
+                        <i class="bi bi-mortarboard me-2" style="color:var(--school-gold);"></i>Academic Information
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small" for="grade">Grade <span class="text-danger">*</span></label>
+                            <select class="form-select" id="grade" name="grade" required>
+                                <option selected disabled>Select Grade</option>
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+                                <option value="10">10</option>
+                                <option value="11">11</option>
+                                <option value="12">12</option>
+                            </select>
+                            <div class="invalid-feedback">Grade is required</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small" for="section">Section <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="section" name="section" 
+                                placeholder="Type or select..." 
+                                list="sectionSuggestions" required autocomplete="off">
+                            <datalist id="sectionSuggestions"></datalist>
+                            <div class="invalid-feedback">Section is required</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small">Enrollment Type <span class="text-danger">*</span></label>
+                            <div class="d-flex gap-3 mt-1">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="enrollment_type" id="enrollmentNew" value="new" checked>
+                                    <label class="form-check-label fw-semibold small" for="enrollmentNew">New Student</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="enrollment_type" id="enrollmentTransfer" value="transfer">
+                                    <label class="form-check-label fw-semibold small" for="enrollmentTransfer">Transfer In</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PARENT / GUARDIAN INFORMATION -->
+            <div class="card shadow-sm border-0 rounded-3 mb-3">
+                <div class="card-header bg-white border-bottom-0 pt-3 pb-0">
+                    <h6 class="fw-bold mb-0" style="color:var(--school-red);">
+                        <i class="bi bi-people me-2" style="color:var(--school-gold);"></i>Parent / Guardian Information
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small" for="father_name">Father's Name</label>
+                            <input type="text" class="form-control" id="father_name" name="father_name" placeholder="Father's Name">
+                            <small class="text-muted">Letters, spaces, hyphens, apostrophes, periods (initials)</small>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small" for="mother_name">Mother's Name</label>
+                            <input type="text" class="form-control" id="mother_name" name="mother_name" placeholder="Mother's Name">
+                            <small class="text-muted">Letters, spaces, hyphens, apostrophes, periods (initials)</small>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small" for="guardian_name">Guardian Name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="guardian_name" name="guardian_name" placeholder="Guardian's Full Name" required>
+                            <div class="invalid-feedback">Guardian Name is required</div>
+                            <small class="text-muted">Letters, spaces, hyphens, apostrophes, periods (initials)</small>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small" for="guardian_relationship">Relationship <span class="text-danger">*</span></label>
+                            <select class="form-select" id="guardian_relationship" name="guardian_relationship" required>
+                                <option selected disabled>Select Relationship</option>
+                                <option value="Parent">Parent</option>
+                                <option value="Grandparent">Grandparent</option>
+                                <option value="Guardian">Guardian</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <div class="invalid-feedback">Relationship is required</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small" for="guardian_contact">Guardian Contact <span class="text-danger">*</span></label>
+                            <input type="tel" class="form-control" id="guardian_contact" name="guardian_contact" placeholder="09123456789 or +639123456789" required>
+                            <div class="invalid-feedback">Guardian Contact is required</div>
+                            <small class="text-muted">Numbers only (e.g., 09123456789)</small>
+                        </div>
+                        <div class="col-md-6">
+                            <!-- Empty column for layout spacing -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- FORM BUTTONS -->
+            <div class="d-flex gap-2 flex-wrap mb-4">
+                <button type="submit" class="btn text-white shadow-sm" style="background-color: var(--school-red);" id="saveStudentBtn"><i class="bi bi-save me-1"></i> Save Student</button>
+                <button type="reset" class="btn btn-outline-secondary bg-white shadow-sm" id="resetFormBtn"><i class="bi bi-arrow-counterclockwise me-1"></i> Reset</button>
+                <button type="button" class="btn btn-outline-danger bg-white shadow-sm" onclick="loadPage('students')"><i class="bi bi-x-circle me-1"></i> Cancel</button>
+            </div>
+        </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="col-lg-5">
+        <!-- LIVE STUDENT QR CODE -->
+        <div class="card shadow-sm border-0 rounded-3 mb-3" style="background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%); border: 2px solid var(--school-gold, #c9a84c) !important;">
+            <div class="card-header bg-white border-bottom-0 pt-3 pb-0" style="background: transparent !important;">
+                <h6 class="fw-bold mb-0" style="color:var(--school-red);">
+                    <i class="bi bi-qr-code me-2" style="color:var(--school-gold);"></i>Student QR
+                </h6>
+            </div>
+            <div class="card-body text-center">
+                <div id="liveQRContainer" style="position: relative; display: inline-block;">
+                    <div id="liveQRWrapper" style="background: white; padding: 15px; border-radius: 12px; border: 2px solid #e9ecef; display: inline-block; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: all 0.3s ease;">
+                        <div id="liveQRPlaceholder" style="width: 150px; height: 150px; display: flex; align-items: center; justify-content: center; flex-direction: column; color: #adb5bd;">
+                            <i class="bi bi-qr-code" style="font-size: 5rem;"></i>
+                            <p class="text-muted small mt-2 mb-0">Enter details</p>
+                        </div>
+                        <img id="liveQRImage" src="" alt="Live QR" style="display: none; width: 150px; height: 150px; object-fit: contain;">
+                    </div>
+                    <div id="liveQRStatus" style="position: absolute; top: -8px; right: -8px;">
+                        <span class="badge bg-secondary bg-opacity-75 text-white" style="font-size: 0.6rem; padding: 4px 10px; border-radius: 20px; border: 2px solid white;">
+                            <i class="bi bi-circle-fill text-warning me-1" style="font-size: 0.4rem;"></i> Live
+                        </span>
+                    </div>
+                </div>
+                <div class="mt-2">
+                    <h6 class="fw-bold mb-0" id="liveStudentName" style="color: #1a1a1a; font-size: 0.85rem;">Enter student details</h6>
+                    <p class="text-muted small mb-0" id="liveStudentId">ID: <span id="liveStudentIdValue">---</span></p>
+                    <div class="mt-1">
+                        <span class="badge bg-success bg-opacity-10 text-success" id="liveQRReady" style="display: none;">
+                            <i class="bi bi-check-circle-fill me-1"></i> Ready
+                        </span>
+                        <span class="badge bg-warning bg-opacity-10 text-warning" id="liveQRWaiting" style="display: inline-block;">
+                            <i class="bi bi-clock me-1"></i> Waiting
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LIVE GUARDIAN TELEGRAM QR CODE -->
+        <div class="card shadow-sm border-0 rounded-3 mb-3" style="background: linear-gradient(135deg, #f0f8ff 0%, #fff 100%); border: 2px solid #0088cc !important;">
+            <div class="card-header bg-white border-bottom-0 pt-3 pb-0" style="background: transparent !important;">
+                <h6 class="fw-bold mb-0" style="color:#0088cc;">
+                    <i class="bi bi-telegram me-2"></i>Guardian QR
+                </h6>
+            </div>
+            <div class="card-body text-center">
+                <div id="liveGuardianQRContainer" style="position: relative; display: inline-block;">
+                    <div id="liveGuardianQRWrapper" style="background: white; padding: 15px; border-radius: 12px; border: 2px solid #e9ecef; display: inline-block; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: all 0.3s ease;">
+                        <div id="liveGuardianQRPlaceholder" style="width: 150px; height: 150px; display: flex; align-items: center; justify-content: center; flex-direction: column; color: #adb5bd;">
+                            <i class="bi bi-qr-code" style="font-size: 5rem;"></i>
+                            <p class="text-muted small mt-2 mb-0">Enter details</p>
+                        </div>
+                        <img id="liveGuardianQRImage" src="" alt="Live Guardian QR" style="display: none; width: 150px; height: 150px; object-fit: contain;">
+                    </div>
+                    <div id="liveGuardianQRStatus" style="position: absolute; top: -8px; right: -8px;">
+                        <span class="badge bg-secondary bg-opacity-75 text-white" style="font-size: 0.6rem; padding: 4px 10px; border-radius: 20px; border: 2px solid white;">
+                            <i class="bi bi-circle-fill text-warning me-1" style="font-size: 0.4rem;"></i> Live
+                        </span>
+                    </div>
+                </div>
+                <div class="mt-2">
+                    <h6 class="fw-bold mb-0" id="liveGuardianName" style="color: #1a1a1a; font-size: 0.85rem;">Guardian QR</h6>
+                    <p class="text-muted small mb-0" id="liveGuardianStatus">
+                        <span class="badge bg-info bg-opacity-10 text-info">
+                            <i class="bi bi-clock me-1"></i> Issued after registration
+                        </span>
+                    </p>
+                    <div class="text-start small text-muted mt-1" style="font-size: 0.65rem; background: #f0f7ff; padding: 4px 10px; border-radius: 6px;">
+                        <div class="d-flex align-items-center gap-1">
+                            <i class="bi bi-shield-check text-success"></i>
+                            <span>One-time setup only</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-1">
+                            <i class="bi bi-info-circle text-info"></i>
+                            <span>Scan with Telegram app</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+<!-- IMPORT STUDENTS -->
+<div class="card shadow-sm border-0 rounded-3">
+    <div class="card-header bg-white border-bottom-0 pt-3 pb-0">
+        <h6 class="fw-bold mb-0" style="color:var(--school-red);">
+            <i class="bi bi-file-arrow-up me-2" style="color:var(--school-gold);"></i>Import Students
+        </h6>
+    </div>
+    <div class="card-body">
+        <!-- Excel File Upload -->
+        <div class="border rounded-3 p-4 text-center" style="border-style:dashed !important; background:#f8f9fa; cursor:pointer; transition: all 0.3s ease;" 
+             id="importDropZone" 
+             onmouseover="this.style.background='#e9ecef'" 
+             onmouseout="this.style.background='#f8f9fa'"
+             onclick="document.getElementById('import_file').click();">
+            <i class="bi bi-cloud-upload" style="font-size:2.5rem; color:#adb5bd;"></i>
+            <p class="mb-0 mt-2"><strong>Drag & Drop</strong> or click to browse</p>
+            <small class="text-muted">Supported: .xlsx, .xls, .csv</small>
+            <input type="file" class="d-none" id="import_file" name="import_file" accept=".xlsx,.xls,.csv" onchange="updateFilePreview()">
+        </div>
+        
+        <!-- File Preview -->
+        <div id="filePreviewContainer" class="as-file-card" style="display:none; margin-top:10px;">
+            <div class="as-file-card__row d-flex align-items-center justify-content-between bg-light p-2 rounded-3 border">
+                <div class="as-file-card__main d-flex align-items-center gap-2 min-w-0">
+                    <i class="bi bi-file-earmark-excel text-success as-file-card__icon" style="font-size:1.5rem; flex-shrink:0;" aria-hidden="true"></i>
+                    <div class="as-file-card__info min-w-0">
+                        <span id="fileNameDisplay" class="fw-semibold small as-file-card__name">file.xlsx</span>
+                        <span id="fileSizeDisplay" class="text-muted small as-file-card__size">(0 KB)</span>
+                        <span id="fileStatusDisplay" class="badge bg-success bg-opacity-10 text-success as-file-card__status" style="font-size:0.6rem;">
+                            <i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i> Ready to import
+                        </span>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-danger as-file-card__remove" onclick="clearFilePreview()" aria-label="Remove selected file" title="Remove selected file">
+                    <i class="bi bi-x-circle" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Photo Folder Upload (Optional) -->
+        <div class="border rounded-3 p-4 text-center mt-3" style="border-style:dashed !important; background:#f0f7ff; border-color:#c9a84c !important; cursor:pointer;" 
+             onclick="document.getElementById('photo_folder').click();">
+            <i class="bi bi-images" style="font-size:2.5rem; color:var(--school-gold);"></i>
+            <p class="mb-0 mt-2">
+                <strong>Select Photo Folder</strong>
+                <span class="text-muted small">(Optional)</span>
+            </p>
+            <small class="text-muted">Select folder containing student photos (JPG, PNG, WEBP)</small>
+            <input type="file" class="d-none" id="photo_folder" name="photo_folder" webkitdirectory multiple onchange="updatePhotoPreview()">
+            <div class="mt-2">
+                <button type="button" class="btn btn-outline-secondary btn-sm" onclick="event.stopPropagation(); document.getElementById('photo_zip').click();">
+                    <i class="bi bi-file-earmark-zip me-1"></i> Or select a ZIP of photos
+                </button>
+                <input type="file" class="d-none" id="photo_zip" name="photo_zip" accept=".zip" onchange="updatePhotoPreview()">
+                <div id="photoZipDisplay" class="text-muted small mt-1"></div>
+                <small class="text-muted d-block">ZIP files inside must be named by School ID (e.g. ASNHS-2026-001.jpg), max 10 MB.</small>
+            </div>
+            <div id="photoCountDisplay" class="text-muted small mt-2"></div>
+        </div>
+        
+        <!-- Photo Preview -->
+        <div id="photoPreviewContainer" style="display:none; margin-top:10px;">
+            <div class="d-flex align-items-center justify-content-between bg-light p-2 rounded-3 border border-warning">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-images text-warning" style="font-size:1.5rem;"></i>
+                    <div>
+                        <span id="photoCountLabel" class="fw-semibold small">0 photos selected</span>
+                        <br>
+                        <span id="photoStatusDisplay" class="badge bg-warning bg-opacity-10 text-warning" style="font-size:0.6rem;">
+                            <i class="bi bi-clock me-1"></i> Ready to match
+                        </span>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-danger" onclick="clearPhotoPreview()">
+                    <i class="bi bi-x-circle"></i>
+                </button>
+            </div>
+        </div>
+
+<div class="d-flex gap-2 mt-3 flex-wrap">
+    <button type="button" class="btn btn-outline-secondary btn-sm flex-grow-1" onclick="document.getElementById('import_file').click();">
+        <i class="bi bi-folder2-open me-1"></i> Browse Excel
+    </button>
+    <button type="button" class="btn btn-outline-secondary btn-sm flex-grow-1" onclick="document.getElementById('photo_folder').click();">
+        <i class="bi bi-folder me-1"></i> Browse Photos
+    </button>
+    <button type="button" class="btn btn-outline-info btn-sm flex-grow-1" onclick="window.downloadImportTemplate();">
+        <i class="bi bi-file-earmark-arrow-down me-1"></i> Template
+    </button>
+</div>
+
+<div class="d-flex gap-2 mt-2">
+    <button type="button" class="btn btn-outline-primary btn-sm flex-grow-1" onclick="window.previewImport();">
+        <i class="bi bi-eye me-1"></i> Preview
+    </button>
+    <button type="button" class="btn btn-success btn-sm flex-grow-1" id="importBtn" onclick="window.handleImport();">
+        <i class="bi bi-upload me-1"></i> Import
+    </button>
+</div>
+
+        <!-- Import Progress -->
+        <div id="importProgressContainer" style="display:none; margin-top:10px;">
+            <div class="d-flex align-items-center gap-2">
+                <div class="spinner-border spinner-border-sm text-success" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <span class="small" id="importProgressText">Importing students...</span>
+            </div>
+            <div class="progress mt-1" style="height: 6px;">
+                <div class="progress-bar progress-bar-striped progress-bar-animated bg-success" id="importProgressBar" style="width: 0%;"></div>
+            </div>
+        </div>
+
+        <hr class="my-3">
+
+        <h6 class="fw-bold small text-secondary mb-2">Recent Imports</h6>
+        <div class="table-responsive" style="max-height: 200px; overflow-y: auto;">
+            <table class="table table-sm table-borderless mb-0">
+                <tbody id="recentImportsTableBody">
+                    <tr>
+                        <td colspan="3" class="text-center py-3 text-muted">
+                            <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                            Loading recent imports...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>    
+        </div>
+    </div>
+</div>
+
+        <!-- ============================================ -->
+        <!-- PHASE 4.2 - PENDING IMPORT ERRORS CONTAINER  -->
+        <!-- ============================================ -->
+        <div id="pendingErrorsContainer"></div>
+
+    </div>
+    </div>
+
+</form>
+<!-- All JavaScript has been moved to js/students/students.js -->

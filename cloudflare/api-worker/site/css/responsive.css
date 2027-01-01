@@ -1,0 +1,4652 @@
+/* ============================================
+   AttendSync — RESPONSIVE LAYER (loaded LAST)
+   Breakpoints:
+     mobile  320–767.98
+     tablet  768–1199.98  (drawer nav)
+     desktop 1200–1439.99 (static sidebar)
+     large   ≥1440
+   UI only — no business logic.
+   Structure-first reflow (cards/stacks/drawers),
+   NOT desktop components shrunk to phone width.
+   ============================================ */
+
+/* --------------------------------------------
+   0. TOKENS
+-------------------------------------------- */
+:root {
+    --page-pad-x: 1.75rem;
+    --drawer-w: 272px;
+    --topbar-h: 72px;
+    --touch-min: 44px;
+    --card-mobile-radius: 14px;
+    --card-mobile-border: #e8ecf1;
+    --card-mobile-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --label-muted: #94a3b8;
+    --app-visual-viewport-top: 0px;
+    --app-visual-height: 100dvh;
+    --app-keyboard-inset: 0px;
+}
+
+/* --------------------------------------------
+   1. GLOBAL GUARDS
+-------------------------------------------- */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+img[alt="Student QR"],
+img[alt="Guardian QR"],
+.qr-img,
+.qr-box img,
+.qr-code img {
+    max-width: 100% !important;
+    height: auto !important;
+}
+
+#page-content,
+.main-content {
+    min-width: 0;
+}
+
+/* Page-level overflow guard — wrappers own horizontal scroll;
+   body clips stray overflow without creating a scroll container on html
+   (keeps position:sticky table headers working inside their wrappers) */
+html {
+    max-width: 100%;
+}
+
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.table-responsive,
+.table-wrap,
+.log-table-wrapper,
+.risk-table-wrapper,
+.table-scroll-official,
+.students-table-wrapper,
+.users-table-wrapper,
+.attendance-report-wrapper {
+    max-width: 100%;
+}
+
+/* Safe truncation helpers (presentation only) */
+.topbar-page-title,
+.chat-header-name,
+.chat-header-sub,
+.student-item-name,
+.student-item-preview {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* --------------------------------------------
+   2. SHELL — DRAWER NAV (≤1199.98) + TOPBAR
+-------------------------------------------- */
+
+/* Hamburger: Bootstrap d-lg-none hides ≥992 — show through tablet range */
+@media (max-width: 1199.98px) {
+    .topbar .toggle-sidebar {
+        display: flex !important;
+        width: var(--touch-min);
+        height: var(--touch-min);
+        flex-shrink: 0;
+    }
+
+    .sidebar {
+        transform: translateX(-100%);
+        width: var(--drawer-w);
+        max-width: 86vw;
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        box-shadow: none !important;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+        box-shadow: 8px 0 40px rgba(0, 0, 0, 0.25) !important;
+    }
+
+    /* Kill broken ::before overlay (clipped by transformed ancestor) */
+    .sidebar.open::before {
+        content: none !important;
+        display: none !important;
+    }
+
+    .main-content {
+        margin-left: 0 !important;
+    }
+
+    /* Topbar wraps: row1 = menu/title/bell/profile, search may sit inline (tablet) or own row (mobile) */
+    .topbar {
+        flex-wrap: wrap;
+        gap: 10px 12px;
+        min-height: 64px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    .topbar-right {
+        display: contents;
+    }
+
+    .topbar-left {
+        flex: 1 1 auto;
+        min-width: 0;
+        gap: 0.65rem;
+    }
+
+    .notification-bell-wrap .dashboard-notification-btn,
+    .notification-bell-wrap button {
+        min-width: var(--touch-min);
+        min-height: var(--touch-min);
+    }
+
+    .topbar .profile-trigger {
+        min-height: var(--touch-min);
+    }
+
+    .topbar-wrapper {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}
+
+/* Tablet (768–1199): keep search inline on the header row when space allows */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+    .topbar .search-wrap {
+        order: 0;
+        flex: 1 1 min(320px, 36vw);
+        width: auto !important;
+        max-width: 420px !important;
+        height: 44px;
+    }
+
+    .topbar {
+        flex-wrap: nowrap;
+    }
+
+    .topbar-right {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex-shrink: 0;
+    }
+}
+
+/* Mobile (≤767): full-width search on its own row below the compact header */
+@media (max-width: 767.98px) {
+    .topbar .search-wrap {
+        order: 3;
+        flex: 1 1 100%;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 44px;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+    }
+
+    .topbar-right {
+        display: contents;
+    }
+
+    /* Compact identity: MENU · title · bell · profile */
+    .topbar-breadcrumb-wrap,
+    .page-context {
+        display: none !important;
+    }
+}
+
+/* Drawer overlay (real element created by js/core/responsive.js) */
+.nav-drawer-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 1040; /* sidebar = 1050, modals = 1055 */
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.nav-drawer-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+body.nav-drawer-open {
+    overflow: hidden;
+}
+
+/* Drawer scrolls independently and fits viewport */
+.sidebar {
+    max-height: 100dvh;
+}
+
+.sidebar .sidebar-scroll {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+}
+
+/* Page shell padding ladder — keep topbar-wrapper margins in sync with .main-content padding */
+@media (max-width: 1199.98px) {
+    .main-content {
+        padding: 1rem 1.15rem 1.5rem;
+    }
+
+    .topbar-wrapper {
+        padding: 1rem 1.15rem 0;
+        margin: -1rem -1.15rem 1.25rem -1.15rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .main-content {
+        padding: 0.85rem 0.85rem 1.25rem;
+    }
+
+    .topbar-wrapper {
+        padding: 0.75rem 0.85rem 0;
+        margin: -0.75rem -0.85rem 1.1rem -0.85rem;
+    }
+
+    .topbar {
+        border-radius: 14px;
+        padding-left: 12px;
+        padding-right: 12px;
+        gap: 8px;
+    }
+
+    .topbar-page-title {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 479.98px) {
+    .main-content {
+        padding: 0.65rem 0.65rem 1.1rem;
+    }
+
+    .topbar-wrapper {
+        padding: 0.6rem 0.65rem 0;
+        margin: -0.6rem -0.65rem 1rem -0.65rem;
+    }
+}
+
+/* --------------------------------------------
+   3. TYPOGRAPHY / TOUCH / FORMS (mobile)
+-------------------------------------------- */
+@media (max-width: 767.98px) {
+    /* 16px inputs prevent iOS auto-zoom */
+    .form-control,
+    .form-select,
+    input[type="text"],
+    input[type="search"],
+    input[type="password"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="date"],
+    input[type="time"],
+    select,
+    textarea {
+        font-size: 16px !important;
+    }
+
+    .btn {
+        min-height: var(--touch-min);
+    }
+
+    .btn-sm {
+        min-height: 38px;
+    }
+
+    .nav-link,
+    .settings-nav-item,
+    .reports-tab,
+    .scanner-tab,
+    .risk-tab {
+        min-height: 40px;
+    }
+
+    .dropdown-item {
+        min-height: 40px;
+    }
+
+    h1, h2, h3 {
+        word-break: break-word;
+    }
+
+    /* Never letter-stack labels */
+    .kpi-label,
+    .stat-label,
+    .risk-card-label,
+    .form-label,
+    .filter-group label,
+    .toolbar-group label {
+        white-space: normal;
+        overflow-wrap: break-word;
+        word-break: normal;
+        line-height: 1.35;
+    }
+
+    .card,
+    .settings-card,
+    .risk-card {
+        border-radius: 14px !important;
+    }
+
+    /* Forms: intentional one-column stack */
+    .row.g-3 > [class*="col-md"],
+    .row.g-2 > [class*="col-md"],
+    .row.g-3 > [class*="col-lg"],
+    .row.g-2 > [class*="col-lg"] {
+        --bs-gutter-y: 0.75rem;
+    }
+
+    /* Buttons stack naturally when wrapped */
+    .modal-footer {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .modal-footer .btn {
+        flex: 1 1 calc(50% - 4px);
+        min-width: 120px;
+    }
+}
+
+@media (max-width: 479.98px) {
+    .btn:not(.btn-sm):not(.icon-btn) {
+        padding-left: 0.9rem;
+        padding-right: 0.9rem;
+        font-size: 0.92rem;
+    }
+
+    .modal-footer .btn {
+        flex: 1 1 100%;
+    }
+}
+
+/* --------------------------------------------
+   3b. GENERIC TOOLBARS + SEARCH
+-------------------------------------------- */
+.student-toolbar,
+.users-toolbar,
+.attendance-toolbar,
+.risk-filters,
+.report-search-wrapper {
+    max-width: 100%;
+}
+
+/* Mobile: Add full-width → Search full-width → Print/Import/Export grid */
+@media (max-width: 767.98px) {
+    .student-toolbar {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: stretch !important;
+        gap: 8px !important;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    /* Flatten the button group so Add can sit above search */
+    .student-toolbar > .d-flex {
+        display: contents !important;
+    }
+
+    .student-toolbar > .d-flex > .btn-maroon-primary {
+        order: 1;
+        grid-column: 1 / -1;
+        width: 100%;
+        justify-content: center;
+        min-height: var(--touch-min);
+    }
+
+    .student-toolbar > .search-wrapper {
+        order: 2;
+        grid-column: 1 / -1;
+        flex: 1 1 auto !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        height: var(--touch-min);
+    }
+
+    .student-toolbar > .d-flex > :not(.btn-maroon-primary) {
+        order: 3;
+        min-width: 0;
+        width: 100%;
+    }
+
+    .student-toolbar .dropdown {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .student-toolbar .dropdown .btn,
+    .student-toolbar .dropdown-toggle {
+        width: 100%;
+        justify-content: center;
+        min-height: var(--touch-min);
+    }
+
+    .student-toolbar > .d-flex > .btn-toolbar-action {
+        justify-content: center;
+        min-height: var(--touch-min);
+    }
+
+    .student-toolbar .dropdown-menu {
+        min-width: min(260px, calc(100vw - 32px)) !important;
+    }
+
+    /* Filters stack full-width */
+    .filters-bar {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+        padding: 12px !important;
+    }
+
+    .filters-bar .filter-group {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        width: 100% !important;
+    }
+
+    .filters-bar select {
+        width: 100%;
+        min-width: 0 !important;
+        height: var(--touch-min) !important;
+        font-size: 16px !important;
+    }
+
+    .filters-bar .ms-auto {
+        margin-left: 0 !important;
+        width: 100% !important;
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        justify-content: stretch !important;
+    }
+
+    .filters-bar .ms-auto .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* Generic search inputs go full-width under the header */
+    .search-wrapper {
+        max-width: 100%;
+    }
+
+    .search-wrapper input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* Bulk actions wrap cleanly */
+    #bulkActionsBar {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+
+    #bulkActionsBar > div {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    #bulkActionsBar .btn {
+        flex: 1 1 calc(50% - 4px);
+        justify-content: center;
+    }
+}
+
+/* Tablet: wrapped toolbar row (not a squeezed desktop row) */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+    .student-toolbar .search-wrapper {
+        min-width: 200px !important;
+        max-width: 320px !important;
+        flex: 1 1 200px;
+    }
+
+    .filters-bar {
+        gap: 10px 14px;
+    }
+}
+
+/* --------------------------------------------
+   4. TABLES
+   Strategy: controlled scroll inside wrapper
+   (tablet/desktop) + card transforms on mobile
+-------------------------------------------- */
+.log-table-wrapper,
+.table-scroll-official,
+.risk-table-wrapper,
+.students-table-wrapper,
+.users-table-wrapper,
+.attendance-report-wrapper,
+.table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+}
+
+/* SF2 matrix (student × days) keeps horizontal scroll — cards would destroy sheet semantics */
+.table-scroll-official .attendance-official {
+    min-width: 640px;
+}
+
+@media (max-width: 767.98px) {
+    .table-wrap table,
+    .reports-table-wrapper table,
+    .attendance-table-container table {
+        min-width: 620px;
+    }
+
+    .table td,
+    .table th {
+        white-space: nowrap;
+    }
+
+    .table td .btn,
+    .table td .dropdown {
+        white-space: nowrap;
+    }
+
+    /* Page must not scroll because one table is wide — only the wrapper */
+    .table-wrap,
+    .attendance-report-wrapper {
+        max-width: 100%;
+        border-radius: 12px;
+    }
+}
+
+/* --------------------------------------------
+   4b. REPORT TABLE — mobile cards (8 cols)
+-------------------------------------------- */
+@media (max-width: 767.98px) {
+    .attendance-report-wrapper {
+        overflow: visible !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border-radius: 14px !important;
+    }
+
+    .attendance-report-table {
+        min-width: 0 !important;
+        width: 100%;
+        display: block;
+        table-layout: auto !important;
+    }
+
+    .attendance-report-table thead {
+        display: none;
+    }
+
+    .attendance-report-table tbody {
+        display: block;
+        padding: 10px 8px;
+    }
+
+    .attendance-report-table tbody tr:has(td[colspan]) {
+        display: block;
+        border: none !important;
+        background: transparent !important;
+        padding: 8px 4px !important;
+        margin: 0 !important;
+    }
+
+    .attendance-report-table tbody tr:has(td[colspan]) td {
+        display: block !important;
+        border: none !important;
+        padding: 0 !important;
+        text-align: center !important;
+        white-space: normal !important;
+    }
+
+    .attendance-report-table tbody tr:has(td[colspan]) td::before {
+        content: none !important;
+    }
+
+    .attendance-report-table tbody tr:not(:has(td[colspan])) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-areas:
+            "name   status"
+            "id     id"
+            "grade  section"
+            "time   remarks";
+        gap: 4px 10px;
+        margin: 0 6px 10px;
+        padding: 12px;
+        background: #fff;
+        border: 1px solid var(--card-mobile-border);
+        border-radius: 12px;
+        box-shadow: var(--card-mobile-shadow);
+    }
+
+    .attendance-report-table tbody tr:not(:has(td[colspan])) td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        border: none !important;
+        padding: 3px 0 !important;
+        text-align: right;
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        font-size: 0.8rem;
+        min-width: 0 !important;
+        width: auto !important;
+        max-width: none !important;
+        vertical-align: initial;
+    }
+
+    .attendance-report-table tbody tr:not(:has(td[colspan])) td:nth-child(1) {
+        display: none !important;
+    }
+
+    .attendance-report-table tbody tr:not(:has(td[colspan])) td:nth-child(2) {
+        grid-area: name;
+        display: block !important;
+        text-align: left !important;
+        font-weight: 600;
+        color: #0f172a;
+        font-size: 0.92rem;
+        padding: 0 !important;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+
+    .attendance-report-table tbody tr:not(:has(td[colspan])) td:nth-child(3) {
+        grid-area: id;
+        justify-content: flex-start;
+        text-align: left !important;
+        font-family: monospace;
+        font-size: 0.72rem;
+        color: #64748b;
+        border-bottom: 1px dashed #eef2f7 !important;
+        padding-bottom: 6px !important;
+        margin-bottom: 2px;
+    }
+
+    .attendance-report-table tbody tr:not(:has(td[colspan])) td:nth-child(4) {
+        grid-area: grade;
+        justify-content: space-between;
+    }
+
+    .attendance-report-table tbody tr:not(:has(td[colspan])) td:nth-child(5) {
+        grid-area: section;
+        justify-content: space-between;
+    }
+
+    .attendance-report-table tbody tr:not(:has(td[colspan])) td:nth-child(6) {
+        grid-area: status;
+        justify-content: flex-end;
+        padding: 0 !important;
+    }
+
+    .attendance-report-table tbody tr:not(:has(td[colspan])) td:nth-child(7) {
+        grid-area: time;
+        font-family: monospace;
+        font-size: 0.76rem;
+    }
+
+    .attendance-report-table tbody tr:not(:has(td[colspan])) td:nth-child(8) {
+        grid-area: remarks;
+        font-size: 0.76rem;
+        color: #64748b;
+    }
+
+    .attendance-report-table tbody tr:not(:has(td[colspan])) td:nth-child(3)::before {
+        content: "ID";
+    }
+
+    .attendance-report-table tbody tr:not(:has(td[colspan])) td:nth-child(4)::before {
+        content: "Grade";
+    }
+
+    .attendance-report-table tbody tr:not(:has(td[colspan])) td:nth-child(5)::before {
+        content: "Sec";
+    }
+
+    .attendance-report-table tbody tr:not(:has(td[colspan])) td:nth-child(7)::before {
+        content: "Time In";
+    }
+
+    .attendance-report-table tbody tr:not(:has(td[colspan])) td:nth-child(8)::before {
+        content: "Remarks";
+    }
+
+    .attendance-report-table tbody tr:not(:has(td[colspan])) td::before {
+        flex: 0 0 auto;
+        font-weight: 600;
+        font-size: 0.66rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--label-muted);
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    .attendance-report-table tbody tr:not(:has(td[colspan])) td:nth-child(4),
+    .attendance-report-table tbody tr:not(:has(td[colspan])) td:nth-child(5) {
+        font-size: 0.78rem;
+        color: #475569;
+        font-weight: 500;
+    }
+}
+
+/* --------------------------------------------
+   4c. USERS TABLE — mobile cards (5 cols)
+-------------------------------------------- */
+@media (max-width: 575.98px) {
+    .users-table-wrapper {
+        overflow: visible !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border-radius: 12px;
+    }
+
+    .users-table {
+        min-width: 0 !important;
+        width: 100%;
+        display: block;
+        table-layout: auto !important;
+    }
+
+    .users-table thead {
+        display: none;
+    }
+
+    .users-table tbody {
+        display: block;
+        padding: 10px 8px;
+    }
+
+    .users-table tbody tr:has(td[colspan]) {
+        display: block;
+        border: none !important;
+        background: transparent !important;
+        padding: 4px !important;
+    }
+
+    .users-table tbody tr:has(td[colspan]) td {
+        display: block !important;
+        border: none !important;
+        padding: 0 !important;
+    }
+
+    .users-table tbody tr:not(:has(td[colspan])) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "name  actions"
+            "user  actions"
+            "role  class";
+        gap: 4px 10px;
+        margin: 0 6px 10px;
+        padding: 12px;
+        background: #fff;
+        border: 1px solid var(--card-mobile-border);
+        border-radius: 12px;
+        box-shadow: var(--card-mobile-shadow);
+    }
+
+    .users-table tbody tr:not(:has(td[colspan])) td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        border: none !important;
+        padding: 2px 0 !important;
+        text-align: right;
+        white-space: normal !important;
+        overflow: visible !important;
+        min-width: 0 !important;
+        width: auto !important;
+        max-width: none !important;
+        font-size: 0.82rem;
+    }
+
+    .users-table tbody tr:not(:has(td[colspan])) td:nth-child(1) {
+        grid-area: name;
+        display: block !important;
+        text-align: left !important;
+        font-size: 0.95rem;
+        color: #0f172a;
+        padding: 0 !important;
+    }
+
+    .users-table tbody tr:not(:has(td[colspan])) td:nth-child(2) {
+        grid-area: user;
+        justify-content: flex-start;
+        text-align: left !important;
+        font-size: 0.8rem;
+    }
+
+    .users-table tbody tr:not(:has(td[colspan])) td:nth-child(3) {
+        grid-area: role;
+    }
+
+    .users-table tbody tr:not(:has(td[colspan])) td:nth-child(4) {
+        grid-area: class;
+    }
+
+    .users-table tbody tr:not(:has(td[colspan])) td:nth-child(5) {
+        grid-area: actions;
+        align-self: center;
+        justify-content: flex-end;
+        padding: 0 !important;
+    }
+
+    .users-table tbody tr:not(:has(td[colspan])) td:nth-child(2)::before {
+        content: "Username";
+    }
+
+    .users-table tbody tr:not(:has(td[colspan])) td:nth-child(3)::before {
+        content: "Role";
+    }
+
+    .users-table tbody tr:not(:has(td[colspan])) td:nth-child(4)::before {
+        content: "Class";
+    }
+
+    .users-table tbody tr:not(:has(td[colspan])) td::before {
+        flex: 0 0 auto;
+        font-weight: 600;
+        font-size: 0.66rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--label-muted);
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    .users-table tbody tr:not(:has(td[colspan])) .actions-group {
+        display: flex;
+        gap: 6px;
+    }
+
+    .users-table tbody tr:not(:has(td[colspan])) .actions-group .btn {
+        min-width: 40px;
+        min-height: 40px;
+    }
+
+    .users-toolbar .btn {
+        flex: 1 1 calc(50% - 5px);
+        justify-content: center;
+    }
+}
+
+/* --------------------------------------------
+   5. MODALS (Bootstrap + custom)
+-------------------------------------------- */
+@media (max-width: 767.98px) {
+    .modal-dialog {
+        margin: 0.5rem auto;
+        max-width: calc(100vw - 16px);
+        width: calc(100vw - 16px);
+    }
+
+    .modal-dialog.modal-xl,
+    .modal-dialog.modal-lg {
+        max-width: calc(100vw - 12px);
+    }
+
+    .modal-content {
+        border-radius: 16px !important;
+        max-height: calc(100dvh - 24px);
+        overflow: hidden;
+    }
+
+    .modal-body {
+        max-height: calc(100dvh - 200px);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+    }
+
+    .modal-header {
+        flex-wrap: wrap;
+        gap: 8px;
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: #fff;
+    }
+
+    .modal-header .btn-close {
+        margin-left: auto;
+        min-width: 40px;
+        min-height: 40px;
+    }
+
+    /* Student details: identity header stacks cleanly (photo above title on very narrow) */
+    #viewStudentModal .modal-header > .d-flex {
+        flex-wrap: wrap;
+    }
+
+    #viewStudentModal .modal-header img,
+    #viewStudentModal .modal-header > .d-flex > div:first-child {
+        margin: 0 auto;
+    }
+
+    #viewStudentModal .modal-header h5 {
+        font-size: 1.05rem;
+        text-align: center;
+        width: 100%;
+    }
+
+    #viewStudentModal .modal-body .row.g-4 > [class*="col-"] {
+        margin-bottom: 0;
+    }
+
+    #viewStudentModal .modal-body .row.g-2 > .col-5 {
+        flex: 0 0 42%;
+        max-width: 42%;
+    }
+
+    #viewStudentModal .modal-body .row.g-2 > .col-7 {
+        flex: 0 0 58%;
+        max-width: 58%;
+        word-break: break-word;
+    }
+
+    #viewStudentModal .qr-img,
+    #viewStudentModal img[alt="Student QR"],
+    #viewStudentModal img[alt="Guardian QR"] {
+        max-width: 110px !important;
+        height: auto !important;
+    }
+
+    .modal-container,
+    .logout-modal-container {
+        max-width: calc(100vw - 24px) !important;
+        width: calc(100vw - 24px);
+        margin: 10px;
+        max-height: calc(100dvh - 40px);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+    }
+
+    .modal-actions {
+        flex-direction: column-reverse;
+        gap: 8px;
+        position: sticky;
+        bottom: 0;
+        background: #fafbfc;
+    }
+
+    .modal-actions .btn {
+        width: 100%;
+        min-height: var(--touch-min);
+    }
+
+    /* Quick edit popover fits viewport */
+    .quick-popover,
+    .quick-edit-modal {
+        max-width: calc(100vw - 20px) !important;
+        width: calc(100vw - 20px) !important;
+        left: 10px !important;
+        right: 10px !important;
+        margin: 0 !important;
+    }
+}
+
+@media (max-width: 479.98px) {
+    .modal-header {
+        padding: 0.85rem 1rem;
+    }
+
+    .modal-title {
+        font-size: 1rem;
+    }
+
+    .modal-body {
+        padding: 0.9rem 1rem;
+    }
+}
+
+/* Tablet: slightly wider modals than phone */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+    .modal-dialog {
+        max-width: min(720px, calc(100vw - 32px));
+    }
+
+    .modal-dialog.modal-lg,
+    .modal-dialog.modal-xl {
+        max-width: min(920px, calc(100vw - 32px));
+    }
+}
+
+/* --------------------------------------------
+   6. DASHBOARD
+   Mobile KPI = intentional stacked card
+   (label → big number → supporting info)
+-------------------------------------------- */
+@media (max-width: 767.98px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+    }
+
+    .chart-placeholder {
+        height: 90px;
+    }
+
+    /* KPI: stop icon/copy squeeze that letter-stacks labels */
+    .kpi-card {
+        min-height: 0 !important;
+        padding: 16px 14px 14px !important;
+    }
+
+    .kpi-card-body {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 8px !important;
+        height: auto !important;
+    }
+
+    .kpi-copy {
+        max-width: 100% !important;
+        width: 100% !important;
+        flex: 1 1 auto !important;
+    }
+
+    .kpi-label {
+        display: block;
+        font-size: 0.68rem !important;
+        letter-spacing: 0.1em !important;
+        line-height: 1.35 !important;
+        white-space: normal !important;
+        overflow-wrap: break-word;
+    }
+
+    .kpi-number {
+        margin: 6px 0 8px !important;
+        font-size: clamp(1.75rem, 7vw, 2.2rem) !important;
+        white-space: nowrap;
+        line-height: 1 !important;
+    }
+
+    .kpi-icon {
+        position: absolute !important;
+        top: 14px;
+        right: 14px;
+        width: 40px !important;
+        height: 40px !important;
+        z-index: 3;
+    }
+
+    .kpi-trend-row {
+        gap: 4px;
+    }
+
+    .kpi-trend,
+    .kpi-compare {
+        font-size: 0.72rem;
+        width: fit-content;
+        max-width: 100%;
+    }
+
+    /* Class overview table: wrapper scrolls, page does not */
+    .table-wrap {
+        overflow-x: auto;
+    }
+
+    .table-wrap table.class-overview-table {
+        min-width: 560px;
+    }
+}
+
+@media (max-width: 479.98px) {
+    .stats-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .stat-card {
+        padding: 12px 14px;
+    }
+
+    /* Single-column KPI cards: icon floats right of label, number full width */
+    .kpi-card-body {
+        padding-right: 48px;
+    }
+}
+
+/* Tablet dashboard: 2-col KPI band with roomy cards */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+    .dashboard-stats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 14px;
+    }
+
+    .kpi-card {
+        min-height: 150px;
+        padding: 18px 16px;
+    }
+
+    .kpi-copy {
+        max-width: calc(100% - 52px);
+    }
+}
+
+/* --------------------------------------------
+   7. SCANNER + CAMERA (teacher QR / fingerprint)
+   The scan frame owns the viewport box; the camera
+   preview and placeholder always fill that box so no
+   dead strip can appear under the video.
+-------------------------------------------- */
+#cameraContainer {
+    min-height: 0 !important;
+    height: 100% !important;
+}
+
+#cameraPreview {
+    min-height: 0 !important;
+    height: 100% !important;
+    width: 100%;
+    aspect-ratio: auto;
+    max-height: none;
+}
+
+#cameraPreview video {
+    min-height: 0 !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    position: absolute;
+    inset: 0;
+}
+
+#placeholderContainer {
+    min-height: 0 !important;
+    height: 100% !important;
+    width: 100%;
+    aspect-ratio: auto;
+    max-height: none;
+}
+
+#scanArea,
+.scan-area,
+.scan-area-premium {
+    max-height: min(72vh, 440px);
+}
+
+/* Landscape phones: keep the frame bounded to the screen */
+@media (max-height: 480px) and (orientation: landscape) {
+    #scanArea,
+    .scan-area,
+    .scan-area-premium {
+        max-height: min(58vh, 320px);
+    }
+
+    .scanner-controls,
+    .scanner-controls-premium {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+}
+
+/* Two-column scanner layout stays side-by-side on tablet landscape (col-lg ≥992) */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    #scannerWrapper .scanner-column,
+    #scannerWrapper .col-lg-6 {
+        min-width: 0;
+    }
+
+    .scanner-container-premium {
+        padding: 14px;
+    }
+}
+
+/* Mobile scanner: camera dominates, controls stack compactly */
+@media (max-width: 767.98px) {
+    .scanner-container,
+    .scanner-container-premium {
+        padding: 12px;
+        border-radius: 12px;
+    }
+
+    .scan-area-premium .scanner-corner {
+        width: 22px;
+        height: 22px;
+    }
+
+    .scan-area-premium .scanner-corner.tl { top: 12px; left: 12px; }
+    .scan-area-premium .scanner-corner.tr { top: 12px; right: 12px; }
+    .scan-area-premium .scanner-corner.bl { bottom: 12px; left: 12px; }
+    .scan-area-premium .scanner-corner.br { bottom: 12px; right: 12px; }
+
+    .scanner-controls,
+    .scanner-controls-premium {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .scanner-controls .btn,
+    .scanner-controls-premium .btn {
+        flex: 1 1 calc(50% - 8px);
+        justify-content: center;
+        min-height: var(--touch-min);
+        min-width: 0;
+    }
+
+    .device-selector,
+    .device-selector-premium {
+        flex: 1 1 100% !important;
+        margin-left: 0 !important;
+        width: 100%;
+    }
+
+    .device-selector select,
+    .device-selector-premium select,
+    #cameraDeviceSelect {
+        width: 100%;
+        max-width: 100%;
+        height: var(--touch-min);
+    }
+
+    input[type="range"] {
+        flex: 1 1 100%;
+        min-height: 32px;
+    }
+
+    /* Device info chips stay readable */
+    .scanner-container .row.g-2.text-center > [class*="col-"] {
+        font-size: 0.72rem;
+    }
+
+    /* Student info side panel stacks below camera already via col-lg — tighten */
+    .student-info-card-side {
+        max-height: none;
+    }
+
+    /* Dashboard filter tabs wrap instead of shrinking */
+    .attendance-filter-tabs .btn-group,
+    .attendance-filter-tabs {
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    .attendance-filter-tabs .btn {
+        flex: 1 1 calc(50% - 4px);
+        min-height: 40px;
+        justify-content: center;
+    }
+
+    #customDateRange {
+        width: 100%;
+    }
+
+    #customDateRange input {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .scanner-tabs-container,
+    .scanner-tabs-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .scanner-tab {
+        flex: 1 0 auto;
+        min-height: 42px;
+    }
+}
+
+/* Stats grid → equal cards */
+.scanner-stats-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px !important;
+    align-items: stretch;
+}
+
+.scanner-stats-grid .stat-card-scanner,
+.scanner-stats-grid .stat-card-small {
+    min-width: 0 !important;
+    max-width: none !important;
+    flex-basis: auto !important;
+    width: 100%;
+}
+
+@media (max-width: 575.98px) {
+    .scanner-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px !important;
+    }
+
+    .stat-card-scanner {
+        padding: 10px 12px;
+        min-height: 58px;
+        gap: 8px;
+    }
+
+    .stat-card-scanner .stat-number {
+        font-size: 1.1rem;
+    }
+
+    .stat-card-scanner .stat-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Controls + device selector (desktop baseline) */
+.scanner-controls-premium {
+    gap: 8px;
+}
+
+.scanner-controls-premium .btn {
+    min-height: var(--touch-min);
+}
+
+.device-selector-premium {
+    margin-left: 0 !important;
+    flex: 1 1 100%;
+    min-width: 0;
+}
+
+.device-selector-premium select,
+#cameraDeviceSelect {
+    flex: 1;
+    width: 100%;
+    min-width: 0 !important;
+    max-width: 100%;
+    height: var(--touch-min);
+}
+
+/* --------------------------------------------
+   8. SCANNER LOG — scroll (tablet/desktop)
+   + card view (≤767.98, DOM untouched)
+-------------------------------------------- */
+.log-table-wrapper .scanner-log-table,
+.scanner-log-wrapper > .log-table-wrapper .scanner-log-table {
+    min-width: 540px;
+}
+
+@media (max-width: 767.98px) {
+    .log-table-wrapper {
+        overflow-x: visible !important;
+        padding: 0;
+    }
+
+    .log-table-wrapper .scanner-log-table,
+    .scanner-log-wrapper > .log-table-wrapper .scanner-log-table {
+        min-width: 0 !important;
+        width: 100%;
+        display: block;
+    }
+
+    .log-table-wrapper .scanner-log-table thead {
+        display: none;
+    }
+
+    .log-table-wrapper .scanner-log-table tbody {
+        display: block;
+        padding: 10px 4px;
+    }
+
+    /* Empty state row stays full-width block */
+    .log-table-wrapper .scanner-log-table tr.attendance-empty-row,
+    .log-table-wrapper .scanner-log-table tr.attendance-empty-row td {
+        display: block;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0;
+        white-space: normal;
+    }
+
+    .log-table-wrapper .scanner-log-table tr.attendance-empty-row td::before {
+        content: none !important;
+    }
+
+    /* Data rows → cards */
+    .log-table-wrapper .scanner-log-table tbody tr:not(.attendance-empty-row) {
+        display: block;
+        margin: 0 8px 10px;
+        padding: 10px 12px;
+        background: #fff;
+        border: 1px solid var(--card-mobile-border);
+        border-radius: 12px;
+        box-shadow: var(--card-mobile-shadow);
+    }
+
+    .log-table-wrapper .scanner-log-table tbody tr:not(.attendance-empty-row):hover {
+        background: #fff;
+    }
+
+    .log-table-wrapper .scanner-log-table tbody tr:not(.attendance-empty-row) td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        border: none !important;
+        border-bottom: 1px dashed #eef2f7;
+        padding: 7px 0 !important;
+        text-align: right;
+        white-space: normal;
+        font-size: 0.8rem;
+    }
+
+    .log-table-wrapper .scanner-log-table tbody tr:not(.attendance-empty-row) td:first-child {
+        font-weight: 600;
+        color: #0f172a;
+        font-size: 0.9rem;
+        border-bottom: 1px dashed #eef2f7;
+        padding-top: 0 !important;
+    }
+
+    .log-table-wrapper .scanner-log-table tbody tr:not(.attendance-empty-row) td:last-child {
+        border-bottom: none;
+        padding-bottom: 0 !important;
+    }
+
+    /* Label column (6-col teacher log) */
+    .log-table-wrapper .scanner-log-table tbody tr:not(.attendance-empty-row) td:nth-child(1)::before { content: "Student"; }
+    .log-table-wrapper .scanner-log-table tbody tr:not(.attendance-empty-row) td:nth-child(2)::before { content: "Grade"; }
+    .log-table-wrapper .scanner-log-table tbody tr:not(.attendance-empty-row) td:nth-child(3)::before { content: "Section"; }
+    .log-table-wrapper .scanner-log-table tbody tr:not(.attendance-empty-row) td:nth-child(4)::before { content: "Morning"; }
+    .log-table-wrapper .scanner-log-table tbody tr:not(.attendance-empty-row) td:nth-child(5)::before { content: "Afternoon"; }
+    .log-table-wrapper .scanner-log-table tbody tr:not(.attendance-empty-row) td:nth-child(6)::before { content: "Status"; }
+    /* 7th column only exists on fingerprint (Source) */
+    .log-table-wrapper .scanner-log-table tbody tr:not(.attendance-empty-row) td:nth-child(7)::before { content: "Source"; }
+
+    .log-table-wrapper .scanner-log-table tbody tr:not(.attendance-empty-row) td::before {
+        flex: 0 0 auto;
+        font-weight: 600;
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--label-muted);
+        text-align: left;
+        white-space: nowrap;
+    }
+}
+
+/* --------------------------------------------
+   9. GUARD DASHBOARD (standalone page)
+-------------------------------------------- */
+.guard-wrapper #cameraPreview {
+    min-height: 0 !important;
+    height: auto !important;
+    aspect-ratio: 16 / 10;
+    max-height: min(60vh, 480px);
+}
+
+.guard-wrapper #cameraPreview video {
+    min-height: 0 !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    position: absolute;
+    inset: 0;
+}
+
+.guard-wrapper .camera-main {
+    /* Floor keeps the camera panel usable while preview is display:none
+       (placeholder is absolutely positioned); grows when preview is active */
+    min-height: 320px !important;
+    max-height: none !important;
+}
+
+.guard-wrapper .camera-side {
+    min-height: 0 !important;
+    max-height: none !important;
+}
+
+.guard-wrapper .camera-side .scan-list {
+    max-height: 360px;
+}
+
+@media (max-width: 1024px) {
+    .guard-wrapper .camera-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .guard-wrapper #cameraPreview {
+        aspect-ratio: 16 / 10;
+    }
+}
+
+@media (max-width: 600px) {
+    .guard-wrapper #cameraPreview {
+        aspect-ratio: 4 / 3;
+        max-height: min(56vh, 360px);
+    }
+
+    .guard-wrapper .camera-main {
+        min-height: 260px !important;
+    }
+
+    .guard-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .guard-stats .stat-card {
+        padding: 14px;
+        gap: 10px;
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        justify-content: flex-start;
+    }
+
+    .guard-stats .stat-card .info .number {
+        font-size: 1.6rem;
+        margin-top: 4px;
+    }
+
+    .guard-stats .stat-card .info .label {
+        font-size: 0.68rem;
+        letter-spacing: 0.04em;
+    }
+
+    .guard-header {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .guard-header .guard-info {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    .camera-main .camera-overlay {
+        bottom: 12px;
+        left: 12px;
+        right: 12px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+    }
+
+    .camera-main .camera-overlay .scan-btn {
+        min-height: 40px;
+        flex: 1 1 auto;
+    }
+
+    /* Recent scans → comfortable cards */
+    .guard-wrapper .scan-item {
+        border-radius: 10px;
+        border: 1px solid var(--card-mobile-border);
+        background: #fff;
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .guard-wrapper .camera-side .scan-list {
+        max-height: min(42vh, 320px);
+    }
+}
+
+/* Camera switch (front/back) — QR scanner surfaces */
+.switch-camera-btn,
+#switchCameraBtn {
+    min-height: var(--touch-min);
+    min-width: var(--touch-min);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    vertical-align: middle;
+}
+
+#switchCameraLabel {
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+.camera-main .camera-overlay #switchCameraBtn {
+    min-height: 40px;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+@media (max-width: 400px) {
+    .camera-main .camera-overlay #switchCameraBtn {
+        font-size: 0.7rem;
+        padding: 6px 10px;
+    }
+}
+
+/* --------------------------------------------
+   10. STUDENTS
+   Stats + toolbar reflow (cards live in table.css)
+-------------------------------------------- */
+/* Stats: intentional 2-col / 1-col mobile grid.
+   JS renderStats() injects a nested .row > col-md-3/6 inside .student-stats;
+   also handle the initial direct col-md-3 loading placeholder. */
+@media (max-width: 767.98px) {
+    /* The KPI band is one row of three compact tiles. Stacking them full-width
+       pushed the roster ~600px down the page on every phone visit. */
+    .student-stats {
+        display: block !important;
+        margin: 0 !important;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .student-stats > .row,
+    .student-stats .row.g-2,
+    .student-stats > [class*="row"] {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px !important;
+        margin: 0 !important;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .student-stats > [class*="col-"],
+    .student-stats .row > [class*="col-"],
+    .student-stats > .row > [class*="col-"] {
+        width: auto !important;
+        max-width: none !important;
+        flex: none !important;
+        min-width: 0;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .student-stats .card {
+        min-height: 76px;
+        height: 100%;
+        margin-bottom: 0;
+        border-radius: 13px !important;
+    }
+
+    .student-stats .card-body {
+        padding: 12px 8px !important;
+    }
+
+    .student-stats .card-body,
+    .student-stats .card-body .row {
+        text-align: left;
+    }
+
+    .student-stats .card-body .row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin: 0;
+    }
+
+    .student-stats .card-body .row > [class*="col-"] {
+        width: 100% !important;
+        max-width: none !important;
+        min-width: 0;
+    }
+
+    .student-stats h3,
+    .student-stats .fw-bold {
+        font-size: 1.4rem !important;
+        line-height: 1.1;
+        white-space: nowrap;
+    }
+
+    .student-stats small,
+    .student-stats .text-muted {
+        font-size: 0.62rem;
+        line-height: 1.25;
+        display: block;
+        margin-top: 2px;
+        /* Wrap on spaces only — never mid-word (TO / TA / L). */
+        white-space: normal;
+        word-break: normal !important;
+        overflow-wrap: normal !important;
+        letter-spacing: 0 !important;
+        hyphens: none;
+    }
+
+    .students-table .dropdown-toggle {
+        min-height: 38px !important;
+        height: auto !important;
+        padding-top: 6px !important;
+        padding-bottom: 6px !important;
+    }
+
+    img[alt="Student QR"],
+    .qr-img,
+    .qr-box img,
+    .qr-code img {
+        width: auto !important;
+        max-width: 120px;
+        height: auto !important;
+    }
+
+    .qr-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    #qrPrintModal .qr-card img {
+        max-width: 140px;
+        margin: 0 auto;
+        display: block;
+    }
+}
+
+/* Tablet: single 4-track row (the wrapper must NOT also be a grid, otherwise
+   the inner .row becomes one quarter-width grid item). */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+    .student-stats {
+        display: block !important;
+        margin: 0 !important;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .student-stats > .row,
+    .student-stats .row.g-2,
+    .student-stats > [class*="row"] {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px !important;
+        margin: 0 !important;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .student-stats > [class*="col-"],
+    .student-stats .row > [class*="col-"],
+    .student-stats > .row > [class*="col-"] {
+        width: auto !important;
+        max-width: none !important;
+        flex: none !important;
+        min-width: 0;
+        margin: 0 !important;
+    }
+
+    .student-stats .col-md-6,
+    .student-stats .row > .col-md-6,
+    .student-stats > .row > .col-md-6 {
+        grid-column: auto;
+    }
+
+    .student-stats .card-body .row {
+        display: block;
+        margin: 0;
+    }
+
+    .student-stats .card-body .row > [class*="col-"] {
+        width: auto !important;
+        max-width: none !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    .student-stats .card-body h6 {
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+
+    /* Tablet filter bar: label-over-select grid so every control is legible
+       and comfortably tappable instead of squeezing inline labels. */
+    .filters-bar {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: end;
+        gap: 10px 12px;
+        padding: 14px 16px !important;
+    }
+
+    .filters-bar .filter-group {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        min-width: 0 !important;
+        width: 100% !important;
+        flex: none !important;
+        margin: 0 !important;
+    }
+
+    .filters-bar .filter-group label {
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+
+    .filters-bar select {
+        width: 100% !important;
+        min-width: 0 !important;
+        height: 44px !important;
+        font-size: 0.82rem;
+    }
+
+    .filters-bar > .ms-auto {
+        width: 100% !important;
+        margin: 0 !important;
+        align-self: end;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        justify-content: flex-end !important;
+        align-items: center;
+    }
+
+    .filters-bar .reset-filters-btn,
+    .filters-bar .ms-auto .btn {
+        min-height: 44px;
+        margin-left: 0;
+    }
+
+    .student-stats small,
+    .student-stats .text-muted {
+        word-break: normal !important;
+        overflow-wrap: normal !important;
+        white-space: normal;
+        letter-spacing: 0 !important;
+    }
+
+    /* Compact table: hide low-value columns, keep wrapper scroll as fallback */
+    .students-table .col-parent,
+    .students-table .col-contact,
+    .students-table th.col-parent,
+    .students-table th.col-contact,
+    .students-table td.col-parent,
+    .students-table td.col-contact {
+        display: none !important;
+    }
+
+    /* Five visible columns fit the tablet width; forcing 720px left a hollow
+       band between NAME and ACTIONS. */
+    #page-content .students-table {
+        min-width: 100% !important;
+        width: 100% !important;
+    }
+}
+
+@media (max-width: 479.98px) {
+    .student-stats > .row,
+    .student-stats .row.g-2,
+    .student-stats > [class*="row"] {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 7px !important;
+    }
+
+    .student-stats .col-md-6,
+    .student-stats .row > .col-md-6,
+    .student-stats > .row > .col-md-6 {
+        grid-column: auto;
+    }
+
+    .student-stats .card-body {
+        padding: 10px 6px !important;
+    }
+
+    .student-stats h3,
+    .student-stats .fw-bold {
+        font-size: 1.25rem !important;
+    }
+
+    .student-stats small,
+    .student-stats .text-muted {
+        font-size: 0.58rem;
+        word-break: normal !important;
+        overflow-wrap: normal !important;
+        letter-spacing: 0 !important;
+    }
+
+    .student-stats .card-body .row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .qr-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+}
+
+/* --------------------------------------------
+   11. ATTENDANCE / CONSOLIDATED
+-------------------------------------------- */
+.sf-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.sf-tab {
+    flex: 1 1 auto;
+    min-height: 42px;
+    white-space: nowrap;
+}
+
+@media (max-width: 767.98px) {
+    .attendance-toolbar {
+        width: 100%;
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+        padding: 12px !important;
+    }
+
+    .attendance-toolbar > * {
+        min-width: 0;
+    }
+
+    .attendance-toolbar .toolbar-group {
+        flex: 1 1 calc(50% - 6px);
+        min-width: 0;
+    }
+
+    .attendance-toolbar .toolbar-group select,
+    .attendance-toolbar .filter-select {
+        width: 100%;
+        min-width: 0;
+        height: var(--touch-min);
+    }
+
+    .attendance-toolbar .toolbar-actions {
+        flex: 1 1 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .attendance-toolbar .toolbar-actions .btn-toolbar {
+        flex: 1 1 calc(33% - 6px);
+        min-height: var(--touch-min);
+        justify-content: center;
+    }
+
+    .attendance-toolbar #searchGroup {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+
+    .attendance-toolbar #searchGroup input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .status-selector {
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    .status-btn {
+        flex: 1 1 calc(50% - 4px);
+        min-height: 40px;
+        justify-content: center;
+    }
+
+    .legend-official {
+        flex-wrap: wrap;
+        gap: 6px 10px;
+    }
+
+    .sheet-header-official {
+        padding: 10px;
+    }
+
+    .sheet-header-official .sheet-title {
+        font-size: 0.95rem;
+    }
+
+    .table-wrapper-official {
+        max-width: 100%;
+        border-radius: 10px;
+    }
+
+    /* SF4 toolbar stacks */
+    .sf4-toolbar {
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+    }
+
+    .sf4-toolbar .toolbar-group {
+        flex: 1 1 calc(50% - 6px);
+        min-width: 0;
+    }
+
+    .sf4-toolbar .action-group {
+        flex: 1 1 100%;
+        display: flex;
+        gap: 8px;
+    }
+
+    .sf4-toolbar .action-group .btn-toolbar {
+        flex: 1;
+        justify-content: center;
+    }
+
+    /* Excused proof / quick popover controls */
+    .quick-popover-inner {
+        max-height: min(80dvh, 560px);
+        overflow-y: auto;
+    }
+
+    .time-fields,
+    .remarks-fields {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .time-fields input,
+    .remarks-fields textarea,
+    .remarks-fields input {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+/* --------------------------------------------
+   12. REPORTS
+-------------------------------------------- */
+@media (max-width: 767.98px) {
+    .reports-tabs-wrapper {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        max-width: 100%;
+    }
+
+    .reports-tab {
+        flex: 1 0 auto;
+        min-height: 42px;
+        white-space: nowrap;
+    }
+
+    /* Filters stack instead of shrinking into tiny widths */
+    #gradeTabsContainer,
+    .grade-section-filters,
+    .reports-filters {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+        width: 100%;
+    }
+
+    .report-grade-select,
+    .report-section-select,
+    #reportGradeSelect,
+    #reportSectionSelect {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        height: var(--touch-min);
+    }
+
+    .report-search-wrapper {
+        width: 100%;
+    }
+
+    .report-search-input {
+        width: 100%;
+        min-width: 0;
+        height: var(--touch-min);
+    }
+
+    /* Table header actions wrap */
+    .table-wrap > .d-flex {
+        flex-wrap: wrap;
+        gap: 8px !important;
+    }
+
+    .table-wrap > .d-flex > .d-flex {
+        margin-left: auto;
+    }
+
+    /* Teacher requests content */
+    #teacherRequestsSection .card {
+        border-radius: 14px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .reports-stats-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+    .stat-card-reports {
+        min-width: 0;
+        padding: 12px;
+    }
+
+    .stat-card-reports .stat-number {
+        font-size: 1.5rem;
+        white-space: nowrap;
+    }
+
+    .stat-card-reports .stat-label {
+        font-size: 0.7rem;
+        white-space: normal;
+    }
+}
+
+@media (max-width: 479.98px) {
+    .reports-stats-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .reports-header .page-head {
+        font-size: 1.05rem;
+    }
+}
+
+/* Tablet reports: 3-col stats, side-by-side filters */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+    .reports-stats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+}
+
+/* --------------------------------------------
+   13. MESSAGES — conversation-first mobile
+-------------------------------------------- */
+@media (max-width: 767.98px) {
+    /* Messages page fits one visual viewport: the shell locks its height and
+       the workspace flexes to fill the remaining space instead of guessing
+       with a fixed px subtraction. */
+    .main-content:has(#messagesApp) {
+        height: min(100dvh, var(--app-visual-height, 100dvh));
+        min-height: 0;
+        overflow: hidden;
+        padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+    }
+
+    .main-content:has(#messagesApp) #page-content {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .main-content:has(#messagesApp) #messagesApp {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .main-content:has(#messagesApp) #messagesApp > .d-flex {
+        flex-shrink: 0;
+    }
+
+    /* Single source of truth for the in-flow conversation list height */
+    .teacher-messages-workspace {
+        flex: 1 1 auto !important;
+        height: auto !important;
+        max-height: none !important;
+        min-height: 0 !important;
+        flex-direction: column;
+        border-radius: 14px;
+        overflow: hidden;
+    }
+
+    .conversations-sidebar,
+    #teacherMessagesWorkspace #conversationsSidebar,
+    .teacher-messages-workspace .conversations-sidebar {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        border-right: none !important;
+        height: 100%;
+        flex: 1 1 auto;
+    }
+
+    /* Conversation list fills; chat occupies the full visual viewport when open */
+    .teacher-messages-workspace.mobile-chat-open .conversations-sidebar {
+        display: none !important;
+    }
+
+    .teacher-messages-workspace:not(.mobile-chat-open) .chat-panel {
+        display: none !important;
+    }
+
+    .teacher-messages-workspace.mobile-chat-open {
+        position: fixed !important;
+        top: var(--app-visual-viewport-top, 0px) !important;
+        right: 0 !important;
+        bottom: auto !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: min(100dvh, var(--app-visual-height, 100dvh)) !important;
+        max-height: min(100dvh, var(--app-visual-height, 100dvh)) !important;
+        min-height: 0 !important;
+        z-index: 1045;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        background: #ffffff;
+    }
+
+    body:has(#messagesApp .teacher-messages-workspace.mobile-chat-open) {
+        overflow: hidden;
+    }
+
+    .teacher-messages-workspace.mobile-chat-open .chat-panel {
+        display: flex !important;
+        flex: 1 1 0%;
+        min-height: 0;
+        height: auto;
+    }
+
+    .chat-back-btn {
+        display: flex !important;
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+        font-size: 1.1rem;
+    }
+
+    .chat-header {
+        height: 56px;
+        padding: 0 10px;
+        gap: 8px;
+    }
+
+    .chat-header-avatar {
+        width: 36px;
+        height: 36px;
+    }
+
+    .chat-bubble {
+        max-width: 84%;
+        font-size: 0.92rem;
+        line-height: 1.45;
+        padding: 10px 12px;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+        white-space: pre-wrap;
+    }
+
+    .chat-bubble .chat-bubble-time,
+    .chat-bubble .chat-media {
+        white-space: normal;
+        overflow-wrap: normal;
+    }
+
+    .chat-bubble .chat-media img,
+    .chat-bubble .chat-media video {
+        max-width: 100%;
+    }
+
+    .chat-history {
+        padding: 12px 10px;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+    }
+
+    .chat-history-inner {
+        max-width: 100%;
+    }
+
+    /* Composer sticks to the bottom of the full-screen chat and stays compact */
+    .chat-composer {
+        position: relative;
+        bottom: auto;
+        padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+        gap: 0;
+        background: #fff;
+        border-top: 1px solid #eef2f7;
+        flex-shrink: 0;
+    }
+
+    .composer-row {
+        gap: 8px;
+        align-items: flex-end;
+    }
+
+    .composer-attach-btn,
+    .composer-send-btn {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+        flex-shrink: 0;
+        margin-bottom: 1px;
+        border-radius: 12px;
+    }
+
+    .composer-input-wrap {
+        min-height: 46px;
+        padding: 8px 12px;
+        border-radius: 14px;
+    }
+
+    .composer-input,
+    .composer-input-wrap textarea,
+    #modalMessageContent.composer-input {
+        min-height: 28px;
+        max-height: 96px;
+        padding: 0;
+        font-size: 16px;
+        line-height: 1.4;
+        border: none;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        resize: none;
+    }
+
+    #modalMessageContent.composer-input:focus {
+        border: none;
+        box-shadow: none;
+    }
+
+    .attachment-preview {
+        margin-bottom: 8px;
+        padding: 8px 10px;
+        gap: 10px;
+    }
+
+    .attachment-remove-btn {
+        width: 36px;
+        height: 36px;
+    }
+
+    .attachment-menu {
+        min-width: 200px;
+        max-width: calc(100vw - 24px);
+    }
+
+    .attachment-option {
+        min-height: 44px;
+        padding: 10px 14px;
+    }
+
+    /* Sidebar header: full-width search + filters */
+    .sidebar-header {
+        padding: 12px 12px 10px;
+    }
+
+    .sidebar-title {
+        margin-bottom: 8px;
+        gap: 6px;
+    }
+
+    .sidebar-title h6 {
+        font-size: 0.92rem;
+    }
+
+    .sidebar-header .search-wrapper input {
+        height: 44px;
+        padding: 0 44px 0 38px;
+        font-size: 16px;
+    }
+
+    .sidebar-header .search-wrapper i {
+        left: 12px;
+    }
+
+    .search-clear {
+        width: 36px;
+        height: 36px;
+        right: 4px;
+    }
+
+    .search-clear::before {
+        content: '';
+        position: absolute;
+        inset: -4px;
+        border-radius: 50%;
+    }
+
+    .filters-toggle-btn {
+        min-height: 44px;
+        padding: 8px 12px;
+        gap: 6px;
+        font-size: 0.78rem;
+    }
+
+    .filters-popover {
+        position: static !important;
+        transform: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: min(55vh, 360px);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        box-shadow: none;
+        border: 1px solid #e2e8f0;
+        margin-top: 8px;
+    }
+
+    .filters-popover .filter-group label {
+        font-size: 0.72rem;
+    }
+
+    .filters-popover select {
+        height: 44px;
+        font-size: 16px;
+    }
+
+    .filter-chip {
+        min-height: 44px;
+        padding: 8px 14px;
+        font-size: 0.8rem;
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .filters-reset-btn {
+        min-height: 44px;
+        padding: 10px 14px;
+        font-size: 0.8rem;
+    }
+
+    /* Conversation rows: comfortable touch targets */
+    .conversations-list .student-item,
+    .conversations-sidebar #modalStudentList .student-item {
+        min-height: 64px;
+        padding: 10px 12px;
+        gap: 10px;
+    }
+
+    .conversations-list .student-item img,
+    .conversations-list .student-item .avatar-sm {
+        width: 42px;
+        height: 42px;
+        flex-shrink: 0;
+    }
+
+    .conversations-list .student-item .name,
+    .conversations-sidebar #modalStudentList .student-item .name {
+        font-size: 0.88rem;
+    }
+
+    .conversations-list {
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .chat-empty-state {
+        padding: 24px 16px;
+    }
+
+    /* Toolbar above workspace wraps full-width */
+    #messagesApp > .d-flex,
+    .messages-toolbar {
+        flex-wrap: wrap;
+        gap: 8px !important;
+    }
+
+    #refreshStudentsBtn {
+        min-height: 44px;
+        min-width: 44px;
+    }
+
+    /* Pending banner compact */
+    .pending-link-banner {
+        padding: 8px 12px;
+        gap: 8px;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+    .teacher-messages-workspace {
+        height: calc(min(100dvh, var(--app-visual-height)) - 195px) !important;
+        max-height: calc(min(100dvh, var(--app-visual-height)) - 195px) !important;
+        min-height: min(360px, calc(min(100dvh, var(--app-visual-height)) - 195px));
+    }
+
+    /* Tablet composer: touch-sized controls without the desktop height */
+    .chat-bubble {
+        font-size: 0.9rem;
+        line-height: 1.42;
+        overflow-wrap: anywhere;
+    }
+
+    .chat-composer {
+        padding: 10px 12px 10px;
+        gap: 6px;
+    }
+
+    .composer-row {
+        gap: 8px;
+    }
+
+    .composer-attach-btn,
+    .composer-send-btn {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .composer-input-wrap {
+        min-height: 52px;
+        padding: 8px 14px;
+        border-radius: 14px;
+    }
+
+    .composer-input,
+    #modalMessageContent.composer-input {
+        min-height: 34px;
+        max-height: 96px;
+        padding: 4px 0;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        border: none;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        resize: none;
+    }
+
+    #modalMessageContent.composer-input:focus {
+        border: none;
+        box-shadow: none;
+    }
+}
+
+@media (max-width: 479.98px) {
+    .teacher-messages-workspace {
+        border-radius: 12px;
+    }
+
+    .chat-header-name {
+        font-size: 0.88rem;
+    }
+
+    .chat-status-badge {
+        display: none;
+    }
+}
+
+/* Tablet: two-pane with slightly tighter list */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .conversations-sidebar,
+    #teacherMessagesWorkspace #conversationsSidebar,
+    .teacher-messages-workspace .conversations-sidebar {
+        width: 320px;
+        min-width: 300px;
+        max-width: 340px;
+    }
+
+    .chat-bubble {
+        max-width: 76%;
+    }
+}
+
+/* --------------------------------------------
+   14. RISK MANAGEMENT
+-------------------------------------------- */
+@media (max-width: 767.98px) {
+    .risk-tabs {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        flex-wrap: nowrap !important;
+        max-width: 100%;
+        padding-bottom: 4px;
+    }
+
+    .risk-tab {
+        flex: 0 0 auto;
+        min-height: 40px;
+        white-space: nowrap;
+    }
+
+    .risk-filters {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .risk-filter-group {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .risk-filter-group select,
+    .risk-filter-group input {
+        width: 100%;
+        min-width: 0;
+        height: var(--touch-min);
+    }
+
+    .risk-table {
+        min-width: 560px;
+    }
+
+    .risk-card {
+        min-width: 0;
+    }
+
+    .risk-card-body {
+        min-width: 0;
+    }
+
+    .risk-card-label {
+        white-space: normal;
+        line-height: 1.3;
+    }
+
+    .risk-actions-bar {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .risk-actions-bar .btn {
+        flex: 1 1 calc(50% - 4px);
+        justify-content: center;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .risk-summary-cards {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+    }
+}
+
+@media (max-width: 479.98px) {
+    .risk-summary-cards {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* --------------------------------------------
+   15. USERS (toolbar baseline lives above §4c)
+-------------------------------------------- */
+.users-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+.users-toolbar .search-wrapper {
+    flex: 1 1 100%;
+    min-width: 0;
+}
+
+.users-toolbar .filter-group {
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    min-width: 0;
+}
+
+.users-toolbar .filter-group select {
+    min-width: 0;
+    max-width: 100%;
+    height: var(--touch-min);
+}
+
+.users-toolbar .ms-auto {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+}
+
+@media (min-width: 768px) {
+    .users-toolbar .search-wrapper {
+        flex: 1 1 220px;
+    }
+
+    .users-toolbar .ms-auto {
+        flex: 0 0 auto;
+        margin-left: auto;
+        justify-content: flex-end;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .users-toolbar .filter-group {
+        flex: 1 1 100%;
+    }
+
+    .users-toolbar .filter-group select {
+        width: 100%;
+    }
+}
+
+/* --------------------------------------------
+   16. SETTINGS
+-------------------------------------------- */
+@media (max-width: 767.98px) {
+    .settings-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .settings-sidebar {
+        width: 100% !important;
+        max-width: 100%;
+        position: static !important;
+        border-right: none !important;
+        padding: 0 !important;
+    }
+
+    .settings-nav {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        gap: 6px;
+        padding: 2px 2px 6px;
+        max-width: 100%;
+    }
+
+    .settings-nav-item {
+        width: auto !important;
+        min-height: var(--touch-min);
+        white-space: nowrap;
+        flex: 0 0 auto;
+        gap: 8px;
+        border: 1px solid #e8ecf1;
+        border-radius: 999px;
+        padding: 8px 14px !important;
+    }
+
+    .settings-nav-item span {
+        display: inline !important;
+        flex: 0 1 auto;
+        font-size: 0.8rem;
+    }
+
+    .settings-nav-item i {
+        width: 18px;
+        flex-shrink: 0;
+    }
+
+    .settings-nav-item.active {
+        border-color: rgba(122, 15, 20, 0.22);
+    }
+
+    .settings-content {
+        padding: 12px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .settings-card .card-header {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .settings-card .card-header .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* Segmented controls / toggles wrap */
+    .segmented-control {
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    .seg-btn {
+        flex: 1 1 calc(50% - 4px);
+        min-height: 40px;
+        justify-content: center;
+    }
+
+    .pref-group {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .switch {
+        align-self: flex-start;
+    }
+
+    .profile-summary {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+    }
+
+    .summary-stats {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    /* Manual message modal two-pane → stack */
+    #manualMessageModal .row > [class*="col-"] {
+        margin-bottom: 12px;
+    }
+}
+
+/* --------------------------------------------
+   17. LOGIN (standalone)
+-------------------------------------------- */
+#loginPage {
+    overflow-x: hidden;
+    max-width: 100vw;
+}
+
+.login-right {
+    -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 575.98px) {
+    .login-right {
+        min-height: auto;
+        padding: 1.25rem;
+    }
+
+    .login-card .form-control,
+    .login-card .form-select {
+        font-size: 16px;
+    }
+
+    .btn-login {
+        width: 100%;
+        min-height: var(--touch-min);
+    }
+
+    .login-left {
+        display: none !important;
+    }
+}
+
+@media (max-width: 359.98px) {
+    .login-card {
+        padding: 1rem 0.75rem !important;
+    }
+}
+
+/* --------------------------------------------
+   18. NOTIFICATIONS / GLOBAL SEARCH
+-------------------------------------------- */
+@media (max-width: 767.98px) {
+    .notification-dropdown,
+    .global-search-dropdown {
+        max-width: calc(100vw - 24px) !important;
+        width: min(360px, calc(100vw - 24px)) !important;
+        max-height: min(60vh, 420px);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .global-search-dropdown {
+        left: 0 !important;
+        right: auto !important;
+    }
+}
+
+/* --------------------------------------------
+   19. LARGE DESKTOP (≥1440)
+-------------------------------------------- */
+@media (min-width: 1440px) {
+    .topbar .search-wrap {
+        width: min(560px, 36vw);
+    }
+
+    .main-content {
+        padding-left: var(--page-pad-x);
+        padding-right: var(--page-pad-x);
+    }
+}
+
+/* --------------------------------------------
+   20. TAB STRIPS — scroll affordance (mobile)
+-------------------------------------------- */
+@media (max-width: 767.98px) {
+    .reports-tabs-container,
+    .scanner-tabs-container,
+    .sf-tabs,
+    .risk-tabs {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+    }
+
+    .pagination {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px;
+    }
+
+    .pagination .page-item .page-link {
+        min-width: 40px;
+        min-height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+/* --------------------------------------------
+   21. PRINT GUARD
+-------------------------------------------- */
+@media print {
+    .nav-drawer-overlay,
+    .topbar .toggle-sidebar {
+        display: none !important;
+    }
+
+    body.nav-drawer-open {
+        overflow: visible;
+    }
+
+    html,
+    body {
+        overflow-x: visible;
+    }
+}
+
+input:not([type="hidden"]):not([type="file"]),
+textarea,
+select,
+button {
+    scroll-margin-block: 90px 24px;
+}
+
+body.viewport-keyboard .teacher-messages-workspace {
+    position: fixed;
+    top: var(--app-visual-viewport-top) !important;
+    right: 0;
+    bottom: auto;
+    left: 0;
+    width: 100%;
+    height: var(--app-visual-height) !important;
+    max-height: var(--app-visual-height) !important;
+    min-height: 0 !important;
+    z-index: 2000;
+    border-radius: 0;
+}
+
+body.viewport-keyboard .teacher-messages-workspace .chat-composer {
+    position: relative;
+    bottom: auto;
+    padding-bottom: max(10px, env(safe-area-inset-bottom, 0px));
+}
+
+body.viewport-keyboard .teacher-messages-workspace .composer-attach-btn,
+body.viewport-keyboard .teacher-messages-workspace .composer-send-btn {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+}
+
+body.viewport-keyboard .modal-overlay,
+body.viewport-keyboard .logout-modal-overlay {
+    top: var(--app-visual-viewport-top);
+    bottom: auto;
+    height: var(--app-visual-height);
+    padding: 10px;
+    align-items: flex-start;
+    overflow: hidden;
+}
+
+body.viewport-keyboard .modal-content,
+body.viewport-keyboard .modal-container,
+body.viewport-keyboard .logout-modal-container {
+    max-height: calc(var(--app-visual-height) - 20px) !important;
+    margin: 0 auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+body.viewport-keyboard .modal-header,
+body.viewport-keyboard .modal-container .modal-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+body.viewport-keyboard .modal-footer,
+body.viewport-keyboard .modal-container .modal-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+}
+
+@media (max-width: 767.98px) {
+    .notification-dropdown,
+    .global-search-dropdown {
+        max-height: min(60vh, calc(var(--app-visual-height) - 32px), 420px);
+    }
+}
+
+:root {
+    --app-space-xs: 6px;
+    --app-space-sm: 10px;
+    --app-space-md: 16px;
+    --app-space-lg: 22px;
+    --app-surface: #ffffff;
+    --app-surface-soft: #f8f5f2;
+    --app-radius-mobile: 16px;
+    --app-radius-card: 18px;
+}
+
+#app,
+#page-content,
+.main-content {
+    min-width: 0;
+    max-width: 100%;
+}
+
+img,
+svg,
+video,
+canvas {
+    max-width: 100%;
+}
+
+.btn,
+.btn-sm,
+.icon-btn,
+.dropdown-item,
+.nav-link,
+.settings-nav-item,
+.reports-tab,
+.scanner-tab,
+.risk-tab {
+    touch-action: manipulation;
+}
+
+@media (max-width: 767.98px) {
+    .main-content {
+        padding-bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+    }
+
+    .topbar {
+        min-height: 60px;
+        border-radius: 16px;
+        box-shadow: 0 10px 28px -22px rgba(65, 28, 28, 0.42);
+    }
+
+    .topbar-left {
+        min-height: 44px;
+    }
+
+    .topbar-page-title {
+        max-width: min(52vw, 240px);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .topbar .search-wrap {
+        min-height: var(--touch-min);
+        border-radius: 12px;
+    }
+
+    .sidebar {
+        width: min(86vw, 320px);
+        max-width: min(86vw, 320px);
+        border-right: 0;
+        box-shadow: 18px 0 50px -28px rgba(15, 23, 42, 0.5);
+    }
+
+    .sidebar .nav-link {
+        min-height: 48px;
+        border-radius: 12px;
+        align-items: center;
+    }
+
+    .card,
+    .settings-card,
+    .risk-card,
+    .chart-box,
+    .analytics-card {
+        border-radius: var(--app-radius-card) !important;
+    }
+
+    .empty-state,
+    .empty-state-users,
+    .attendance-empty-state,
+    .chat-empty-state {
+        width: min(100%, 36rem);
+        min-height: 0;
+        margin: 0 auto;
+        padding: 28px 18px;
+        border-radius: var(--app-radius-card);
+    }
+
+    .empty-state .empty-title,
+    .empty-state-users .empty-title,
+    .attendance-empty-state .empty-state-title,
+    .chat-empty-state h5 {
+        overflow-wrap: anywhere;
+    }
+
+    .empty-state .empty-subtitle,
+    .empty-state-users .empty-subtitle,
+    .attendance-empty-state .empty-state-desc,
+    .chat-empty-state p {
+        max-width: 32rem;
+        margin-left: auto;
+        margin-right: auto;
+        white-space: normal;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+    .main-content {
+        padding: 1.15rem 1.25rem 1.6rem;
+    }
+
+    .topbar {
+        box-shadow: 0 12px 30px -24px rgba(65, 28, 28, 0.38);
+    }
+}
+
+@media (min-width: 560px) and (max-width: 959.98px) and (orientation: landscape) {
+    .topbar {
+        flex-wrap: nowrap;
+        min-height: 56px;
+    }
+
+    .topbar .search-wrap {
+        order: 0;
+        flex: 1 1 220px;
+        width: auto;
+        max-width: 320px;
+        margin-top: 0;
+    }
+
+    .topbar-left {
+        flex: 0 1 170px;
+    }
+
+    .topbar-page-title {
+        max-width: 120px;
+        font-size: 0.86rem;
+    }
+
+    .main-content {
+        padding-top: 0.65rem;
+    }
+}
+
+.dashboard-hero.admin-dashboard-hero {
+    isolation: isolate;
+}
+
+@media (max-width: 991.98px) {
+    .admin-dashboard-hero {
+        grid-template-columns: 1fr;
+        grid-template-areas: "content" "meta" "actions";
+    }
+
+    .hero-content-main {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .hero-aside-copy {
+        justify-self: start;
+        max-width: min(100%, 360px);
+    }
+}
+
+@media (max-width: 767.98px) {
+    .dashboard-hero.admin-dashboard-hero {
+        min-height: 0;
+        max-height: none;
+        padding: 22px 18px 20px;
+        border-radius: 20px;
+    }
+
+    .hero-content-main {
+        gap: 14px;
+    }
+
+    .hero-title {
+        font-size: clamp(1.85rem, 10vw, 2.55rem);
+        line-height: 1.05;
+    }
+
+    .hero-subtitle {
+        font-size: 0.94rem;
+    }
+
+    .hero-description,
+    .hero-aside-copy {
+        display: none;
+    }
+
+    .hero-meta-row {
+        justify-content: flex-start;
+        gap: 8px;
+    }
+
+    .hero-status {
+        padding: 8px 10px;
+        font-size: 0.74rem;
+    }
+
+    .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+        min-height: var(--touch-min);
+        justify-content: center;
+    }
+
+    .dashboard-stats-grid,
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    .kpi-card {
+        min-height: 132px !important;
+        border-radius: 17px !important;
+        overflow: hidden;
+    }
+
+    .kpi-label {
+        padding-right: 24px;
+        font-size: 0.62rem !important;
+        letter-spacing: 0.03em !important;
+        word-break: normal;
+        overflow-wrap: normal;
+    }
+
+    .kpi-icon {
+        width: 34px !important;
+        height: 34px !important;
+        font-size: 0.9rem !important;
+        top: 12px;
+        right: 12px;
+    }
+
+    .kpi-number {
+        font-size: clamp(1.65rem, 8.5vw, 2.15rem) !important;
+    }
+
+    .kpi-trend-row {
+        display: grid;
+        gap: 2px;
+    }
+
+    .dashboard-analytics-row > [class*="col-"] {
+        width: 100%;
+        flex: 0 0 100%;
+    }
+
+    .analytics-card-header {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .analytics-card-header .form-select {
+        min-height: 40px;
+    }
+
+    .trend-chart-scroll {
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+    }
+
+    .chart-placeholder,
+    .chart-labels {
+        min-width: 320px;
+    }
+
+    .pie-chart-flex {
+        gap: 16px;
+    }
+
+    .pie-legend {
+        min-width: 0;
+    }
+}
+
+@media (max-width: 359.98px) {
+    .dashboard-stats-grid,
+    .stats-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (min-width: 400px) and (max-width: 767.98px) and (orientation: landscape) {
+    .dashboard-stats-grid,
+    .stats-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    }
+
+    .kpi-card {
+        min-height: 108px !important;
+    }
+
+    .kpi-trend,
+    .kpi-compare {
+        display: none;
+    }
+
+    .dashboard-analytics-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(240px, 0.75fr);
+    }
+
+    .dashboard-analytics-row > [class*="col-"] {
+        width: auto;
+        flex: none;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+    .dashboard-stats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+
+    .dashboard-analytics-row > .dashboard-analytics-primary {
+        flex: 0 0 58%;
+        max-width: 58%;
+    }
+
+    .dashboard-analytics-row > .dashboard-analytics-secondary {
+        flex: 0 0 42%;
+        max-width: 42%;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .users-toolbar {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .users-toolbar .search-wrapper {
+        grid-column: 1 / -1;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .users-toolbar .filter-group {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        width: 100%;
+    }
+
+    .users-toolbar .filter-group select {
+        width: 100%;
+        min-width: 0;
+        height: var(--touch-min);
+    }
+
+    .users-toolbar .user-count-badge {
+        grid-column: 1 / -1;
+        justify-self: start;
+        margin-left: 0;
+    }
+
+    .users-toolbar > .ms-auto {
+        grid-column: 1 / -1;
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-left: 0 !important;
+        width: 100%;
+    }
+
+    .users-toolbar > .ms-auto .btn-maroon-primary {
+        grid-column: 1 / -1;
+    }
+
+    .users-toolbar > .ms-auto .btn {
+        width: 100%;
+        justify-content: center;
+        min-height: var(--touch-min);
+    }
+
+    .import-modal .file-input-group {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .import-modal .file-input-group input,
+    .import-modal .file-input-group .btn {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .reports-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 9px;
+    }
+
+    #gradeTabsContainer > .d-flex {
+        display: grid !important;
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    #gradeTabsContainer label {
+        margin: 0 !important;
+    }
+
+    #gradeTabsContainer select {
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: var(--touch-min);
+    }
+
+    .table-wrap > .d-flex {
+        align-items: stretch !important;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .table-wrap > .d-flex > .d-flex {
+        width: 100%;
+    }
+
+    .table-wrap > .d-flex .btn {
+        flex: 1 1 0;
+        min-height: var(--touch-min);
+    }
+
+    .requests-table-wrapper {
+        overflow: visible;
+        border: 0;
+        background: transparent;
+    }
+
+    .requests-table {
+        min-width: 0 !important;
+        display: block;
+        table-layout: auto;
+    }
+
+    .requests-table thead {
+        display: none;
+    }
+
+    .requests-table tbody {
+        display: grid;
+        gap: 10px;
+        padding: 4px;
+    }
+
+    .requests-table tbody tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px 10px;
+        padding: 14px;
+        border: 1px solid var(--card-mobile-border);
+        border-radius: 15px;
+        background: #fff;
+        box-shadow: var(--card-mobile-shadow);
+    }
+
+    .requests-table tbody tr:has(td[colspan]) {
+        display: block;
+        padding: 10px;
+        border: 0;
+        box-shadow: none;
+    }
+
+    .requests-table tbody tr:not(:has(td[colspan])) td {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        min-width: 0;
+        padding: 5px 0;
+        border: 0;
+        border-bottom: 1px dashed #e8ecf1;
+        text-align: right;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .requests-table tbody tr:not(:has(td[colspan])) td:nth-child(3) {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+        text-align: left;
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .requests-table tbody tr:not(:has(td[colspan])) td:last-child {
+        grid-column: 1 / -1;
+        justify-content: stretch;
+        border-bottom: 0;
+    }
+
+    .requests-table tbody tr:not(:has(td[colspan])) td:last-child > * {
+        flex: 1 1 0;
+        min-height: 40px;
+    }
+
+    .requests-table tbody tr:not(:has(td[colspan])) td:nth-child(1)::before { content: "Status"; }
+    .requests-table tbody tr:not(:has(td[colspan])) td:nth-child(2)::before { content: "Type"; }
+    .requests-table tbody tr:not(:has(td[colspan])) td:nth-child(3)::before { content: none; }
+    .requests-table tbody tr:not(:has(td[colspan])) td:nth-child(4)::before { content: "Class"; }
+    .requests-table tbody tr:not(:has(td[colspan])) td:nth-child(5)::before { content: "Submitted by"; }
+    .requests-table tbody tr:not(:has(td[colspan])) td:nth-child(6)::before { content: "Date"; }
+    .requests-table tbody tr:not(:has(td[colspan])) td:nth-child(7)::before { content: none; }
+}
+
+@media (max-width: 767.98px) {
+    .risk-tabs {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x proximity;
+    }
+
+    .risk-tab {
+        flex: 0 0 auto;
+        min-width: max-content;
+        scroll-snap-align: start;
+    }
+
+    .risk-summary-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .risk-table-wrapper {
+        overflow: visible;
+        border: 0;
+        background: transparent;
+    }
+
+    .risk-table {
+        min-width: 0;
+        display: block;
+        table-layout: auto;
+    }
+
+    .risk-table thead {
+        display: none;
+    }
+
+    .risk-table tbody {
+        display: grid;
+        gap: 10px;
+        padding: 4px;
+    }
+
+    .risk-table tbody tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px 10px;
+        padding: 14px;
+        border: 1px solid var(--card-mobile-border);
+        border-radius: 15px;
+        background: #fff;
+        box-shadow: var(--card-mobile-shadow);
+    }
+
+    .risk-table tbody tr td {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        min-width: 0;
+        padding: 5px 0;
+        border: 0;
+        border-bottom: 1px dashed #e8ecf1;
+        text-align: right;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .risk-table tbody tr td:first-child {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+        text-align: left;
+        font-weight: 700;
+        color: #0f172a;
+        border-bottom: 1px solid #e8ecf1;
+    }
+
+    .risk-table tbody tr td:last-child {
+        grid-column: 1 / -1;
+        justify-content: stretch;
+        border-bottom: 0;
+    }
+
+    .risk-table tbody tr td:last-child > * {
+        min-height: 40px;
+    }
+
+    #studentsRiskContainer .risk-table td:nth-child(1)::before { content: none; }
+    #studentsRiskContainer .risk-table td:nth-child(2)::before { content: "Grade"; }
+    #studentsRiskContainer .risk-table td:nth-child(3)::before { content: "Section"; }
+    #studentsRiskContainer .risk-table td:nth-child(4)::before { content: "Attendance"; }
+    #studentsRiskContainer .risk-table td:nth-child(5)::before { content: "Absences"; }
+    #studentsRiskContainer .risk-table td:nth-child(6)::before { content: "Consec. absences"; }
+    #studentsRiskContainer .risk-table td:nth-child(7)::before { content: "Consec. lates"; }
+    #studentsRiskContainer .risk-table td:nth-child(8)::before { content: "Risk"; }
+    #studentsRiskContainer .risk-table td:nth-child(9)::before { content: "Trigger"; }
+    #studentsRiskContainer .risk-table td:nth-child(10)::before { content: "Intervention"; }
+    #studentsRiskContainer .risk-table td:nth-child(11)::before { content: "Evaluated"; }
+
+    #alertsContainer .risk-table td:nth-child(1)::before { content: none; }
+    #alertsContainer .risk-table td:nth-child(2)::before { content: "Risk"; }
+    #alertsContainer .risk-table td:nth-child(3)::before { content: "Type"; }
+    #alertsContainer .risk-table td:nth-child(4)::before { content: "Trigger"; }
+    #alertsContainer .risk-table td:nth-child(5)::before { content: "Message"; }
+    #alertsContainer .risk-table td:nth-child(6)::before { content: "Status"; }
+    #alertsContainer .risk-table td:nth-child(7)::before { content: "Assigned to"; }
+    #alertsContainer .risk-table td:nth-child(8)::before { content: "Created"; }
+    #alertsContainer .risk-table td:nth-child(9)::before { content: none; }
+
+    #interventionsContainer .risk-table td:nth-child(1)::before { content: none; }
+    #interventionsContainer .risk-table td:nth-child(2)::before { content: "Risk"; }
+    #interventionsContainer .risk-table td:nth-child(3)::before { content: "Reason"; }
+    #interventionsContainer .risk-table td:nth-child(4)::before { content: "Assigned to"; }
+    #interventionsContainer .risk-table td:nth-child(5)::before { content: "Status"; }
+    #interventionsContainer .risk-table td:nth-child(6)::before { content: "Notes"; }
+    #interventionsContainer .risk-table td:nth-child(7)::before { content: "Created"; }
+    #interventionsContainer .risk-table td:nth-child(8)::before { content: none; }
+
+    #analyticsContainer .risk-section {
+        min-width: 0;
+        margin-bottom: 14px;
+    }
+
+    #analyticsContainer .risk-table tbody tr:has(td:nth-child(2):last-child) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    #analyticsContainer .risk-table tbody tr:has(td:nth-child(2):last-child) td {
+        border: 0;
+        padding: 8px;
+        background: #f8fafc;
+        border-radius: 10px;
+    }
+
+    #analyticsContainer .risk-table tbody tr:has(td:nth-child(2):last-child) td:first-child {
+        grid-column: 1 / -1;
+    }
+
+    #analyticsContainer .risk-table thead + tbody tr td:first-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (min-width: 480px) and (max-width: 767.98px) and (orientation: landscape) {
+    .risk-summary-cards,
+    .reports-stats-grid,
+    .scanner-stats-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767.98px) {
+    .attendance-dashboard-header > .d-flex,
+    .scanner-log-wrapper > .d-flex,
+    .scanner-log-wrapper > .d-flex + .log-table-wrapper + .d-flex {
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .scanner-log-wrapper > .d-flex {
+        align-items: flex-start !important;
+    }
+
+    .scanner-log-wrapper > .d-flex > .d-flex {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .student-card-header,
+    .student-card-session,
+    .student-card-extra {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .student-card-profile {
+        align-items: flex-start;
+    }
+
+    .student-card-info,
+    .student-card-name,
+    .student-card-id,
+    .student-card-class {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .student-card-times {
+        width: 100%;
+    }
+}
+
+@media (max-width: 359.98px) {
+    .student-card-profile,
+    .student-card-times {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .time-divider {
+        width: 100%;
+        height: 1px;
+    }
+}
+
+@media (min-width: 560px) and (max-width: 1023.98px) and (orientation: landscape) {
+    #scannerWrapper > .row {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(240px, 0.7fr);
+        gap: 12px;
+    }
+
+    #scannerWrapper > .row > [class*="col-"] {
+        width: auto;
+        flex: none;
+    }
+
+    #scannerColumn .scanner-container,
+    #scannerColumn .scanner-container-premium,
+    #scannerColumn .scanner-card {
+        height: 100%;
+        padding: 12px;
+    }
+
+    .scanner-container-premium > .mt-3,
+    .scanner-container > .mt-3 {
+        display: none;
+    }
+
+    .student-info-card-side {
+        height: 100%;
+        max-height: none;
+    }
+
+    .scanner-controls-premium,
+    .scanner-controls {
+        gap: 6px;
+    }
+}
+
+@media (min-width: 560px) and (max-width: 1023.98px) and (orientation: landscape) {
+    .guard-wrapper .camera-grid {
+        grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
+        gap: 12px;
+    }
+
+    .guard-wrapper #cameraPreview {
+        aspect-ratio: 16 / 9;
+        max-height: min(72vh, 420px);
+    }
+
+    .guard-wrapper .camera-side .scan-list {
+        max-height: min(72vh, 420px);
+    }
+
+    .guard-wrapper .scan-item {
+        padding: 9px 10px;
+        gap: 8px;
+    }
+
+    .guard-wrapper .scan-item .time {
+        flex-basis: 100%;
+        margin-left: 46px;
+    }
+}
+
+@media (min-width: 560px) and (max-width: 959.98px) and (orientation: landscape) {
+    .teacher-messages-workspace {
+        height: calc(min(100dvh, var(--app-visual-height)) - 104px) !important;
+        min-height: 0 !important;
+    }
+
+    .teacher-messages-workspace .conversations-sidebar,
+    #teacherMessagesWorkspace #conversationsSidebar,
+    .teacher-messages-workspace .conversations-sidebar {
+        display: flex !important;
+        width: 38% !important;
+        min-width: 210px !important;
+        max-width: 280px !important;
+        border-right: 1px solid #e8ecf1 !important;
+    }
+
+    .teacher-messages-workspace:not(.mobile-chat-open) .chat-panel,
+    .teacher-messages-workspace.mobile-chat-open .chat-panel {
+        display: flex !important;
+        flex: 1 1 auto;
+    }
+
+    .chat-back-btn {
+        display: none !important;
+    }
+
+    .chat-header {
+        height: 50px;
+    }
+
+    .chat-history {
+        padding: 8px;
+    }
+
+    .chat-composer {
+        padding: 7px 8px max(7px, env(safe-area-inset-bottom, 0px));
+    }
+
+    .composer-input-wrap {
+        min-height: 44px;
+        padding: 7px 10px;
+    }
+
+    .composer-input {
+        min-height: 30px;
+        max-height: 72px;
+    }
+
+    #messagesApp > .d-flex {
+        padding-bottom: 6px;
+        margin-bottom: 6px !important;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .settings-container,
+    .settings-section,
+    .settings-card {
+        min-width: 0;
+    }
+
+    .settings-card {
+        border-radius: 16px;
+    }
+
+    .settings-card .card-header,
+    .settings-card .card-body {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .settings-card .card-header {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .settings-card .card-header .btn {
+        width: 100%;
+    }
+
+    .telegram-template-group .helper-text {
+        font-size: 0.75rem;
+    }
+}
+
+@media (min-width: 480px) and (max-width: 767.98px) and (orientation: landscape) {
+    .settings-section .row > [class*="col-md-"],
+    #studentForm .row > [class*="col-md-"] {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+
+    .session-group .row > [class*="col-md-4"] {
+        flex: 0 0 33.333%;
+        max-width: 33.333%;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .users-modal .modal-content,
+    #manualMessageModal .modal-content,
+    #editStudentModal .modal-content,
+    #addStudentModal .modal-content {
+        min-height: min(640px, calc(100dvh - 16px));
+        max-height: calc(100dvh - 16px);
+        border-radius: 20px 20px 12px 12px;
+    }
+
+    .users-modal .modal-body,
+    #manualMessageModal .modal-body,
+    #editStudentModal .modal-body,
+    #addStudentModal .modal-body {
+        flex: 1 1 auto;
+        min-height: 0;
+        max-height: none;
+        padding: 16px;
+        overscroll-behavior: contain;
+    }
+
+    .users-modal .modal-footer,
+    #manualMessageModal .modal-footer,
+    #editStudentModal .modal-footer,
+    #addStudentModal .modal-footer {
+        position: sticky;
+        bottom: 0;
+        z-index: 4;
+        padding-bottom: max(12px, env(safe-area-inset-bottom, 0px));
+    }
+
+    .modal.show .modal-dialog {
+        margin: 8px;
+    }
+
+    .modal-actions {
+        padding-bottom: max(10px, env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    .modal-actions > .btn {
+        margin-right: 0 !important;
+        width: 100%;
+    }
+
+    #viewStudentModal .modal-header > .d-flex > div:first-child {
+        width: 84px !important;
+        height: 84px !important;
+    }
+
+    #viewStudentModal .modal-header img,
+    #viewStudentModal .modal-header > .d-flex > div:first-child img {
+        width: 84px !important;
+        height: 84px !important;
+    }
+
+    #viewStudentModal .modal-header .d-flex > div:last-child {
+        min-width: 0;
+        flex: 1;
+    }
+
+    #viewStudentModal .modal-header .badge {
+        white-space: normal;
+    }
+
+    #viewStudentModal .modal-body img[alt="Student QR"],
+    #viewStudentModal .modal-body img[alt="Guardian QR"] {
+        max-width: 92px !important;
+    }
+}
+
+@media (max-width: 767.98px) {
+    #loginPage {
+        background: #f7f1eb;
+    }
+
+    .login-left,
+    .login-right {
+        display: flex !important;
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .login-wrapper {
+        width: 100%;
+        max-width: 440px;
+        min-width: 0;
+    }
+
+    .login-left {
+        min-height: 0 !important;
+        padding: 18px 16px 16px !important;
+        text-align: center;
+    }
+
+    .login-left .brand-content {
+        margin: 0 auto;
+    }
+
+    .login-left .brand-icon-wrapper,
+    .login-left .brand-content + .position-relative {
+        display: none;
+    }
+
+    .login-left .brand-title {
+        margin-bottom: 0.25rem !important;
+    }
+
+    .login-left .brand-content,
+    .login-left .brand-footer {
+        margin: 0 auto;
+    }
+
+    .brand-title {
+        font-size: 1.55rem !important;
+    }
+
+    .brand-desc {
+        display: none;
+    }
+
+    .qr-module,
+    .scanner-bracket {
+        opacity: 0.35;
+    }
+
+    .login-right {
+        padding: 12px 12px max(24px, env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    .login-card {
+        margin: 0 auto;
+        padding: 20px 18px !important;
+        border-radius: 18px;
+    }
+}
+
+@media (min-width: 568px) and (max-width: 1023.98px) and (orientation: landscape) {
+    #loginPage {
+        display: grid !important;
+        grid-template-columns: minmax(280px, 0.8fr) minmax(360px, 1.2fr);
+        min-height: 100dvh;
+    }
+
+    .login-left,
+    .login-right {
+        width: auto !important;
+        min-height: 100dvh;
+        padding: 0.5rem 0.75rem !important;
+    }
+
+    .login-left {
+        justify-content: center !important;
+    }
+
+    .login-right {
+        justify-content: center !important;
+    }
+
+    .brand-desc,
+    .qr-module,
+    .scanner-bracket {
+        display: none;
+    }
+
+    .login-card {
+        margin: 0 auto;
+        padding: 0.9rem 1.2rem !important;
+    }
+
+    .login-card .text-center.mb-4 {
+        margin-bottom: 0.5rem !important;
+    }
+
+    .login-card .login-logo-wrap {
+        width: 32px !important;
+        height: 32px !important;
+        margin-bottom: 0.2rem !important;
+    }
+
+    .login-card .form-control {
+        height: 44px !important;
+        min-height: 44px;
+        padding-top: 0.45rem;
+        padding-bottom: 0.45rem;
+    }
+
+    .login-card .form-group.mb-3 {
+        margin-bottom: 0.35rem !important;
+    }
+
+    .login-card .form-check {
+        margin-bottom: 0.35rem !important;
+    }
+
+    .login-card .btn-login {
+        height: 44px;
+        min-height: 44px;
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+    }
+
+    .login-card h2 {
+        font-size: 1.35rem !important;
+    }
+
+    .login-footer {
+        display: none;
+    }
+
+    .login-card .form-group.mb-3 {
+        margin-bottom: 0.65rem !important;
+    }
+}
+
+@media (min-width: 400px) and (max-width: 767.98px) and (orientation: landscape) {
+    .student-stats {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767.98px) {
+    .dropdown-menu {
+        max-width: calc(100vw - 24px);
+    }
+
+    .dropdown-menu-end {
+        right: 0 !important;
+        left: auto !important;
+    }
+
+    .pagination {
+        flex-wrap: wrap;
+    }
+
+    .modal-backdrop {
+        backdrop-filter: blur(2px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+.row > [class*="col-"],
+.chart-box,
+.analytics-card,
+.scanner-container,
+.scanner-container-premium,
+.student-info-card-side,
+.settings-card,
+.risk-section {
+    min-width: 0;
+}
+
+.users-table tbody tr:not(:has(td[colspan])) .actions-group .btn {
+    min-width: 44px;
+    min-height: 44px;
+}
+
+@media (max-width: 767.98px) {
+    .sf-tabs {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        padding: 5px;
+        border-radius: 14px;
+    }
+
+    .sf-tab {
+        flex: 1 0 auto;
+        min-width: max-content;
+        min-height: var(--touch-min);
+    }
+
+    .attendance-toolbar {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px !important;
+    }
+
+    .attendance-toolbar .toolbar-group,
+    .attendance-toolbar .toolbar-actions {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .attendance-toolbar .toolbar-group {
+        display: grid;
+        gap: 4px;
+    }
+
+    .attendance-toolbar select,
+    .attendance-toolbar input {
+        width: 100%;
+        min-width: 0;
+        min-height: var(--touch-min);
+    }
+
+    .attendance-toolbar .toolbar-actions {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .attendance-toolbar .toolbar-actions > *,
+    .attendance-toolbar .toolbar-actions button {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .table-wrapper-official {
+        overflow: visible;
+        border-radius: 14px;
+    }
+
+    .table-scroll-official {
+        overflow-x: auto !important;
+        overflow-y: auto !important;
+        max-height: min(68dvh, 620px);
+        border-radius: 14px;
+        overscroll-behavior: contain;
+    }
+
+    .attendance-official {
+        min-width: 640px !important;
+    }
+
+    .legend-official {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        padding: 8px;
+    }
+
+    .legend-item {
+        flex: 0 0 auto;
+    }
+
+    .sheet-header-official {
+        border-radius: 14px;
+    }
+}
+
+@media (min-width: 480px) and (max-width: 767.98px) and (orientation: landscape) {
+    .attendance-toolbar {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .attendance-toolbar .toolbar-actions {
+        grid-column: 1 / -1;
+    }
+
+    .sheet-header-official {
+        padding: 12px;
+    }
+}
+
+/* ============================================
+/* ============================================
+   21. SYSTEM OVERHAUL — SHARED OVERLAYS, TOASTS, MODALS
+   ------------------------------------------------------------
+   Owner-reported defects fixed in ONE place (not per page):
+     - toasts sitting on top of the topbar / notification bell
+     - notification dropdown clipped off the left edge on tablet/phone
+     - 8px shell overflow at 1366x768 (topbar wrapper vs page padding)
+     - Bootstrap dialogs taller than the viewport with no internal scroll
+     - missing keyboard focus indicator on custom controls
+   Loaded last on purpose: these are the final authority for overlays.
+   ============================================ */
+
+/* --------------------------------------------
+   21.1 Shell width — topbar wrapper must follow
+   the live .main-content horizontal padding.
+   dashboard.css narrows that padding on short
+   desktop viewports while the wrapper kept its
+   -28px margins, pushing 8px past the viewport.
+-------------------------------------------- */
+.main-content > .topbar-wrapper {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+/* --------------------------------------------
+   21.1b Students table — fit 11 columns inside the
+   1366px desktop content width instead of clipping
+   the QR / ACTIONS columns behind a scroll edge.
+   Values were measured (table 1150px vs wrapper
+   1070px at 1366×768); the data is unchanged.
+-------------------------------------------- */
+@media (min-width: 1200px) {
+    #page-content .students-table thead th,
+    #page-content .students-table tbody td {
+        padding-left: 7px !important;
+        padding-right: 7px !important;
+    }
+
+    #page-content .students-table .col-id,
+    #page-content .students-table th.col-id,
+    #page-content .students-table td.col-id {
+        min-width: 120px !important;
+    }
+
+    #page-content .students-table .col-name,
+    #page-content .students-table th.col-name,
+    #page-content .students-table td.col-name {
+        min-width: 150px !important;
+    }
+
+    #page-content .students-table .col-parent,
+    #page-content .students-table th.col-parent,
+    #page-content .students-table td.col-parent {
+        min-width: 120px !important;
+    }
+
+    #page-content .students-table .col-contact,
+    #page-content .students-table th.col-contact,
+    #page-content .students-table td.col-contact {
+        min-width: 105px !important;
+    }
+}
+
+/* --------------------------------------------
+   21.1c Students table — keep the row actions pinned
+   to the visible right edge while the (slightly) wider
+   data columns scroll. Prevents the ACTIONS / QR
+   columns from being clipped on 1366px laptops.
+-------------------------------------------- */
+@media (min-width: 768px) {
+    #page-content .students-table th.col-actions,
+    #page-content .students-table td.col-actions {
+        position: sticky;
+        right: 0;
+        background: #ffffff;
+        box-shadow: -10px 0 14px -14px rgba(15, 23, 42, 0.45);
+        z-index: 4;
+    }
+
+    #page-content .students-table thead th.col-actions {
+        background: #f1f5f9;
+        z-index: 6;
+    }
+}
+
+/* --------------------------------------------
+   21.2 Toast region — single fixed stack
+   Desktop: bottom-right, clear of the topbar,
+   bell, profile menu and sidebar.
+   Phone: bottom, inset from both edges, above
+   the home-indicator safe area.
+-------------------------------------------- */
+.as-toast-region {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 10950;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    width: min(400px, calc(100vw - 36px));
+    max-height: calc(100dvh - 36px);
+    pointer-events: none;
+}
+
+.as-toast-region .toast-notification {
+    position: relative !important;
+    inset: auto !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    pointer-events: auto;
+    transform-origin: bottom right;
+}
+
+.as-toast-region .toast-notification .toast-content {
+    min-width: 0;
+}
+
+.as-toast-region .toast-notification .toast-message {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 767.98px) {
+    .as-toast-region {
+        right: 10px;
+        left: 10px;
+        bottom: max(10px, env(safe-area-inset-bottom, 0px));
+        width: auto;
+        align-items: stretch;
+        gap: 8px;
+        max-height: calc(100dvh - 120px);
+    }
+
+    .as-toast-region .toast-notification {
+        padding: 11px 12px !important;
+        border-radius: 12px !important;
+    }
+
+    .as-toast-region .toast-notification .toast-message {
+        font-size: 0.82rem;
+        line-height: 1.4;
+    }
+}
+
+@keyframes asToastInMobile {
+    from { opacity: 0; transform: translateY(16px) scale(0.99); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 767.98px) {
+    .as-toast-region .toast-notification {
+        animation-name: asToastInMobile !important;
+    }
+}
+
+/* --------------------------------------------
+   21.3 Notification dropdown — never leaves the
+   viewport. On tablet/phone it is pinned below
+   the bell using the measured --as-notif-top that
+   js/core/notifications.js supplies on open.
+-------------------------------------------- */
+@media (max-width: 1199.98px) {
+    .notification-dropdown {
+        position: fixed !important;
+        top: var(--as-notif-top, 84px) !important;
+        right: 12px !important;
+        left: auto !important;
+        width: min(380px, calc(100vw - 24px)) !important;
+        max-width: calc(100vw - 24px) !important;
+        max-height: var(--as-notif-max, calc(100dvh - 100px)) !important;
+        display: none;
+        flex-direction: column;
+        z-index: 1075;
+    }
+
+    .notification-dropdown[style*="display: block"] {
+        display: flex !important;
+    }
+
+    .notification-dropdown .notification-dropdown-body {
+        max-height: none;
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .notification-dropdown .notification-item-message {
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+}
+
+@media (max-width: 479.98px) {
+    .notification-dropdown {
+        right: 10px !important;
+        left: 10px !important;
+        width: auto !important;
+        max-width: none !important;
+    }
+}
+
+/* --------------------------------------------
+   21.4 Bootstrap dialogs — bounded height with an
+   internal scroll area, always-reachable header,
+   and phone widths that stay inside the screen.
+   (ModalUI dialogs already enforce this in
+   css/core/modal.css; this covers the page-level
+   Bootstrap modals used by registration, users,
+   QR and settings workflows.)
+-------------------------------------------- */
+.modal {
+    padding-right: 0 !important;
+}
+
+.modal-dialog {
+    max-height: calc(100dvh - 2rem);
+    margin: 1rem auto;
+}
+
+.modal-content {
+    max-height: calc(100dvh - 2rem);
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-header,
+.modal-footer {
+    flex-shrink: 0;
+}
+
+.modal-body {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    min-height: 0;
+}
+
+.modal-body img {
+    max-width: 100%;
+    height: auto;
+}
+
+@media (max-width: 767.98px) {
+    .modal-dialog {
+        max-width: calc(100vw - 20px) !important;
+        margin: 10px auto !important;
+    }
+
+    .modal-dialog-centered {
+        min-height: calc(100dvh - 20px);
+    }
+
+    .modal-dialog,
+    .modal-content {
+        max-height: calc(100dvh - 20px);
+    }
+
+    .modal-header {
+        padding: 14px 16px !important;
+    }
+
+    .modal-title {
+        font-size: 1rem !important;
+        line-height: 1.3;
+    }
+
+    .modal-body {
+        padding: 14px 16px !important;
+    }
+
+    .modal-footer {
+        padding: 12px 16px !important;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .modal-footer > .btn {
+        flex: 1 1 auto;
+        min-height: var(--touch-min);
+        justify-content: center;
+    }
+
+    .modal-footer > .btn.w-100,
+    .modal-footer > form {
+        flex-basis: 100%;
+    }
+}
+
+/* --------------------------------------------
+   21.5 Keyboard focus — one visible ring for custom
+   (non-Bootstrap) interactive elements.
+-------------------------------------------- */
+.nav-link:focus-visible,
+.sf-tab:focus-visible,
+.reports-tab:focus-visible,
+.scanner-tab:focus-visible,
+.risk-tab:focus-visible,
+.notification-item:focus-visible,
+.notification-markall-btn:focus-visible,
+.notification-viewall-btn:focus-visible,
+.notification-dropdown button:focus-visible,
+.toast-close:focus-visible,
+.student-avatar:focus-visible,
+.qr-icon:focus-visible,
+.dropdown-item:focus-visible,
+.pagination .page-link:focus-visible {
+    outline: 2px solid var(--school-gold, #c1a84c) !important;
+    outline-offset: 2px !important;
+}
+
+/* Sidebar nav links sit on a dark surface — use a light ring there. */
+.sidebar .nav-link:focus-visible {
+    outline-color: #f5e6b8 !important;
+}
+
+/* --------------------------------------------
+   21.6 Touch ergonomics — primary controls only.
+   (Table row actions stay compact to protect
+   density; they already meet the 40px row size.)
+-------------------------------------------- */
+@media (max-width: 767.98px) {
+    .topbar .toggle-sidebar,
+    .dashboard-notification-btn,
+    .profile-trigger,
+    .filters-bar .btn,
+    .student-toolbar .btn,
+    .modal-footer .btn,
+    .nav-drawer-item {
+        min-height: var(--touch-min);
+    }
+
+    .notification-markall-btn,
+    .notification-viewall-btn {
+        min-height: 38px;
+    }
+}
+
+/* --------------------------------------------
+   21.7 Mobile keyboard — keep the dialog usable
+   when the on-screen keyboard shrinks the view.
+-------------------------------------------- */
+body.viewport-keyboard .modal-dialog,
+body.viewport-keyboard .as-modal-layer {
+    max-height: calc(var(--app-visual-height, 100dvh) - 16px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .as-toast-region .toast-notification {
+        animation: none !important;
+    }
+}

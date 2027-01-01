@@ -1,0 +1,15 @@
+/* ============================================
+   ATTENDANCE MODALS & POPOVER MODULE STYLES
+   ============================================ */
+
+/* Modal Toast & Quick Feedback Fade Animation */
+.modal-toast.toast-fade,
+.quick-feedback-toast.toast-fade {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* Quick Attendance Reason Input Invalid Highlight */
+#quickExcusedReasonInput.is-invalid {
+    border-color: #ef4444 !important;
+}

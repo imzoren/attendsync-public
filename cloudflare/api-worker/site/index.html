@@ -1,0 +1,287 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes, interactive-widget=resizes-content" />
+    <link rel="icon" href="/assets/school-logo.png" type="image/png" />
+    <title>Attendance Monitoring System  Agusan del Sur National Science High School</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css?v=20260924a" />
+    <link rel="stylesheet" href="css/students/students.css?v=20261201ui2" />
+    <link rel="stylesheet" href="css/attendance/attendance.css?v=20261107a" />
+    <link rel="stylesheet" href="css/attendance/export.css" />
+    <link rel="stylesheet" href="css/attendance/sheet.css" />
+    <link rel="stylesheet" href="css/attendance/modals.css" />
+    <link rel="stylesheet" href="css/attendance/requests.css" />
+    <link rel="stylesheet" href="css/attendance/fingerprint.css?v=20260923a" />
+    <link rel="stylesheet" href="css/reports/reports.css?v=20260827d" />
+    <link rel="stylesheet" href="css/settings/settings.css?v=20261220ui1" />
+    <link rel="stylesheet" href="css/users/users.css?v=20260827d" />
+    <link rel="stylesheet" href="css/core/core.css?v=20260923a" />
+    <link rel="stylesheet" href="css/core/modal.css?v=20261128a" />
+    <link rel="stylesheet" href="css/core/file-card.css?v=20261128a" />
+    <link rel="stylesheet" href="css/core/notifications.css?v=20260905a" />
+    <link rel="stylesheet" href="css/core/global-search.css?v=20260924a" />
+    <link rel="stylesheet" href="css/components/loading.css?v=20260916" />
+    <link rel="stylesheet" href="css/dashboard/dashboard.css?v=3.3" />
+    <link rel="stylesheet" href="css/risk/risk-management.css?v=20260923" />
+    <link rel="stylesheet" href="css/messages/teacher-messages.css?v=20261220ui2" />
+    <link rel="stylesheet" href="css/responsive.css?v=20261220ui6" />
+    <link rel="stylesheet" href="css/attendance/scanner-redesign.css?v=20261220qr1" />
+    
+    <!-- ============================================ -->
+    <!-- GUARD REDIRECT - Run before anything else -->
+    <!-- ============================================ -->
+    <script>
+        (function() {
+            // Check if user is a Guard - redirect to guard dashboard
+            try {
+                const userData = sessionStorage.getItem('currentUser');
+                if (userData) {
+                    const user = JSON.parse(userData);
+                    if (user.role === 'Guard') {
+                        console.log(' Guard detected, redirecting to guard dashboard...');
+                        window.location.href = 'pages/guard-dashboard.html';
+                        return;
+                    }
+                }
+            } catch (e) {
+                // Ignore errors
+            }
+        })();
+    </script>
+</head>
+<body>
+
+    <div id="app">
+        <!-- Initial loader: replaced by Loading.show() during page transitions -->
+        <div id="loadingSpinner" class="school-crest-loader active" role="status" aria-live="polite" aria-label="Loading application">
+            <div class="school-crest-loader__composition">
+                <div class="school-crest-loader__ring-wrap">
+                    <div class="school-crest-loader__glow"></div>
+                    <div class="school-crest-loader__ring-spin">
+                        <div class="school-crest-loader__ring"></div>
+                    </div>
+                    <img class="school-crest-loader__crest" src="assets/school-logo.png" alt="School Crest" draggable="false">
+                </div>
+                <div class="school-crest-loader__title" data-school-name>Agusan del Sur National Science High School</div>
+                <div class="school-crest-loader__status">Loading, please wait...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- QR decoder: vendored locally (pinned) so scanning never depends on a CDN -->
+    <script src="js/vendor/html5-qrcode.min.js?v=2.3.8"></script>
+    
+    <!-- ============================================ -->
+    <!-- CORE MODULES - Load FIRST -->
+    <!-- ============================================ -->
+    <script src="js/core/config.js?v=20261105f"></script>
+    <script src="js/core/browser-deterrents.js?v=20261220"></script>
+    <script src="js/core/format.js?v=20260824b"></script>  <!-- NEW: Centralized formatter -->
+    <script src="js/core/ui.js?v=20261201ui3"></script>
+    <script src="js/core/modal.js?v=20261128a"></script>
+    <script src="js/core/utils.js?v=20260824b"></script>
+    <script src="js/core/data.js?v=20260824b"></script>
+    <script src="js/core/notifications.js?v=20261201ui3"></script>
+    <script src="js/core/global-search.js?v=20260905b"></script>
+    <script src="js/core/camera-state.js?v=20260824b"></script>
+    <script src="js/core/auth.js?v=20260824b"></script>
+    <script src="js/core/responsive.js?v=20260924a"></script>
+    
+    <!-- ============================================ -->
+    <!-- AUTH MODULES -->
+    <!-- ============================================ -->
+    <script src="js/auth/login.js?v=20261106"></script>
+    
+    <!-- ============================================ -->
+    <!-- ATTENDANCE MODULES -->
+    <!-- ============================================ -->
+    <script src="js/attendance/scanner-state.js?v=20260923b"></script>
+    <script src="js/attendance/scanner-camera.js?v=20261107a"></script>
+    <script src="js/attendance/scanner-usb.js?v=20260828f"></script>
+    <script src="js/attendance/scanner-ui.js?v=20261107sched1"></script>
+    <script src="js/attendance/scanner-api.js?v=20261107scannerfix1"></script>
+    <script src="js/attendance/fingerprint.js?v=20260923b"></script>
+    <script src="js/attendance/filters.js?v=20260906"></script>
+    <script src="js/attendance/sheet.js?v=20261107a"></script>
+    <script src="js/attendance/modals.js?v=20261118a"></script>
+    <script src="js/attendance/requests.js?v=20260925b"></script>
+    <script src="js/attendance/sf4.js?v=20261018b"></script>
+    <script src="js/attendance/export.js?v=20261018b"></script>
+    <script src="js/attendance/search.js?v=20260824b"></script>
+    <script src="js/attendance/attendance.js?v=20261118a"></script>
+    
+    <!-- ============================================ -->
+    <!-- STUDENTS MODULES - CRITICAL ORDER -->
+    <!-- ============================================ -->
+    <script src="js/students/main.js?v=20261105f"></script>
+    <script src="js/students/filters.js?v=5"></script>
+    <script src="js/students/table.js?v=20261105f"></script>
+    <script src="js/students/crud.js?v=20261106a"></script>
+    <script src="js/students/qr.js?v=20261107b"></script>
+    <script src="js/students/import.js?v=4.3"></script>
+    <script src="js/students/import-recent.js?v=4.3"></script>
+    <script src="js/students/import-ui.js?v=4.3"></script>
+    <script src="js/students/import-admin.js?v=4.5"></script>
+    <script src="js/students/import-errors.js?v=20260925a"></script>
+    <script src="js/students/import-teacher.js?v=4.7"></script>
+    <script src="js/students/register.js?v=4.5"></script>
+    <script src="js/students/register-validation.js?v=4.5"></script>
+    <script src="js/students/register-ui.js?v=20261128a"></script>
+    <script src="js/students/register-submit.js?v=4.9"></script>
+    
+    <!-- ============================================ -->
+    <!-- USERS MODULES -->
+    <!-- ============================================ -->
+<script src="js/users/table.js?v=20260925a"></script>
+<script src="js/users/assignment.js?v=20260827d"></script>
+<script src="js/users/crud.js?v=20260925a"></script>
+    <script src="js/users/import.js?v=20260827d"></script>
+    <script src="js/users/users.js?v=20260827d"></script>
+    
+    <!-- ============================================ -->
+    <!-- ADDRESS MODULES (unused - address is single text input) -->
+    <!-- ============================================ -->
+    
+    <!-- ============================================ -->
+    <!-- DASHBOARD MODULES                            -->
+    <!-- ============================================ -->
+    <script src="js/dashboard/charts.js?v=20261019a"></script>
+    <script src="js/dashboard/dashboard.js?v=20261106a"></script>
+    
+    
+    <!-- ============================================ -->
+    <!-- REPORTS MODULES -->
+    <!-- ============================================ -->
+    <script src="js/vendor/jspdf.umd.min.js?v=2.5.1"></script>
+    <script src="js/vendor/jspdf.plugin.autotable.min.js?v=3.8.4"></script>
+    <script src="js/reports/filters.js?v=20260827c"></script>
+    <script src="js/reports/requests-table.js?v=20260827c"></script>
+    <script src="js/reports/generator.js?v=20260827d"></script>
+    <script src="js/reports/modals.js?v=20261128a"></script>
+    <script src="js/reports/reports.js?v=20260827b"></script>
+    
+    <!-- ============================================ -->
+    <!-- SETTINGS MODULES -->
+    <!-- ============================================ -->
+    <script src="js/settings/core.js?v=20260824b"></script>
+    <script src="js/settings/appearance.js?v=20260904"></script>
+    <script src="js/settings/school-branding.js?v=20261105f"></script>
+    <script src="js/settings/teacher-settings.js?v=20260905"></script>
+    <script src="js/settings/telegram.js?v=20261107msgfix3"></script>
+    <script src="js/settings/handover.js?v=20261122handover2"></script>
+    <script src="js/records/sf2-reset.js?v=20261117sf2reset1"></script>
+    <script src="js/settings/admin-settings.js?v=20261118hotpath1"></script>
+    
+    <!-- ============================================ -->
+    <!-- RISK MANAGEMENT MODULE -->
+    <!-- ============================================ -->
+    <script src="js/risk/risk-management.js?v=20261018c"></script>
+    
+    <!-- ============================================ -->
+    <!-- GUARD MODULE -->
+    <!-- ============================================ -->
+    <script src="js/guard/guard-state.js?v=20260923b"></script>
+    <script src="js/guard/guard-camera.js?v=20260923b"></script>
+    <script src="js/guard/guard-api.js?v=20260923b"></script>
+    <script src="js/guard/guard-ui.js?v=20260902"></script>
+    <script src="js/guard/guard.js?v=20261105f"></script>
+    
+    <!-- ============================================ -->
+    <!-- ROUTER & MAIN - Load LAST -->
+    <!-- ============================================ -->
+    <script src="js/core/page-registry.js?v=20260824b"></script>
+    <script src="js/core/loading.js?v=20260916"></script>
+    <script src="js/core/router.js?v=20261107msgfix3"></script>
+    <script src="js/core/presence.js"></script>
+    <script src="js/core/main.js?v=20261106a"></script>
+
+    <!-- ============================================ -->
+    <!-- PENDING ERRORS CONTAINER - Phase 4.1        -->
+    <!-- ============================================ -->
+    <script>
+        // This script runs after all modules are loaded
+        // It ensures the pending error container exists in the DOM
+        document.addEventListener('DOMContentLoaded', function() {
+            // Wait for the import section to be rendered by the router
+            const checkInterval = setInterval(function() {
+                const importSection = document.getElementById('importSection') || 
+                                     document.getElementById('page-import') ||
+                                     document.querySelector('.import-section');
+                
+                if (importSection) {
+                    // Check if container already exists
+                    if (!document.getElementById('pendingErrorContainer')) {
+                        const containerHTML = `
+                            <div id="pendingErrorContainer" class="mt-4" style="display:none;">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h6 class="fw-bold mb-0">
+                                        <i class="bi bi-exclamation-triangle-fill text-warning me-1"></i>
+                                        Pending Errors (<span id="pendingErrorCount">0</span>)
+                                    </h6>
+                                    <div>
+                                        <button class="btn btn-sm btn-outline-secondary me-1" onclick="window.refreshErrorList()">
+                                            <i class="bi bi-arrow-clockwise"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-danger" onclick="document.getElementById('pendingErrorContainer').style.display='none'">
+                                            <i class="bi bi-x"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div id="pendingErrorList"></div>
+                            </div>
+                        `;
+                        importSection.insertAdjacentHTML('beforeend', containerHTML);
+                        console.log(' pendingErrorContainer added to Import section');
+                    }
+                    clearInterval(checkInterval);
+                }
+            }, 100);
+            
+            // Timeout fallback - create container in app if import section not found
+            setTimeout(function() {
+                if (!document.getElementById('pendingErrorContainer')) {
+                    const app = document.getElementById('app');
+                    if (app) {
+                        const containerHTML = `
+                            <div id="pendingErrorContainer" class="mt-4 container" style="display:none;">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h6 class="fw-bold mb-0">
+                                        <i class="bi bi-exclamation-triangle-fill text-warning me-1"></i>
+                                        Pending Errors (<span id="pendingErrorCount">0</span>)
+                                    </h6>
+                                    <div>
+                                        <button class="btn btn-sm btn-outline-secondary me-1" onclick="window.refreshErrorList()">
+                                            <i class="bi bi-arrow-clockwise"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-danger" onclick="document.getElementById('pendingErrorContainer').style.display='none'">
+                                            <i class="bi bi-x"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div id="pendingErrorList"></div>
+                            </div>
+                        `;
+                        app.insertAdjacentHTML('beforeend', containerHTML);
+                        console.log(' pendingErrorContainer added to #app (fallback)');
+                    }
+                }
+            }, 2000);
+        });
+    </script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+

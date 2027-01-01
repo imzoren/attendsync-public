@@ -1,0 +1,42 @@
+# =====================================================================
+# TEST-ONLY config: same Worker, but with an R2 binding, for local
+# (`wrangler dev --local`) verification of the R2 storage branch.
+#
+# R2 is NOT enabled on the account, so this file lets us prove the R2
+# code path end-to-end in Miniflare. It is never deployed.
+#
+#   npx wrangler@4 dev --local --persist-to=./.r2test --config=wrangler.r2test.toml --port 8788
+#
+# ISOLATION (critical-findings remediation Phase 4): database_id / KV id
+# below are ZERO placeholders — this file must NEVER reference production
+# (or staging) resource IDs. Local Miniflare ignores the literal ids.
+# No cron triggers: scheduled handlers do not fire in local dev anyway,
+# and a stray remote deploy must not be able to resurrect automation.
+# =====================================================================
+name = "attendsync-api-r2test"
+main = "index.js"
+compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[assets]
+directory = "./site"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "attendsync-local-only"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[[kv_namespaces]]
+binding = "APP_KV"
+id = "00000000000000000000000000000000"
+
+# The binding under test (locally simulated by Miniflare).
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "attendsync-files-local"
+
+[triggers]
+crons = []

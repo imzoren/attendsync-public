@@ -1,0 +1,32 @@
+/* ============================================
+   ATTENDANCE EXPORT MODULE STYLES
+   ============================================ */
+
+/* Export Options Overlay */
+#exportOverlay,
+.export-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.2s ease;
+}
+
+/* Export Options Modal */
+#exportOptionsModal,
+.export-options-modal {
+    background: white;
+    border-radius: 12px;
+    padding: 28px 32px;
+    max-width: 420px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.3s ease;
+    position: relative;
+}

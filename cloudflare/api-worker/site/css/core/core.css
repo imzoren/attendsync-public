@@ -1,0 +1,665 @@
+/* ============================================
+   CORE SYSTEM MODULE STYLES — FORMAL & REFINED
+   ============================================ */
+
+/* Logout Modal Overlay Container & Header */
+#logoutModalOverlay .modal-container {
+    max-width: 380px;
+    border-radius: 10px;
+}
+
+#logoutModalOverlay .modal-header {
+    border-bottom: 1px solid #f1f5f9;
+    padding: 14px 20px;
+}
+
+#logoutModalOverlay .logout-icon-wrapper {
+    width: 48px;
+    height: 48px;
+    background: #fef2f2;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    border: 1px solid #fecaca;
+}
+
+#logoutModalOverlay .logout-icon-wrapper i {
+    font-size: 1.4rem;
+    color: #dc2626;
+}
+
+#logoutModalOverlay .logout-session-pill {
+    background: #f8fafc;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    padding: 6px 14px;
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+/* Global Toast Notifications — Clean Institutional Design */
+.toast-notification {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    padding: 10px 14px !important;
+    border-radius: 8px !important;
+    font-weight: 500 !important;
+    font-size: 0.84rem !important;
+    line-height: 1.4 !important;
+    box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.08), 0 2px 4px -1px rgba(15, 23, 42, 0.03) !important;
+    z-index: 1045 !important;
+    max-width: 400px !important;
+    min-width: 280px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    animation: toastSlideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #e2e8f0 !important;
+    border-left: 3.5px solid #64748b !important;
+    font-family: var(--font-primary, 'Inter', system-ui, sans-serif) !important;
+    pointer-events: auto !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateX(0) !important;
+    transition: opacity 0.2s ease, transform 0.2s ease !important;
+}
+
+.toast-notification.toast-success {
+    border-left-color: #10b981 !important;
+}
+.toast-notification.toast-success .toast-icon {
+    color: #10b981 !important;
+}
+
+.toast-notification.toast-error,
+.toast-notification.toast-danger {
+    border-left-color: #ef4444 !important;
+}
+.toast-notification.toast-error .toast-icon,
+.toast-notification.toast-danger .toast-icon {
+    color: #ef4444 !important;
+}
+
+.toast-notification.toast-warning {
+    border-left-color: #f59e0b !important;
+}
+.toast-notification.toast-warning .toast-icon {
+    color: #f59e0b !important;
+}
+
+.toast-notification.toast-info {
+    border-left-color: #3b82f6 !important;
+}
+.toast-notification.toast-info .toast-icon {
+    color: #3b82f6 !important;
+}
+
+.toast-notification .toast-message {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    color: #1e293b !important;
+    word-break: break-word !important;
+}
+
+.toast-notification .toast-close {
+    background: transparent !important;
+    border: none !important;
+    font-size: 1.15rem !important;
+    cursor: pointer !important;
+    opacity: 0.5 !important;
+    margin-left: auto !important;
+    padding: 0 4px !important;
+    transition: opacity 0.15s ease, color 0.15s ease !important;
+    color: #64748b !important;
+    line-height: 1 !important;
+    border-radius: 4px !important;
+    flex-shrink: 0 !important;
+}
+
+.toast-notification .toast-close:hover,
+.toast-notification .toast-close:focus-visible {
+    opacity: 1 !important;
+    color: #1e293b !important;
+    outline: none !important;
+}
+
+.toast-notification .toast-icon {
+    font-size: 1rem !important;
+    line-height: 1 !important;
+    flex-shrink: 0 !important;
+}
+
+@keyframes toastSlideIn {
+    from { 
+        opacity: 0; 
+        transform: translateX(20px) scale(0.98); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateX(0) scale(1); 
+    }
+}
+
+@media (max-width: 576px) {
+    .toast-notification {
+        top: 14px !important;
+        right: 14px !important;
+        left: 14px !important;
+        max-width: none !important;
+        width: calc(100% - 28px) !important;
+        min-width: 0 !important;
+        padding: 10px 12px !important;
+        font-size: 0.82rem !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .toast-notification {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ============================================
+   INSTITUTIONAL DESIGN SYSTEM — UNIFIED COMPONENTS
+   Shared across all non-dashboard application pages
+   ============================================ */
+
+/* Institutional Button System */
+.btn-maroon-primary,
+.btn-primary-maroon {
+    background: linear-gradient(135deg, #6f161b 0%, #8b1a1a 100%) !important;
+    border: 1px solid rgba(111, 22, 27, 0.45) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    border-radius: 10px !important;
+    padding: 0.45rem 1rem !important;
+    box-shadow: 0 4px 12px -2px rgba(111, 22, 27, 0.32) !important;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.btn-maroon-primary:hover,
+.btn-primary-maroon:hover {
+    background: linear-gradient(135deg, #551014 0%, #6f161b 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 18px -3px rgba(111, 22, 27, 0.42) !important;
+    transform: translateY(-1px);
+}
+
+.btn-secondary-outline,
+.btn-toolbar-action {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    color: #334155 !important;
+    font-weight: 600 !important;
+    border-radius: 10px !important;
+    padding: 0.45rem 0.95rem !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.btn-secondary-outline:hover,
+.btn-toolbar-action:hover {
+    background: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+    color: #0f172a !important;
+    transform: translateY(-1px);
+}
+
+/* Unified Filters Bar */
+.filters-bar,
+.users-toolbar,
+.attendance-toolbar {
+    background: #ffffff !important;
+    border: 1px solid rgba(120, 83, 58, 0.12) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 12px 28px -20px rgba(65, 28, 28, 0.14), 0 2px 4px -1px rgba(15, 23, 42, 0.02) !important;
+    padding: 14px 18px !important;
+}
+
+/* Institutional Form Controls */
+.filters-bar select,
+.filters-bar input,
+.users-toolbar select,
+.users-toolbar input,
+.attendance-toolbar select,
+.attendance-toolbar input {
+    height: 38px !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 8px !important;
+    font-size: 0.84rem !important;
+    padding: 0.35rem 0.75rem !important;
+    color: #1e293b !important;
+    background-color: #ffffff !important;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.filters-bar select:focus,
+.filters-bar input:focus,
+.users-toolbar select:focus,
+.users-toolbar input:focus,
+.attendance-toolbar select:focus,
+.attendance-toolbar input:focus {
+    border-color: #c1a84c !important;
+    box-shadow: 0 0 0 3px rgba(193, 168, 76, 0.22) !important;
+    outline: none !important;
+}
+
+/* Unified Table Wrappers */
+.table-wrap,
+.users-table-wrapper,
+.reports-table-wrapper,
+.attendance-table-container {
+    background: #ffffff !important;
+    border: 1px solid rgba(120, 83, 58, 0.12) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 16px 36px -24px rgba(65, 28, 28, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.03) !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Unified Modals */
+.modal-content {
+    border-radius: 20px !important;
+    border: 1px solid rgba(120, 83, 58, 0.16) !important;
+    box-shadow: 0 25px 60px -12px rgba(15, 23, 42, 0.28) !important;
+    overflow: hidden !important;
+}
+
+.modal-header {
+    background: linear-gradient(135deg, #6f161b 0%, #881e24 60%, #c1a84c 130%) !important;
+    color: #ffffff !important;
+    padding: 16px 24px !important;
+    border-bottom: none !important;
+}
+
+.modal-header .modal-title {
+    font-weight: 700 !important;
+    font-size: 1.1rem !important;
+    color: #ffffff !important;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.modal-header .btn-close {
+    filter: brightness(0) invert(1) !important;
+    opacity: 0.85 !important;
+}
+
+.modal-header .btn-close:hover {
+    opacity: 1 !important;
+}
+
+.modal-footer {
+    background: #faf8f5 !important;
+    border-top: 1px solid #eef2f7 !important;
+    padding: 14px 24px !important;
+}
+
+
+/* ============================================
+   GLOBAL INSTITUTIONAL REFINEMENTS V2
+   Applied system-wide for design consistency
+   ============================================ */
+
+/* Global Bootstrap Blue Spinner Override → Maroon */
+.spinner-border.text-primary {
+    color: var(--school-red, #7A0F14) !important;
+}
+
+/* Global Bootstrap btn-primary Override → Institutional Maroon
+   (Scoped to main content area to avoid clashing with Bootstrap internals) */
+#page-content .btn-primary:not(.page-link):not(.dropdown-item) {
+    background: linear-gradient(135deg, #6f161b 0%, #8b1a1a 100%) !important;
+    border: 1px solid rgba(111, 22, 27, 0.45) !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 12px -2px rgba(111, 22, 27, 0.32) !important;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+#page-content .btn-primary:not(.page-link):not(.dropdown-item):hover {
+    background: linear-gradient(135deg, #551014 0%, #6f161b 100%) !important;
+    box-shadow: 0 6px 18px -3px rgba(111, 22, 27, 0.42) !important;
+}
+
+/* Global Bootstrap btn-outline-primary Override → Institutional */
+#page-content .btn-outline-primary:not(.period-filter):not(.page-link) {
+    border-color: var(--school-red, #7A0F14) !important;
+    color: var(--school-red, #7A0F14) !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+}
+
+#page-content .btn-outline-primary:not(.period-filter):not(.page-link):hover {
+    background: var(--school-red, #7A0F14) !important;
+    color: #ffffff !important;
+}
+
+/* Global Form Focus → Gold Ring */
+#page-content .form-control:focus,
+#page-content .form-select:focus {
+    border-color: #c1a84c !important;
+    box-shadow: 0 0 0 3px rgba(193, 168, 76, 0.22) !important;
+    outline: none !important;
+}
+
+/* Global Form Check → Maroon Check/Radio */
+#page-content .form-check-input:checked {
+    background-color: var(--school-red, #7A0F14) !important;
+    border-color: var(--school-red, #7A0F14) !important;
+}
+
+#page-content .form-check-input:focus {
+    box-shadow: 0 0 0 3px rgba(122, 15, 20, 0.18) !important;
+    border-color: var(--school-red, #7A0F14) !important;
+}
+
+/* Messages Module — Institutional */
+#messagesApp .spinner-border.text-primary {
+    color: var(--school-red, #7A0F14) !important;
+}
+
+#messagesApp .alert-info {
+    background: #ffffff !important;
+    border: 1px solid rgba(120, 83, 58, 0.12) !important;
+    border-left: 4px solid var(--school-gold, #c1a84c) !important;
+    border-radius: 12px !important;
+    color: #475569 !important;
+}
+
+/* Messages Search Input — gold focus */
+#messagesApp input:focus,
+#messagesApp select:focus,
+#messagesApp textarea:focus {
+    border-color: #c1a84c !important;
+    box-shadow: 0 0 0 3px rgba(193, 168, 76, 0.22) !important;
+    outline: none !important;
+}
+
+/* Messages Send Button — maroon */
+#messagesApp .btn-primary {
+    background: linear-gradient(135deg, #6f161b 0%, #8b1a1a 100%) !important;
+    border: 1px solid rgba(111, 22, 27, 0.45) !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+}
+
+#messagesApp .btn-primary:hover {
+    background: linear-gradient(135deg, #551014 0%, #6f161b 100%) !important;
+}
+
+/* Global Dropdown Menu — Institutional */
+#page-content .dropdown-menu {
+    border-radius: 12px !important;
+    border: 1px solid rgba(120, 83, 58, 0.12) !important;
+    box-shadow: 0 12px 36px -8px rgba(15, 23, 42, 0.15), 0 4px 12px -4px rgba(15, 23, 42, 0.06) !important;
+    padding: 6px !important;
+}
+
+#page-content .dropdown-menu .dropdown-item {
+    border-radius: 8px !important;
+    font-size: 0.82rem !important;
+    padding: 8px 12px !important;
+    transition: background 0.12s ease !important;
+}
+
+#page-content .dropdown-menu .dropdown-item:hover {
+    background: rgba(111, 22, 27, 0.05) !important;
+    color: var(--school-red, #7A0F14) !important;
+}
+
+#page-content .dropdown-menu .dropdown-item.text-danger:hover {
+    background: rgba(239, 68, 68, 0.08) !important;
+    color: #dc2626 !important;
+}
+
+/* ============================================
+   MASTER DESIGN SYSTEM — UNIVERSAL STANDARDS
+   Reused from Admin Dashboard across all pages
+   ============================================ */
+
+/* 1. MASTER ICON CONTAINERS */
+.icon-box-primary,
+.icon-box-total {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+    color: var(--dashboard-maroon, #6f161b);
+    background: linear-gradient(135deg, rgba(111, 22, 27, 0.14), rgba(111, 22, 27, 0.05));
+    border: 1px solid rgba(111, 22, 27, 0.18);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 12px 20px -18px rgba(15, 23, 42, 0.3);
+}
+
+.icon-box-success,
+.icon-box-present,
+.icon-box-active,
+.icon-box-low {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+    color: #059669;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(16, 185, 129, 0.05));
+    border: 1px solid rgba(16, 185, 129, 0.20);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 12px 20px -18px rgba(15, 23, 42, 0.3);
+}
+
+.icon-box-warning,
+.icon-box-late,
+.icon-box-moderate {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+    color: #a16207;
+    background: linear-gradient(135deg, rgba(193, 168, 76, 0.18), rgba(193, 168, 76, 0.06));
+    border: 1px solid rgba(193, 168, 76, 0.25);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 12px 20px -18px rgba(15, 23, 42, 0.3);
+}
+
+.icon-box-purple,
+.icon-box-halfday,
+.icon-box-intervention {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+    color: #6d28d9;
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.16), rgba(124, 58, 237, 0.05));
+    border: 1px solid rgba(124, 58, 237, 0.20);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 12px 20px -18px rgba(15, 23, 42, 0.3);
+}
+
+.icon-box-danger,
+.icon-box-absent,
+.icon-box-high {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+    color: #dc2626;
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.16), rgba(239, 68, 68, 0.05));
+    border: 1px solid rgba(239, 68, 68, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 12px 20px -18px rgba(15, 23, 42, 0.3);
+}
+
+/* Compact Icon Variant (for secondary rows/lists) */
+.icon-box-sm {
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 11px !important;
+    font-size: 0.95rem !important;
+}
+
+/* 2. MASTER STATUS BADGES — SUBTLE TINTS WITH CRISP READABLE TEXT */
+.badge-status,
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.70rem !important;
+    font-weight: 600 !important;
+    padding: 3px 10px !important;
+    border-radius: 999px !important;
+    letter-spacing: 0.02em !important;
+    line-height: 1.35 !important;
+    white-space: nowrap !important;
+}
+
+.badge-status.present,
+.status-badge.present,
+.badge-status.active,
+.status-badge.active,
+.status-present,
+#page-content .badge.bg-success {
+    background: rgba(16, 185, 129, 0.10) !important;
+    color: #065f46 !important;
+    border: 1px solid rgba(16, 185, 129, 0.25) !important;
+}
+
+.badge-status.late,
+.status-badge.late,
+.status-late,
+#page-content .badge.bg-warning {
+    background: rgba(193, 168, 76, 0.14) !important;
+    color: #854d0e !important;
+    border: 1px solid rgba(193, 168, 76, 0.30) !important;
+}
+
+.badge-status.half-day,
+.status-badge.half-day,
+.status-halfday,
+#page-content .badge.bg-info {
+    background: rgba(124, 58, 237, 0.10) !important;
+    color: #5b21b6 !important;
+    border: 1px solid rgba(124, 58, 237, 0.22) !important;
+}
+
+.badge-status.absent,
+.status-badge.absent,
+.status-absent,
+#page-content .badge.bg-danger {
+    background: rgba(239, 68, 68, 0.10) !important;
+    color: #991b1b !important;
+    border: 1px solid rgba(239, 68, 68, 0.25) !important;
+}
+
+.badge-status.pending,
+.status-badge.pending {
+    background: rgba(245, 158, 11, 0.10) !important;
+    color: #92400e !important;
+    border: 1px solid rgba(245, 158, 11, 0.22) !important;
+}
+
+.badge-status.inactive,
+.status-badge.inactive,
+#page-content .badge.bg-secondary {
+    background: #f1f5f9 !important;
+    color: #475569 !important;
+    border: 1px solid #cbd5e1 !important;
+}
+
+/* 3. MASTER DATA TABLE STYLING — REUSED FROM DASHBOARD */
+#page-content .table {
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+#page-content .table thead th {
+    background: #f6f8fb !important;
+    font-size: 0.74rem !important;
+    font-weight: 700 !important;
+    color: #475569 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+    border-bottom: 1px solid #e8edf4 !important;
+    padding: 12px 14px !important;
+    white-space: nowrap !important;
+}
+
+#page-content .table tbody td {
+    font-size: 0.84rem !important;
+    font-weight: 500 !important;
+    color: #334155 !important;
+    padding: 12px 14px !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    vertical-align: middle !important;
+}
+
+#page-content .table tbody tr:hover {
+    background: rgba(111, 22, 27, 0.025) !important;
+    transition: background 0.15s ease;
+}
+
+/* 4. MASTER EMPTY STATES */
+.empty-state,
+.attendance-empty-state,
+.no-data-official,
+.risk-empty {
+    text-align: center !important;
+    padding: 2.75rem 1.5rem !important;
+    color: #64748b !important;
+    background: #ffffff !important;
+    border: 1px dashed rgba(120, 83, 58, 0.20) !important;
+    border-radius: 18px !important;
+}
+
+.empty-state i,
+.attendance-empty-state i,
+.no-data-official i,
+.risk-empty i {
+    font-size: 2.4rem !important;
+    display: block !important;
+    margin-bottom: 0.75rem !important;
+    color: #94a3b8 !important;
+    opacity: 0.7 !important;
+}
+
+.empty-state-title {
+    font-size: 0.96rem !important;
+    font-weight: 700 !important;
+    color: #1e293b !important;
+    margin-bottom: 0.25rem !important;
+}
+
+.empty-state-desc {
+    font-size: 0.82rem !important;
+    color: #64748b !important;
+    max-width: 420px !important;
+    margin: 0 auto !important;
+}

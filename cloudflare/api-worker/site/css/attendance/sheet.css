@@ -1,0 +1,45 @@
+/* ============================================
+   ATTENDANCE SHEET (SF2) MODULE STYLES
+   ============================================ */
+
+/* Hover Hint in Legend */
+.sf2-legend-hint {
+    color: #8b5cf6;
+    font-size: 0.7rem;
+    margin-left: auto;
+}
+/* ============================================
+   ATTENDANCE SHEET (SF2) MODULE STYLES
+   ============================================ */
+
+/* Hover Hint in Legend */
+.sf2-legend-hint {
+    color: #8b5cf6;
+    font-size: 0.7rem;
+    margin-left: auto;
+}
+
+/* ✅ FIXED: Ensure action dropdown is never clipped */
+.table-scroll-official {
+    overflow-y: visible !important;
+}
+
+/* ✅ FIXED: Ensure action dropdown positions properly */
+.action-dropdown {
+    overflow: visible !important;
+}
+
+/* ✅ FIXED: Better action menu on mobile */
+@media (max-width: 768px) {
+    .action-menu {
+        min-width: 140px !important;
+        right: -8px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .action-menu {
+        min-width: 120px !important;
+        right: -12px !important;
+    }
+}

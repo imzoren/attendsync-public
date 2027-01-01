@@ -1,0 +1,798 @@
+<!-- ============================================ -->
+<!-- TEACHER REGISTER STUDENT PAGE                -->
+<!-- Grade and Section are auto-filled from       -->
+<!-- the teacher's assigned class (readonly)      -->
+<!-- v4.9 - Teacher Strict Validation             -->
+<!-- ============================================ -->
+
+
+
+<style>
+@keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    70% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.field-missing {
+    border-color: #dc3545 !important;
+    background-color: #fff8f8 !important;
+}
+
+.field-missing:focus {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25) !important;
+}
+
+/* Enrollment Type  compact segmented */
+.enrollment-type-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.enrollment-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    background: #ffffff;
+    flex: 1 1 140px;
+    min-height: 44px;
+}
+.enrollment-option:hover {
+    border-color: #c9a84c;
+    background: #fefcf5;
+}
+
+.enrollment-option input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #8b1a1a;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.enrollment-option input[type="radio"]:checked + .enrollment-label {
+    color: #8b1a1a;
+}
+
+.enrollment-option:has(input:checked) {
+    border-color: #8b1a1a;
+    background: #fef5f5;
+    box-shadow: 0 2px 8px rgba(139, 26, 26, 0.1);
+}
+
+.enrollment-label {
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: #334155;
+    user-select: none;
+}
+
+.enrollment-label small {
+    display: block;
+    font-weight: 400;
+    font-size: 0.7rem;
+    color: #94a3b8;
+    margin-top: 2px;
+}
+
+.enrollment-helper {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    margin-top: 6px;
+}
+
+/* Import  compact */
+.import-compact-drop {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 110px;
+    max-height: 130px;
+    padding: 14px 16px;
+    border: 1.5px dashed #cbd5e1;
+    border-radius: 10px;
+    background: #f8fafc;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.import-compact-drop:hover {
+    background: #f1f5f9 !important;
+    border-color: #94a3b8 !important;
+}
+.import-compact-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+.import-compact-title { font-size: 0.85rem; font-weight: 600; color: #1e293b; line-height: 1.2; }
+.import-compact-title span { color: var(--school-red); }
+.import-compact-sub { font-size: 0.7rem; color: #94a3b8; margin-top: 2px; }
+.photo-compact-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+.photo-compact-btn { height: 36px; border-radius: 8px; white-space: nowrap; flex-shrink: 0; }
+.photo-compact-info { min-width: 0; flex: 1; }
+.photo-compact-status { font-size: 0.78rem; font-weight: 600; color: #334155; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.photo-compact-hint { font-size: 0.65rem; color: #94a3b8; }
+#importDropZone {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+#importDropZone:hover {
+    background: #e9ecef !important;
+}
+@media (max-width: 576px) {
+    .import-compact-drop { min-height: 96px; padding: 12px; gap: 10px; }
+    .photo-compact-row { flex-direction: column; align-items: stretch; text-align: center; }
+    .photo-compact-info { text-align: center; }
+}
+/* Registration Workspace  mode selector */
+.registration-workspace { max-width: 960px; margin: 0 auto; width: 100%; }
+.registration-method-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    background: #f8fafc;
+    border: 1px solid #eef2f7;
+    border-radius: 12px;
+    padding: 6px;
+}
+.registration-method-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1.5px solid transparent;
+    background: #ffffff;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    min-height: 64px;
+}
+.registration-method-btn i {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+.registration-method-btn .method-title { font-size: 0.85rem; font-weight: 700; color: #1e293b; line-height: 1.1; }
+.registration-method-btn .method-sub { font-size: 0.68rem; color: #94a3b8; margin-top: 2px; line-height: 1.2; }
+.registration-method-btn.active {
+    background: #fff7ed;
+    border-color: #c9a84c;
+    box-shadow: 0 2px 8px rgba(193, 168, 76, 0.12);
+}
+.registration-method-btn.active i {
+    background: #7A0F14;
+    color: #ffffff;
+}
+.registration-method-btn.active .method-title { color: #7A0F14; }
+.registration-method-btn:hover:not(.active) { border-color: #cbd5e1; background: #f8fafc; }
+@media (max-width: 576px) {
+    .registration-method-selector { grid-template-columns: 1fr; }
+    .registration-method-btn { min-height: 56px; }
+}
+
+
+/* Recent Imports Table */
+.recent-imports-table {
+    font-size: 0.8rem;
+}
+
+.recent-imports-table th {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #64748b;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.recent-imports-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.recent-imports-table .status-badge {
+    font-size: 0.6rem;
+    padding: 2px 8px;
+    border-radius: 12px;
+}
+
+.status-completed {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-failed {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.status-pending {
+    background: #fff3cd;
+    color: #856404;
+}
+</style>
+
+<!-- Success Modal -->
+<div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <!-- Institutional Header -->
+            <div class="modal-header d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-3">
+                    <div id="successStudentPhotoContainer" style="width: 44px; height: 44px; border-radius: 6px; overflow: hidden; border: 1px solid var(--school-gold, #c9a84c); flex-shrink: 0; display: none;">
+                        <img id="successStudentPhoto" src="" alt="Student Photo" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div id="successStudentInitials" style="width: 44px; height: 44px; border-radius: 6px; background: var(--school-maroon, #8b1a1a); display: flex; align-items: center; justify-content: center; color: white; font-size: 16px; font-weight: 700; flex-shrink: 0; border: 1px solid var(--school-gold, #c9a84c);">
+                        S
+                    </div>
+                    <div>
+                        <h5 class="modal-title fw-bold mb-0" style="font-size: 1.05rem;">Student Registration Complete</h5>
+                        <small class="text-muted" id="successStudentNameHeader">Student credentials and attendance QR code are ready</small>
+                    </div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body py-3">
+                <!-- Status Summary Chips -->
+                <div class="row g-2 mb-3">
+                    <div class="col-4 text-center">
+                        <div class="p-2 rounded-2 bg-light border">
+                            <span class="text-muted d-block" style="font-size: 0.68rem; font-weight: 600; text-transform: uppercase;">Student ID</span>
+                            <span class="fw-bold text-dark" style="font-size: 0.85rem;" id="successStudentIdShort">---</span>
+                        </div>
+                    </div>
+                    <div class="col-4 text-center">
+                        <div class="p-2 rounded-2 bg-light border">
+                            <span class="text-muted d-block" style="font-size: 0.68rem; font-weight: 600; text-transform: uppercase;">Attendance QR</span>
+                            <span class="badge bg-success-subtle text-success" style="font-size: 0.72rem;">Generated</span>
+                        </div>
+                    </div>
+                    <div class="col-4 text-center">
+                        <div class="p-2 rounded-2 bg-light border">
+                            <span class="text-muted d-block" style="font-size: 0.68rem; font-weight: 600; text-transform: uppercase;">Status</span>
+                            <span class="badge bg-success-subtle text-success" style="font-size: 0.72rem;">Active</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Student QR Card -->
+                <div class="row g-3">
+                    <div class="col-md-12">
+                        <div class="card border p-3 text-center">
+                            <div class="mb-2">
+                                <span class="badge bg-light text-dark border px-2 py-1" style="font-size: 0.72rem; font-weight: 600;">
+                                    Student Attendance QR
+                                </span>
+                            </div>
+                            <div style="width: 140px; height: 140px; margin: 0 auto; background: #ffffff; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: center; padding: 8px;">
+                                <img id="successStudentQR" src="" alt="Student QR" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                            </div>
+                            <h6 class="fw-bold mb-0 mt-2 text-dark" id="successStudentName">Student Name</h6>
+                            <p class="text-muted small mb-3" id="successStudentId">ID: ---</p>
+                            <div class="d-flex justify-content-center gap-2">
+                                <button class="btn btn-outline-primary btn-sm" onclick="window.downloadStudentQRFromSuccess()">
+                                    <i class="bi bi-download"></i> Download QR
+                                </button>
+                                <button class="btn btn-secondary btn-sm" onclick="window.printStudentQRFromSuccess()">
+                                    <i class="bi bi-printer"></i> Print QR
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer border-top justify-content-end gap-2" style="background: #fafbfc; padding: 12px 20px;">
+                <button class="btn btn-primary btn-sm" onclick="window.registerAnother()">
+                    <i class="bi bi-plus-circle me-1"></i> Register Another
+                </button>
+                <button class="btn btn-secondary btn-sm" onclick="window.goToStudents()">
+                    <i class="bi bi-people me-1"></i> View Students
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- REGISTRATION FORM - TEACHER VERSION         -->
+<!-- ============================================ -->
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div class="d-flex align-items-center gap-2 bg-white px-3 py-2 rounded-3 border shadow-sm">
+            <i class="bi bi-person-badge text-muted"></i>
+            <span class="fw-bold text-dark small">Class:</span>
+            <span id="teacherClassDisplay" class="text-secondary small fw-semibold">Grade <span id="teacherGradeDisplay"></span>  Section <span id="teacherSectionDisplay"></span></span>
+            <span class="badge bg-secondary-subtle text-secondary border ms-1" style="font-size: 0.65rem;">
+                <i class="bi bi-lock-fill me-1"></i> Auto-assigned
+            </span>
+        </div>
+        <button type="button" class="btn btn-secondary-outline btn-sm d-flex align-items-center gap-1" onclick="loadPage('dashboard')">
+            <i class="bi bi-arrow-left"></i> Dashboard
+        </button>
+    </div>
+
+    <!-- Registration Method Selector  workspace toggle -->
+    <div class="registration-workspace">
+        <div class="registration-method-selector mb-3" role="tablist" aria-label="Registration method">
+            <button type="button" class="registration-method-btn active" data-mode="manual" role="tab" aria-selected="true" onclick="switchRegistrationMode('manual')">
+                <i class="bi bi-person"></i>
+                <div class="method-text">
+                    <div class="method-title">Manual Registration</div>
+                    <div class="method-sub">Register one student</div>
+                </div>
+            </button>
+            <button type="button" class="registration-method-btn" data-mode="bulk" role="tab" aria-selected="false" onclick="switchRegistrationMode('bulk')">
+                <i class="bi bi-files"></i>
+                <div class="method-text">
+                    <div class="method-title">Bulk Import</div>
+                    <div class="method-sub">Import multiple students</div>
+                </div>
+            </button>
+        </div>
+
+        <div id="manualPanel">
+        <form id="studentForm" method="POST" enctype="multipart/form-data">
+            <input type="hidden" id="importErrorId" name="import_error_id" value="">
+    <div class="row g-3">
+        <!-- LEFT COLUMN - Student Information (FULL WIDTH - No QR) -->
+        <div class="col-lg-12">
+            <!-- STUDENT IDENTITY -->
+            <div class="card shadow-sm border-0 rounded-3 mb-3">
+                <div class="card-header bg-white border-bottom-0 pt-3 pb-0">
+                    <h6 class="fw-bold mb-0" style="color:var(--school-red);">
+                        <i class="bi bi-person-vcard me-2" style="color:var(--school-gold);"></i>Student Identity
+                    </h6>
+                </div>
+                <div class="card-body">
+                    
+                    <!-- Photo Upload area integrated -->
+                    <div class="row mb-4 align-items-center bg-light p-3 rounded mx-0">
+                        <div class="col-md-3 text-center">
+                            <div class="photo-preview-wrapper" style="width:100px; height:100px; margin:0 auto; border:2px dashed #dee2e6; border-radius:8px; overflow:hidden; background:#fff; display:flex; align-items:center; justify-content:center; position:relative;">
+                                <div id="photoPreview" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; flex-direction:column; color:#adb5bd;">
+                                    <i class="bi bi-person" style="font-size:3rem;"></i>
+                                </div>
+                                <img id="photoPreviewImg" style="width:100%; height:100%; object-fit:cover; display:none;" alt="Student Photo">
+                                <input type="hidden" id="photo_filename" name="photo_filename" value="">
+                            </div>
+                        </div>
+                        <div class="col-md-9">
+                            <div class="d-flex flex-wrap gap-2 mb-2">
+                                <button type="button" class="btn btn-outline-primary btn-sm" id="captureCameraBtn">
+                                    <i class="bi bi-camera me-1"></i> Camera
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm" id="uploadImageBtn">
+                                    <i class="bi bi-upload me-1"></i> Upload
+                                </button>
+                                <button type="button" class="btn btn-outline-danger btn-sm" id="removePhotoBtn" style="display:none;">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                            <div class="text-muted small">Max 5MB (JPG, PNG, WEBP)</div>
+                            <input type="file" id="fileInput" name="student_photo" accept=".jpg,.jpeg,.png,.webp" style="display:none;">
+                            <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none;">
+                            
+                            <div id="cameraContainer" style="display:none; margin-top:10px; position:relative; width:100%; max-width:200px; height:150px; background:#000; border-radius:8px; overflow:hidden;">
+                                <video id="cameraVideo" style="width:100%; height:100%; object-fit:cover;" autoplay></video>
+                                <div style="position:absolute; bottom:5px; left:0; right:0; text-align:center; background:rgba(0,0,0,0.6); padding:5px;">
+                                    <button type="button" class="btn btn-success btn-sm" id="capturePhotoBtn">
+                                        <i class="bi bi-camera"></i> Capture
+                                    </button>
+                                    <button type="button" class="btn btn-secondary btn-sm" id="closeCameraBtn">
+                                        <i class="bi bi-x"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small" for="school_id">School ID <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="school_id" name="school_id" placeholder="ASNHS-2026-0001 or numbers only" required>
+                            <div class="invalid-feedback">School ID is required</div>
+                        </div>
+                        <div class="col-md-6"></div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small" for="first_name">First Name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="first_name" name="first_name" placeholder="First Name" required>
+                            <div class="invalid-feedback">First Name is required</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small" for="middle_name">Middle Name</label>
+                            <input type="text" class="form-control" id="middle_name" name="middle_name" placeholder="Middle Name">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small" for="last_name">Last Name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="last_name" name="last_name" placeholder="Last Name" required>
+                            <div class="invalid-feedback">Last Name is required</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small" for="gender">Gender <span class="text-danger">*</span></label>
+                            <select class="form-select" id="gender" name="gender" required>
+                                <option selected disabled>Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <div class="invalid-feedback">Gender is required</div>
+                        </div>
+                        <div class="col-md-6" id="otherGenderContainer" style="display:none;">
+                            <label class="form-label fw-semibold small" for="other_gender">Specify Gender</label>
+                            <select class="form-select" id="other_gender" name="other_gender">
+                                <option selected disabled>Select...</option>
+                                <option value="Gay">Gay</option>
+                                <option value="Lesbian">Lesbian</option>
+                                <option value="Transgender">Transgender</option>
+                                <option value="Non-binary">Non-binary</option>
+                                <option value="Prefer not to say">Prefer not to say</option>
+                            </select>
+                            <div class="invalid-feedback">Please specify your gender</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small" for="birthdate">Birthdate</label>
+                            <input type="date" class="form-control" id="birthdate" name="birthdate">
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label fw-semibold small" for="address">Address <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="address" name="address" placeholder="Student Address" required>
+                            <div class="invalid-feedback">Address is required</div>
+                            <small class="text-muted">Enter the complete address including Purok/Zone, Barangay, City/Municipality, Province, and Region.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACADEMIC INFORMATION -->
+            <div class="card shadow-sm border-0 rounded-3 mb-3">
+                <div class="card-header bg-white border-bottom-0 pt-3 pb-0">
+                    <h6 class="fw-bold mb-0" style="color:var(--school-red);">
+                        <i class="bi bi-mortarboard me-2" style="color:var(--school-gold);"></i>Academic Information
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <!--  TEACHER: Grade is READONLY - auto-filled from teacher data -->
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small" for="grade">Grade <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light">
+                                    <i class="bi bi-lock-fill text-secondary" style="font-size: 0.7rem;"></i>
+                                </span>
+                                <input type="text" class="form-control bg-light" id="teacherGradeDisplay" 
+                                       readonly style="cursor: default; font-weight: 600; color: #1e293b;">
+                                <input type="hidden" id="grade" name="grade" value="">
+                            </div>
+                            <small class="text-muted">
+                                <i class="bi bi-info-circle me-1"></i> Auto-assigned from your class
+                            </small>
+                        </div>
+                        <!--  TEACHER: Section is READONLY - auto-filled from teacher data -->
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small" for="section">Section <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light">
+                                    <i class="bi bi-lock-fill text-secondary" style="font-size: 0.7rem;"></i>
+                                </span>
+                                <input type="text" class="form-control bg-light" id="teacherSectionDisplay" 
+                                       readonly style="cursor: default; font-weight: 600; color: #1e293b;">
+                                <input type="hidden" id="section" name="section" value="">
+                            </div>
+                            <small class="text-muted">
+                                <i class="bi bi-info-circle me-1"></i> Auto-assigned from your class
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PARENT / GUARDIAN INFORMATION -->
+            <div class="card shadow-sm border-0 rounded-3 mb-3">
+                <div class="card-header bg-white border-bottom-0 pt-3 pb-0">
+                    <h6 class="fw-bold mb-0" style="color:var(--school-red);">
+                        <i class="bi bi-people me-2" style="color:var(--school-gold);"></i>Parent / Guardian Information
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small" for="father_name">Father's Name</label>
+                            <input type="text" class="form-control" id="father_name" name="father_name" placeholder="Father's Name">
+                            <small class="text-muted">Letters, spaces, hyphens, apostrophes, periods (initials)</small>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small" for="mother_name">Mother's Name</label>
+                            <input type="text" class="form-control" id="mother_name" name="mother_name" placeholder="Mother's Name">
+                            <small class="text-muted">Letters, spaces, hyphens, apostrophes, periods (initials)</small>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small" for="guardian_name">Guardian Name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="guardian_name" name="guardian_name" placeholder="Guardian's Full Name" required>
+                            <div class="invalid-feedback">Guardian Name is required</div>
+                            <small class="text-muted">Letters, spaces, hyphens, apostrophes, periods (initials)</small>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small" for="guardian_relationship">Relationship <span class="text-danger">*</span></label>
+                            <select class="form-select" id="guardian_relationship" name="guardian_relationship" required>
+                                <option selected disabled>Select Relationship</option>
+                                <option value="Parent">Parent</option>
+                                <option value="Grandparent">Grandparent</option>
+                                <option value="Guardian">Guardian</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <div class="invalid-feedback">Relationship is required</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small" for="guardian_contact">Guardian Contact <span class="text-danger">*</span></label>
+                            <input type="tel" class="form-control" id="guardian_contact" name="guardian_contact" placeholder="09123456789 or +639123456789" required>
+                            <div class="invalid-feedback">Guardian Contact is required</div>
+                            <small class="text-muted">Numbers only (e.g., 09123456789)</small>
+                        </div>
+                        <div class="col-md-6">
+                            <!-- Empty column for layout spacing -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ENROLLMENT TYPE -->
+            <div class="card shadow-sm border-0 rounded-3 mb-3">
+                <div class="card-header bg-white border-bottom-0 pt-3 pb-0">
+                    <h6 class="fw-bold mb-0" style="color:var(--school-red);">
+                        <i class="bi bi-arrow-left-right me-2" style="color:var(--school-gold);"></i>Enrollment Type
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <div class="enrollment-type-group">
+                                <label class="enrollment-option">
+                                    <input type="radio" name="enrollment_type" value="new" checked>
+                                    <span class="enrollment-label">
+                                        New Student
+                                        <small>First time enrollment</small>
+                                    </span>
+                                </label>
+                                <label class="enrollment-option">
+                                    <input type="radio" name="enrollment_type" value="transfer">
+                                    <span class="enrollment-label">
+                                        Transfer In
+                                        <small>From another school</small>
+                                    </span>
+                                </label>
+                            </div>
+                            <div class="enrollment-helper">
+                                <i class="bi bi-info-circle me-1"></i>
+                                Select the student's enrollment type. This affects SF4 reporting.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MANUAL REGISTRATION ACTIONS  closes the primary workflow -->
+            <div class="d-flex gap-2 flex-wrap mb-1">
+                <button type="submit" class="btn text-white shadow-sm" style="background-color: var(--school-red);" id="saveStudentBtn"><i class="bi bi-save me-1"></i> Save Student</button>
+                <button type="reset" class="btn btn-outline-secondary bg-white shadow-sm" id="resetFormBtn"><i class="bi bi-arrow-counterclockwise me-1"></i> Reset</button>
+                <button type="button" class="btn btn-outline-danger bg-white shadow-sm" onclick="loadPage('consolidated')"><i class="bi bi-x-circle me-1"></i> Cancel</button>
+            </div>
+            <div class="form-text text-muted mb-3" style="font-size:0.72rem;"><i class="bi bi-info-circle me-1"></i>Student will be sent for administrator approval.</div>
+        </div>
+    </div>
+</form>
+</div> <!-- /manualPanel -->
+<div id="bulkPanel" style="display:none;">
+<!-- Bulk Registration  secondary workflow -->
+<div class="bulk-register-wrap">
+    <div class="bulk-register-divider">
+        <div class="bulk-divider-line"></div>
+        <div class="bulk-divider-label"><i class="bi bi-collection me-1"></i> Bulk Registration <span>Optional</span></div>
+        <div class="bulk-divider-line"></div>
+    </div>
+    <p class="text-muted small mb-2" style="font-size:0.75rem;">Import multiple students using an Excel or CSV file  alternative to manual registration.</p>
+
+            <!-- ============================================ -->
+            <!-- TEACHER IMPORT STUDENTS SECTION              -->
+            <!-- NO PENDING ERRORS - Teacher only sees own    -->
+            <!-- ============================================ -->
+            <div class="card shadow-sm border-0 rounded-3 mb-3">
+                <div class="card-header bg-white border-bottom-0 pt-3 pb-2">
+                    <div class="d-flex align-items-start justify-content-between gap-2">
+                        <div>
+                            <h6 class="fw-bold mb-0 d-flex align-items-center" style="color:var(--school-red);">
+                                <i class="bi bi-file-arrow-up me-2" style="color:var(--school-gold);"></i>Import Students
+                            </h6>
+                            <small class="text-muted" style="font-size:0.72rem;">Bulk-register using Excel/CSV</small>
+                        </div>
+                        <button type="button" class="btn btn-outline-secondary btn-sm" style="height:32px; padding:4px 10px; font-size:0.72rem; border-radius:8px; white-space:nowrap;" onclick="window.downloadImportTemplateTeacher();">
+                            <i class="bi bi-file-earmark-arrow-down me-1"></i>Template
+                        </button>
+                    </div>
+                    <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+                        <span class="badge bg-light text-secondary border" style="font-size:0.65rem; font-weight:500;">
+                            <i class="bi bi-person-badge me-1"></i>Grade <span id="importGradeDisplay"></span>  Section <span id="importSectionDisplay"></span>
+                        </span>
+                        <span class="text-warning d-inline-flex align-items-center" style="font-size:0.68rem; background:#fffbeb; border:1px solid #fde68a; border-radius:6px; padding:3px 8px;">
+                            <i class="bi bi-shield-check me-1"></i><strong>Strict:&nbsp;</strong> rows must match your class
+                        </span>
+                    </div>
+                </div>
+                <div class="card-body pt-2 pb-3">
+                    <!-- Compact Excel Upload -->
+                    <div id="importDropZone" class="import-compact-drop" onclick="document.getElementById('import_file').click();">
+                        <div class="import-compact-icon"><i class="bi bi-cloud-upload"></i></div>
+                        <div class="import-compact-text">
+                            <div class="import-compact-title">Drop Excel file or <span>choose file</span></div>
+                            <div class="import-compact-sub">.xlsx  .xls  .csv</div>
+                        </div>
+                        <input type="file" class="d-none" id="import_file" name="import_file" accept=".xlsx,.xls,.csv" onchange="updateFilePreview()">
+                    </div>
+                    
+                    <!-- File Preview (compact) -->
+                    <div id="filePreviewContainer" class="as-file-card" style="display:none; margin-top:8px;">
+                        <div class="as-file-card__row d-flex align-items-center justify-content-between bg-light p-2 rounded-3 border" style="border-radius:8px;">
+                            <div class="as-file-card__main d-flex align-items-center gap-2 min-w-0">
+                                <i class="bi bi-file-earmark-excel text-success as-file-card__icon" style="font-size:1.25rem; flex-shrink:0;" aria-hidden="true"></i>
+                                <div class="as-file-card__info min-w-0">
+                                    <span id="fileNameDisplay" class="fw-semibold small as-file-card__name" style="font-size:0.8rem;">file.xlsx</span>
+                                    <span id="fileSizeDisplay" class="text-muted small as-file-card__size" style="font-size:0.7rem;">(0 KB)</span>
+                                    <div><span id="fileStatusDisplay" class="badge bg-success bg-opacity-10 text-success as-file-card__status" style="font-size:0.6rem;"><i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i>Ready to import</span></div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-sm btn-outline-danger as-file-card__remove" style="height:32px; width:32px; padding:0; border-radius:8px;" onclick="clearFilePreview()" aria-label="Remove selected file" title="Remove selected file">
+                                <i class="bi bi-x" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Optional Photo Folder  secondary compact row -->
+                    <div class="photo-compact-row mt-2">
+                        <button type="button" class="btn btn-outline-secondary btn-sm photo-compact-btn" onclick="document.getElementById('photo_folder').click();">
+                            <i class="bi bi-images me-1"></i>Select Photo Folder
+                        </button>
+                        <div class="photo-compact-info">
+                            <div id="photoCountDisplay" class="photo-compact-status">No folder selected</div>
+                            <div class="photo-compact-hint">JPG  PNG  WEBP  optional</div>
+                        </div>
+                        <input type="file" class="d-none" id="photo_folder" name="photo_folder" webkitdirectory multiple onchange="updatePhotoPreview()">
+                    </div>
+                    
+                    <!-- Photo Preview (compact) -->
+                    <div id="photoPreviewContainer" style="display:none; margin-top:8px;">
+                        <div class="d-flex align-items-center justify-content-between bg-light p-2 rounded-3 border border-warning" style="border-radius:8px;">
+                            <div class="d-flex align-items-center gap-2 min-w-0">
+                                <i class="bi bi-images text-warning" style="font-size:1.2rem; flex-shrink:0;"></i>
+                                <div class="min-w-0">
+                                    <span id="photoCountLabel" class="fw-semibold small" style="font-size:0.8rem;">0 photos</span>
+                                    <span id="photoStatusDisplay" class="badge bg-warning bg-opacity-10 text-warning ms-1" style="font-size:0.6rem;">Ready to match</span>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-sm btn-outline-danger" style="height:32px; width:32px; padding:0; border-radius:8px;" onclick="clearPhotoPreview()">
+                                <i class="bi bi-x"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Grouped Actions -->
+                    <div class="import-actions mt-2">
+                        <div class="d-flex gap-2 flex-wrap">
+                            <button type="button" class="btn btn-outline-secondary btn-sm" style="flex:1 1 auto; min-height:36px; border-radius:8px;" onclick="document.getElementById('import_file').click();">
+                                <i class="bi bi-folder2-open me-1"></i>Browse Excel
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary btn-sm" style="flex:1 1 auto; min-height:36px; border-radius:8px;" onclick="document.getElementById('photo_folder').click();">
+                                <i class="bi bi-folder me-1"></i>Browse Photos
+                            </button>
+                        </div>
+                        <div class="d-flex gap-2 mt-2">
+                            <button type="button" class="btn btn-outline-primary btn-sm" style="flex:1; min-height:36px; border-radius:8px;" id="validateBtn" onclick="window.previewImportTeacherStrict();">
+                                <i class="bi bi-eye me-1"></i>Validate
+                            </button>
+                            <button type="button" class="btn text-white btn-sm" style="flex:1; min-height:36px; border-radius:8px; background:var(--school-red);" id="importBtn" onclick="window.handleImportTeacher();">
+                                <i class="bi bi-upload me-1"></i>Import
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Import Progress -->
+                    <div id="importProgressContainer" style="display:none; margin-top:8px;">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="spinner-border spinner-border-sm text-success" role="status" style="width:14px; height:14px;">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <span class="small" id="importProgressText" style="font-size:0.78rem;">Importing...</span>
+                        </div>
+                        <div class="progress mt-1" style="height: 5px; border-radius:4px;">
+                            <div class="progress-bar progress-bar-striped progress-bar-animated bg-success" id="importProgressBar" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="recent-imports-compact mt-3">
+                        <div class="d-flex align-items-center justify-content-between mb-1">
+                            <h6 class="fw-bold small text-secondary mb-0" style="font-size:0.75rem; letter-spacing:0.02em; text-transform:uppercase;">Recent Imports</h6>
+                            <span class="text-muted" style="font-size:0.65rem;">Last 5 batches</span>
+                        </div>
+                        <div class="table-responsive" style="max-height: 160px; overflow-y: auto; border:1px solid #eef2f7; border-radius:8px; background:#ffffff;">
+                            <table class="table table-sm table-borderless mb-0 recent-imports-table" style="font-size:0.78rem;">
+                                <thead style="position:sticky; top:0; background:#f8fafc; z-index:1;">
+                                    <tr>
+                                        <th style="font-size:0.65rem; padding:6px 8px;">Date</th>
+                                        <th style="font-size:0.65rem; padding:6px 8px;">Students</th>
+                                        <th style="font-size:0.65rem; padding:6px 8px;">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentImportsTableBody">
+                                    <tr>
+                                        <td colspan="3" class="text-center py-3 text-muted" style="font-size:0.78rem;">
+                                            <span class="spinner-border spinner-border-sm me-1" style="width:14px; height:14px;" role="status"></span>
+                                            Loading...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+</div>
+</div> <!-- /bulkPanel -->
+</div> <!-- /registration-workspace -->
+
+<script>
+(function(){
+    window.switchRegistrationMode = function(mode){
+        var manual = document.getElementById('manualPanel');
+        var bulk = document.getElementById('bulkPanel');
+        var btns = document.querySelectorAll('.registration-method-btn');
+        btns.forEach(function(b){
+            var isActive = b.getAttribute('data-mode') === mode;
+            b.classList.toggle('active', isActive);
+            b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+        if (manual) manual.style.display = mode === 'manual' ? 'block' : 'none';
+        if (bulk) bulk.style.display = mode === 'bulk' ? 'block' : 'none';
+        // Ensure recent imports loads when bulk becomes visible
+        if (mode === 'bulk' && typeof loadRecentImports === 'function') {
+            setTimeout(function(){ try{ loadRecentImports(); }catch(e){} }, 80);
+        }
+        try { sessionStorage.setItem('teacher_register_mode', mode); } catch(e){}
+    };
+    // Restore last mode or default to manual
+    try {
+        var saved = sessionStorage.getItem('teacher_register_mode');
+        if (saved === 'bulk' || saved === 'manual') {
+            // Defer to allow DOM ready
+            setTimeout(function(){ window.switchRegistrationMode(saved); }, 0);
+        }
+    } catch(e){}
+})();
+</script>

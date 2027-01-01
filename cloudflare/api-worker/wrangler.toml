@@ -1,0 +1,75 @@
+# =====================================================================
+# AttendSync — Cloudflare API Worker
+# Worker: attendsync-api    (new; no duplicate existed)
+#
+# Serves:
+#   /api/*        JSON API (D1-backed)  -> this Worker's fetch handler
+#   everything else static site under ./site (Workers static assets)
+#
+# Secrets (set with `wrangler secret put`, never committed):
+#   SESSION_SECRET            HMAC key for signed session cookies
+#   TELEGRAM_BOT_TOKEN        bot token for outbound Telegram API calls
+#   TELEGRAM_WEBHOOK_SECRET   secret_token presented by Telegram on webhook
+#   BRIDGE_SECRET             shared secret for the preserved bridge worker
+#   CRON_SECRET               secret for POST /api/automation/tick
+# =====================================================================
+
+name = "attendsync-api"
+main = "index.js"
+compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+# Static frontend (Cloudflare-native). `run_worker_first = true` guarantees the
+# Worker handles /api/* and /backend/* before Assets SPA fallback can serve
+# index.html for navigation requests (prevents API routes rendering the SPA).
+[assets]
+directory = "./site"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = true
+
+# ---------------------------------------------------------------------
+# D1 — created 2026-10-17, region APAC. No pre-existing AttendSync D1.
+# ---------------------------------------------------------------------
+[[d1_databases]]
+binding = "DB"
+database_name = "attendsync-db"
+database_id = "f6cbac72-9d5f-49d8-9cfa-13edb458b84d"
+
+# ---------------------------------------------------------------------
+# KV — created 2026-10-17. App state: cron locks, Telegram idempotency,
+# login rate limiting. (The legacy attendsync-telegram-pending namespace was
+# deleted with the retired PHP bridge on 2027-01-01.)
+# ---------------------------------------------------------------------
+[[kv_namespaces]]
+binding = "APP_KV"
+id = "1634596e2a17457da6d3ae65b06d9e52"
+
+[observability]
+enabled = true
+
+# ---------------------------------------------------------------------
+# Vars (non-secret)
+# ---------------------------------------------------------------------
+# ENVIRONMENT=production enables fail-closed guards (e.g. login refuses
+# accounts still carrying the published test-seed password hash).
+# Stabilization 2026-12-15.
+[vars]
+ENVIRONMENT = "production"
+#
+# The login limiter is production-sane by default: 15 FAILED attempts per IP
+# per 300 s. Only failed attempts consume the budget and a successful sign-in
+# clears the counter, so automated suites (which log in successfully) are never
+# throttled. Operators may override at deploy time without a code change:
+#   wrangler secret put / [vars] LOGIN_RATE_MAX, LOGIN_RATE_WINDOW
+# Staging-only overrides MUST NOT be baked into the shipped config.
+
+# ---------------------------------------------------------------------
+# Cron Trigger — attendance automation (idempotent absent marking).
+# Mirrors the existing 1-minute cadence of attendsync-automation-tick.
+# The legacy worker is left untouched (that path drives the old PHP app);
+# this trigger drives the Cloudflare-native path only.
+# ---------------------------------------------------------------------
+[triggers]
+crons = ["*/1 * * * *"]

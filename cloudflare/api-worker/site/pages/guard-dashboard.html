@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><base href="/">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>Security &amp; Gate Monitoring  Agusan del Sur National Science High School</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    
+    <!-- ============================================ -->
+    <!-- CRITICAL: Define APP.BACKEND first -->
+    <!-- ============================================ -->
+    <script>
+        var APP = APP || {};
+        // Guard is at pages/guard-dashboard.html; photos are at uploads/ from project root
+        APP.BASE_PATH = '../';
+        APP.BACKEND = '../backend/';
+        console.log('APP.BASE_PATH:', APP.BASE_PATH, '| APP.BACKEND:', APP.BACKEND);
+        
+        // Guard standalone helpers
+        function getCurrentUser() {
+            const userData = sessionStorage.getItem('currentUser');
+            if (userData) {
+                try {
+                    return JSON.parse(userData);
+                } catch (e) {
+                    return null;
+                }
+            }
+            return null;
+        }
+        
+        function generateDisplayName(firstName, middleName, lastName, suffix) {
+            let name = lastName || '';
+            if (firstName) name += ', ' + firstName;
+            if (middleName) name += ' ' + (middleName || '').charAt(0) + '.';
+            if (suffix) name += ' ' + suffix;
+            return name || 'Unknown';
+        }
+        
+        function getInitialsFromName(name) {
+            if (!name) return '??';
+            const parts = name.split(' ');
+            if (parts.length >= 2) {
+                return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
+            } else if (parts.length === 1) {
+                return parts[0].charAt(0).toUpperCase();
+            }
+            return '??';
+        }
+        
+        function formatTimeDisplay(timeStr) {
+            if (!timeStr) return '--:--';
+            try {
+                const date = new Date(timeStr);
+                if (!isNaN(date.getTime())) {
+                    return date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+                }
+                if (typeof timeStr === 'string' && timeStr.match(/^\d{2}:\d{2}:\d{2}$/)) {
+                    const parts = timeStr.split(':');
+                    const hour = parseInt(parts[0]);
+                    const minute = parseInt(parts[1]);
+                    const ampm = hour >= 12 ? 'PM' : 'AM';
+                    const h = hour % 12 || 12;
+                    return h + ':' + String(minute).padStart(2, '0') + ' ' + ampm;
+                }
+                return timeStr;
+            } catch {
+                return timeStr || '--:--';
+            }
+        }
+        
+        // Redirect if not logged in
+        (function() {
+            const user = getCurrentUser();
+            if (!user) {
+                console.log(' No user found, redirecting to login...');
+                window.location.href = '../login.html';
+                return;
+            }
+            console.log(' Guard logged in:', user.username);
+        })();
+    </script>
+    
+        <style>
+        :root {
+            --school-red: #8b1a1a;
+            --school-red-dark: #6b1414;
+            --school-gold: #c9a84c;
+            --bg-body: #f8fafc;
+            --bg-surface: #ffffff;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --border-light: #e2e8f0;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg-body);
+            color: var(--text-dark);
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+
+        .guard-wrapper {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .guard-header {
+            background: linear-gradient(135deg, var(--school-red) 0%, var(--school-red-dark) 100%);
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(139, 26, 26, 0.15);
+            border-bottom: 3px solid var(--school-gold);
+        }
+
+        .guard-header .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .guard-header .brand h1 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+            margin: 0;
+            letter-spacing: 0.5px;
+        }
+
+        .guard-header .brand h1 small {
+            display: block;
+            font-size: 0.65rem;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.8);
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        .guard-header .guard-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .guard-header .guard-info .badge-role {
+            background: rgba(201, 168, 76, 0.15);
+            color: var(--school-gold);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: 1px solid rgba(201, 168, 76, 0.3);
+        }
+
+        .guard-header .guard-info .guard-name {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: white;
+        }
+
+        .guard-header .guard-info .guard-name small {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .guard-header .logout-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 6px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .guard-header .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .guard-main {
+            flex: 1;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .guard-main .page-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+        }
+
+        .guard-main .page-title .live-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: #ef4444;
+            border-radius: 50%;
+            transition: background 0.3s ease;
+        }
+
+        .guard-main .page-title .live-dot.online {
+            background: #10b981;
+            animation: pulse-dot 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.8); }
+        }
+
+        .camera-grid {
+            display: grid;
+            grid-template-columns: minmax(350px, 0.8fr) minmax(500px, 1.2fr);
+            gap: 24px;
+            flex: 1;
+        }
+
+        .camera-main {
+            background: #0f172a;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            position: relative;
+            min-height: 420px;
+            max-height: 430px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+
+        .camera-main #cameraPreview {
+            width: 100%;
+            min-height: 420px;
+            background: #0a0a12;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .camera-main #cameraPreview video {
+            width: 100%;
+            height: 100%;
+            min-height: 420px;
+            object-fit: cover;
+            display: block !important;
+        }
+
+        .camera-main .camera-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            gap: 16px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 1;
+            padding-bottom: 70px;
+        }
+
+        .camera-main .camera-placeholder i {
+            font-size: 4rem;
+            color: #334155;
+        }
+
+        .camera-main .camera-placeholder p {
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .camera-main .camera-overlay {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .camera-main .camera-overlay .status-badge {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #ef4444;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+        .status-dot.online {
+            background-color: #22c55e;
+        }
+        .status-dot.offline {
+            background-color: #ef4444;
+        }
+
+        .camera-main .camera-overlay .scan-btn {
+            background: var(--school-gold);
+            color: #1e293b;
+            border: none;
+            padding: 8px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .camera-main .camera-overlay .scan-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(201, 168, 76, 0.3);
+        }
+
+        .camera-main .camera-overlay .scan-btn.danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        .camera-main .camera-overlay .scan-btn.secondary {
+            background: var(--bg-surface);
+            color: var(--text-dark);
+            border: 1px solid var(--border-light);
+        }
+
+        .camera-side {
+            background: #ffffff;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            max-height: 430px;
+            min-height: 420px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+
+        .camera-side .side-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .camera-side .side-header h6 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 0;
+            letter-spacing: -0.2px;
+        }
+
+        .camera-side .side-header .count-badge {
+            background: #f1f5f9;
+            padding: 3px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            color: #475569;
+            font-weight: 600;
+        }
+
+        .camera-side .scan-list {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-right: 4px;
+        }
+
+        .camera-side .scan-list::-webkit-scrollbar {
+            width: 4px;
+        }
+        .camera-side .scan-list::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .camera-side .scan-list::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        .scan-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 16px;
+            background: #ffffff;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            transition: background-color 0.2s ease;
+        }
+
+        .scan-item:hover {
+            background-color: #f8fafc;
+        }
+
+        .scan-item .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--school-red), var(--school-red-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: white;
+            flex-shrink: 0;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .scan-item .avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .scan-item .info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .scan-item .info .name {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.3;
+        }
+
+        .scan-item .info .detail {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 3px;
+        }
+
+        .scan-item .info .detail .badge-status {
+            padding: 2px 10px;
+            border-radius: 10px;
+            font-size: 0.65rem;
+            font-weight: 600;
+        }
+
+        .badge-status.present {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            font-size: 0.7rem;
+        }
+        .badge-status.late {
+            background: rgba(245, 158, 11, 0.1);
+            color: #f59e0b;
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            font-size: 0.7rem;
+        }
+        .badge-status.absent {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            font-size: 0.7rem;
+        }
+        .badge-status.excused {
+            background: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            font-size: 0.7rem;
+        }
+
+        .scan-item .time {
+            font-size: 0.8rem;
+            color: var(--text-dark);
+            flex-shrink: 0;
+            font-weight: 600;
+            white-space: nowrap;
+            text-align: right;
+            min-width: 70px;
+        }
+
+        .scan-empty {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 30px 0;
+            font-size: 0.85rem;
+        }
+
+        .scan-empty i {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 10px;
+            color: #cbd5e1;
+        }
+
+        .guard-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .guard-stats .stat-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+            position: relative;
+            overflow: hidden;
+            flex-direction: row-reverse;
+            justify-content: space-between;
+        }
+
+        .guard-stats .stat-card:nth-child(1) { border-bottom: 3px solid #10b981; }
+        .guard-stats .stat-card:nth-child(2) { border-bottom: 3px solid var(--school-gold); }
+        .guard-stats .stat-card:nth-child(3) { border-bottom: 3px solid #ef4444; }
+        .guard-stats .stat-card:nth-child(4) { border-bottom: 3px solid #cbd5e1; }
+
+        .guard-stats .stat-card .icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .guard-stats .stat-card .icon.present { background: #ecfdf5; color: #10b981; }
+        .guard-stats .stat-card .icon.late { background: #fffbeb; color: var(--school-gold); }
+        .guard-stats .stat-card .icon.absent { background: #fef2f2; color: #ef4444; }
+        .guard-stats .stat-card .icon.total { background: #f1f5f9; color: #475569; }
+
+        .guard-stats .stat-card .info {
+            flex: 1;
+        }
+
+        .guard-stats .stat-card .info .number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.1;
+            letter-spacing: -0.5px;
+            font-variant-numeric: tabular-nums;
+            margin-top: 8px;
+        }
+
+        .guard-stats .stat-card .info .label {
+            font-size: 0.75rem;
+            color: #64748b;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .guard-student-info {
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.95) translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1) translateY(0);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .camera-grid {
+                grid-template-columns: 1fr;
+            }
+            .camera-main {
+                min-height: auto;
+                max-height: none;
+            }
+            .camera-main #cameraPreview,
+            .camera-main #cameraPreview video {
+                min-height: 350px;
+            }
+            .camera-side {
+                max-height: 400px;
+                min-height: auto;
+            }
+            .guard-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .guard-header {
+                padding: 12px 16px;
+            }
+            .guard-header .brand h1 {
+                font-size: 0.95rem;
+            }
+            .guard-header .guard-info .guard-name {
+                font-size: 0.75rem;
+            }
+            .guard-main {
+                padding: 16px;
+            }
+            .guard-stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+            /* Intentional mobile stat card: icon + stacked label/number */
+            .guard-stats .stat-card {
+                flex-direction: column;
+                align-items: flex-start;
+                justify-content: flex-start;
+                gap: 8px;
+                padding: 14px;
+            }
+            .guard-stats .stat-card .info {
+                flex: 1 1 auto;
+                width: 100%;
+                min-width: 0;
+            }
+            .guard-stats .stat-card .info .number {
+                font-size: 1.65rem;
+                margin-top: 4px;
+                white-space: nowrap;
+            }
+            .guard-stats .stat-card .info .label {
+                font-size: 0.68rem;
+                letter-spacing: 0.04em;
+                white-space: normal;
+                line-height: 1.3;
+                word-break: break-word;
+            }
+            .camera-main {
+                min-height: auto;
+                max-height: none;
+            }
+            .camera-main #cameraPreview,
+            .camera-main #cameraPreview video {
+                min-height: 280px;
+            }
+            .camera-side {
+                min-height: auto;
+            }
+            .guard-main .page-title {
+                font-size: 1.1rem;
+            }
+            .camera-main .camera-overlay {
+                bottom: 12px;
+                left: 12px;
+                right: 12px;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+                justify-content: center;
+            }
+            .camera-main .camera-overlay .scan-btn {
+                padding: 6px 16px;
+                font-size: 0.75rem;
+                min-height: 40px;
+                flex: 1 1 auto;
+            }
+            /* Recent scans  mobile cards */
+            .scan-item {
+                padding: 12px;
+                gap: 12px;
+                border: 1px solid #e8ecf1;
+                border-radius: 10px;
+                background: #fff;
+                margin-bottom: 8px;
+            }
+            .scan-item .avatar {
+                width: 38px;
+                height: 38px;
+                font-size: 0.75rem;
+            }
+            .scan-item .info {
+                min-width: 0;
+                flex: 1;
+            }
+            .scan-item .info .name {
+                font-size: 0.85rem;
+                white-space: normal;
+                overflow-wrap: break-word;
+                line-height: 1.3;
+            }
+            .scan-item .info .detail {
+                font-size: 0.7rem;
+                white-space: normal;
+            }
+            .scan-item .time {
+                font-size: 0.75rem;
+                min-width: auto;
+            }
+            .camera-side .scan-list {
+                max-height: min(42vh, 320px);
+            }
+        }
+
+        @media (max-width: 380px) {
+            .guard-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .guard-header .guard-info .guard-name {
+                display: none;
+            }
+            .guard-header .brand h1 {
+                font-size: 0.8rem;
+            }
+            .guard-header .brand .logo {
+                width: 32px;
+                height: 32px;
+            }
+        }
+
+        /* ============================================
+           SCAN RESULT OVERLAY  matches Teacher/Admin scan result
+           ============================================ */
+        .guard-scan-result-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(12px);
+            z-index: 50;
+            text-align: center;
+            padding: 24px;
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .guard-scan-result-overlay.d-none {
+            display: none !important;
+        }
+        .guard-scan-result-overlay.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .guard-scan-result-close {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            background: rgba(255,255,255,0.15);
+            border: none;
+            color: white;
+            font-size: 1.3rem;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+            line-height: 1;
+        }
+        .guard-scan-result-close:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        .guard-scan-result-icon {
+            font-size: 3rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        .guard-scan-result-title {
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            color: white;
+        }
+        .guard-scan-result-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 6px;
+        }
+        .guard-scan-result-details {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 4px;
+        }
+        .guard-scan-result-sub {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.5);
+            margin-top: 4px;
+        }
+        .guard-scan-result-sub:not(:empty) {
+            margin-top: 8px;
+        }
+        /* Type variants */
+        .guard-scan-result-overlay.type-success .guard-scan-result-icon { color: #34d399; }
+        .guard-scan-result-overlay.type-success .guard-scan-result-title { color: #6ee7b7; }
+        .guard-scan-result-overlay.type-warning .guard-scan-result-icon { color: #fbbf24; }
+        .guard-scan-result-overlay.type-warning .guard-scan-result-title { color: #fcd34d; }
+        .guard-scan-result-overlay.type-danger .guard-scan-result-icon { color: #f87171; }
+        .guard-scan-result-overlay.type-danger .guard-scan-result-title { color: #fca5a5; }
+        .guard-scan-result-overlay.type-info .guard-scan-result-icon { color: #60a5fa; }
+        .guard-scan-result-overlay.type-info .guard-scan-result-title { color: #93c5fd; }
+
+        @media (max-width: 600px) {
+            .guard-scan-result-title { font-size: 0.85rem; letter-spacing: 1px; }
+            .guard-scan-result-name { font-size: 0.95rem; }
+            .guard-scan-result-details { font-size: 0.78rem; }
+            .guard-scan-result-icon { font-size: 2.5rem; }
+        }
+
+        /* ============================================
+           LOGOUT MODAL  matches Admin/Teacher modal
+           (Reuses exact same classes from style.css + core.css)
+           ============================================ */
+
+        /* Custom Overlay */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 16px;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+            animation: modalFadeIn 0.2s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Modal Container */
+        .modal-container {
+            background: #ffffff;
+            border-radius: 18px;
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            box-shadow: 0 20px 50px -8px rgba(15, 23, 42, 0.12), 0 8px 20px -4px rgba(15, 23, 42, 0.05);
+            overflow: hidden;
+            position: relative;
+            max-height: 90vh;
+        }
+
+        /* Logout modal container override */
+        #logoutModalOverlay .modal-container {
+            max-width: 380px;
+            border-radius: 10px;
+        }
+
+        /* Modal Header */
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 20px;
+            border-bottom: 1px solid #f1f5f9;
+            background: #ffffff;
+        }
+
+        .modal-header h4 {
+            margin: 0;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: -0.01em;
+        }
+
+        .modal-close {
+            padding: 0.5rem;
+            margin: 0;
+            font-size: 0.75rem;
+            opacity: 0.5;
+            transition: opacity 0.2s ease;
+            border: none;
+            background-color: transparent;
+            cursor: pointer;
+        }
+
+        .modal-close:hover {
+            opacity: 1;
+        }
+
+        /* Modal Body */
+        .modal-body {
+            padding: 20px;
+            font-size: 0.88rem;
+            color: #334155;
+            line-height: 1.55;
+            overflow-y: auto;
+        }
+
+        /* Modal Footer / Actions */
+        .modal-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            padding: 12px 20px;
+            border-top: 1px solid #f1f5f9;
+            background: #fafbfc;
+        }
+
+        /* Logout icon wrapper */
+        #logoutModalOverlay .logout-icon-wrapper {
+            width: 48px;
+            height: 48px;
+            background: #fef2f2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            border: 1px solid #fecaca;
+        }
+
+        #logoutModalOverlay .logout-icon-wrapper i {
+            font-size: 1.4rem;
+            color: #dc2626;
+        }
+
+        /* Session info pill */
+        #logoutModalOverlay .logout-session-pill {
+            background: #f8fafc;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            padding: 6px 14px;
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        @media (max-width: 480px) {
+            #logoutModalOverlay .modal-container {
+                max-width: 98%;
+            }
+            .modal-actions {
+                flex-direction: column-reverse;
+                gap: 8px;
+            }
+            .modal-actions .btn {
+                width: 100%;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../css/responsive.css?v=20261201ui4" />
+    <link rel="stylesheet" href="../css/attendance/scanner-redesign.css?v=20261220qr1" />
+</head>
+<body>
+    <div class="guard-wrapper">
+        <header class="guard-header">
+            <div class="brand">
+                <img src="../assets/school-logo.png" alt="School Logo" class="logo" data-school-logo style="width: 40px; height: 40px; object-fit: contain;">
+                <div>
+                    <h1><span data-school-name>Agusan del Sur National Science High School</span> <small>Security &amp; Gate Monitoring</small></h1>
+                </div>
+            </div>
+            <div class="guard-info">
+                <!-- Notifications bell (stabilization 2026-12-15): same element
+                     ids core/notifications.js drives on Admin/Teacher shells. -->
+                <div class="notification-bell-wrap" id="notificationBellWrap" style="position:relative;">
+                    <button class="logout-btn" id="notificationBellBtn" type="button" title="Notifications" aria-label="Notifications" aria-expanded="false" style="position:relative;">
+                        <i class="bi bi-bell"></i>
+                        <span class="notification-badge" id="notificationBadge" style="display:none; position:absolute; top:-4px; right:-4px; background:#dc3545; color:#fff; border-radius:999px; min-width:18px; height:18px; font-size:0.65rem; line-height:18px; text-align:center; padding:0 4px;" aria-live="polite"></span>
+                    </button>
+                    <div class="notification-dropdown" id="notificationDropdown" role="menu" aria-hidden="true" style="display:none; position:absolute; right:0; top:calc(100% + 8px); width:min(340px, 92vw); max-height:60vh; overflow:auto; z-index:1080;"></div>
+                </div>
+                <span class="badge-role"> Guard</span>
+                <span class="guard-name" id="guardNameDisplay">
+                    <span id="guardFullName">Loading...</span>
+                    <small id="guardClassDisplay">Monitoring</small>
+                </span>
+                <button class="logout-btn" onclick="handleGuardLogout()">
+                    <i class="bi bi-box-arrow-right"></i> Logout
+                </button>
+            </div>
+        </header>
+
+        <main class="guard-main">
+            <div class="page-title">
+                <span>Live Monitoring</span>
+                <span style="font-size:0.6rem; font-weight:400; color:#64748b; margin-left:8px;" id="currentDateTime"></span>
+            </div>
+
+            <!-- Stats -->
+            <div class="guard-stats">
+                <div class="stat-card">
+                    <div class="icon present"><i class="bi bi-check-circle-fill"></i></div>
+                    <div class="info">
+                        <div class="number" id="statPresent">0</div>
+                        <div class="label">Present Today</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon late"><i class="bi bi-clock-fill"></i></div>
+                    <div class="info">
+                        <div class="number" id="statLate">0</div>
+                        <div class="label">Late Today</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon absent"><i class="bi bi-x-circle-fill"></i></div>
+                    <div class="info">
+                        <div class="number" id="statAbsent">0</div>
+                        <div class="label">Absent Today</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon total"><i class="bi bi-people-fill"></i></div>
+                    <div class="info">
+                        <div class="number" id="statTotal">0</div>
+                        <div class="label">Total Scans</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Camera Grid -->
+            <div class="camera-grid">
+                <!-- Main Camera -->
+                <div class="camera-main">
+                    <div class="guard-preview-stage" id="guardPreviewStage">
+                        <div class="camera-placeholder" id="cameraPlaceholder">
+                            <i class="bi bi-camera"></i>
+                            <p>Camera is offline</p>
+                            <span>Click "Start Camera" to begin</span>
+                        </div>
+                        <div id="cameraPreview" style="display:none;"></div>
+
+                        <!-- Scan frame guide (shown while camera is live) -->
+                        <div class="guard-scan-frame" aria-hidden="true">
+                            <div class="scan-region-guide"></div>
+                            <div class="scan-hint">Align QR code within frame</div>
+                        </div>
+
+                        <!-- Scan Result Overlay (Inside Camera Area) -->
+                        <div id="scanResultOverlay" class="guard-scan-result-overlay d-none">
+                            <button class="guard-scan-result-close" id="scanResultOverlayClose" title="Dismiss">&times;</button>
+                            <div class="guard-scan-result-icon" id="scanResultOverlayIcon"></div>
+                            <div class="guard-scan-result-title" id="scanResultOverlayTitle">TIME IN SUCCESSFUL</div>
+                            <div class="guard-scan-result-name" id="scanResultOverlayName">Juan Dela Cruz</div>
+                            <div class="guard-scan-result-details" id="scanResultOverlayDetails">7:42 AM  Present</div>
+                            <div class="guard-scan-result-sub" id="scanResultOverlaySub"></div>
+                        </div>
+                    </div>
+
+                    <div class="camera-overlay">
+                        <div class="status-badge">
+                            <span class="status-dot offline" id="cameraStatusIndicator"></span>
+                            <span id="cameraStatusText">Offline</span>
+                        </div>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                            <button class="scan-btn" id="toggleCameraBtn">
+                                <i class="bi bi-camera-video"></i> Start Camera
+                            </button>
+                            <button class="scan-btn secondary" id="switchCameraBtn" type="button" title="Switch to front camera" aria-label="Switch camera">
+                                <i class="bi bi-camera-reverse"></i>
+                                <span id="switchCameraLabel">Back Camera</span>
+                            </button>
+                            <button class="scan-btn secondary" id="refreshScansBtn">
+                                <i class="bi bi-arrow-clockwise"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Manual / USB-scanner entry (stabilization 2026-12-15):
+                         type or scan a Student ID and press Enter. USB wedge
+                         scanners work here when this field is focused. -->
+                    <form id="guardManualScanForm">
+                        <input type="text" id="guardManualQrInput" autocomplete="off" autocapitalize="characters" spellcheck="false"
+                               placeholder="Manual Student ID (or USB scanner)… Enter"
+                               aria-label="Manual student ID entry">
+                        <button class="scan-btn" id="guardManualScanBtn" type="submit">
+                            <i class="bi bi-upc-scan"></i> Scan
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Side Panel - Recent Scans -->
+                <div class="camera-side">
+                    <div class="side-header">
+                        <h6><i class="bi bi-clock-history me-1"></i> Recent Scans</h6>
+                        <span class="count-badge" id="scanCount">0 today</span>
+                    </div>
+                    <div class="scan-list" id="scanList">
+                        <div class="scan-empty">
+                            <i class="bi bi-inbox"></i>
+                            No scans recorded today
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SCRIPTS -->
+    <!-- ============================================ -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- QR decoder: vendored locally (pinned) so scanning never depends on a CDN -->
+    <script src="../js/vendor/html5-qrcode.min.js?v=2.3.8"></script>
+    
+    <!-- Load the Guard module -->
+    <script src="../js/core/utils.js?v=20260921"></script>
+    <script src="../js/core/browser-deterrents.js?v=20261220"></script>
+    <script src="../js/core/presence.js"></script>
+    <script src="../js/core/notifications.js?v=20261215"></script>
+    <script src="../js/guard/guard-state.js?v=20260923b"></script>
+    <script src="../js/guard/guard-camera.js?v=20261019a"></script>
+    <script src="../js/guard/guard-api.js?v=20261106a"></script>
+    <script src="../js/guard/guard-ui.js?v=20260921"></script>
+    <script src="../js/settings/school-branding.js?v=20260920a"></script>
+    <script src="../js/guard/guard.js?v=20260828f"></script>
+
+</body>
+</html>
+
+
+
+
+

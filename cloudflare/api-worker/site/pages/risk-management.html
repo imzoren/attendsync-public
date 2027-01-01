@@ -1,0 +1,197 @@
+<!-- Risk Management Page -->
+<div class="risk-management-container">
+
+
+    <!-- Tab Navigation -->
+    <div class="risk-tabs">
+        <button class="risk-tab active" data-tab="overview" onclick="switchRiskTab('overview')">
+            <i class="bi bi-speedometer2 me-1"></i> Overview
+        </button>
+        <button class="risk-tab" data-tab="students" onclick="switchRiskTab('students')">
+            <i class="bi bi-people me-1"></i> Students
+        </button>
+        <button class="risk-tab" data-tab="alerts" onclick="switchRiskTab('alerts')">
+            <i class="bi bi-bell me-1"></i> Alerts
+        </button>
+        <button class="risk-tab" data-tab="interventions" onclick="switchRiskTab('interventions')">
+            <i class="bi bi-clipboard-check me-1"></i> Interventions
+        </button>
+        <button class="risk-tab" data-tab="analytics" onclick="switchRiskTab('analytics')">
+            <i class="bi bi-bar-chart me-1"></i> Analytics
+        </button>
+        <button class="risk-tab risk-tab-admin" data-tab="config" onclick="switchRiskTab('config')" id="riskConfigTab" style="display:none;">
+            <i class="bi bi-gear me-1"></i> Configuration
+        </button>
+    </div>
+
+    <!-- OVERVIEW TAB -->
+    <div class="risk-tab-content active" id="riskTab-overview">
+        <!-- Summary Cards -->
+        <div class="risk-summary-cards" id="riskSummaryCards">
+            <div class="risk-card risk-card-total active risk-card-evaluated" tabindex="0" role="button" aria-label="View all evaluated students" onclick="filterOverviewCards('total')" onkeydown="if(event.key==='Enter')filterOverviewCards('total')">
+                <div class="risk-card-icon"><i class="bi bi-clipboard-check"></i></div>
+                <div class="risk-card-body">
+                    <span class="risk-card-value" id="riskTotalEvaluated">--</span>
+                    <span class="risk-card-label">Total Evaluated</span>
+                </div>
+            </div>
+            <div class="risk-card risk-card-low" tabindex="0" role="button" aria-label="View low risk students" onclick="filterOverviewCards('low')" onkeydown="if(event.key==='Enter')filterOverviewCards('low')">
+                <div class="risk-card-icon"><i class="bi bi-check-circle"></i></div>
+                <div class="risk-card-body">
+                    <span class="risk-card-value" id="riskLowCount">--</span>
+                    <span class="risk-card-label">Low Risk</span>
+                </div>
+            </div>
+            <div class="risk-card risk-card-moderate" tabindex="0" role="button" aria-label="View moderate risk students" onclick="filterOverviewCards('moderate')" onkeydown="if(event.key==='Enter')filterOverviewCards('moderate')">
+                <div class="risk-card-icon"><i class="bi bi-exclamation-triangle"></i></div>
+                <div class="risk-card-body">
+                    <span class="risk-card-value" id="riskModerateCount">--</span>
+                    <span class="risk-card-label">Moderate Risk</span>
+                </div>
+            </div>
+            <div class="risk-card risk-card-high" tabindex="0" role="button" aria-label="View high risk students" onclick="filterOverviewCards('high')" onkeydown="if(event.key==='Enter')filterOverviewCards('high')">
+                <div class="risk-card-icon"><i class="bi bi-x-octagon"></i></div>
+                <div class="risk-card-body">
+                    <span class="risk-card-value" id="riskHighCount">--</span>
+                    <span class="risk-card-label">High Risk</span>
+                </div>
+            </div>
+            <div class="risk-card risk-card-intervention" tabindex="0" role="button" aria-label="View students requiring intervention" onclick="filterOverviewCards('intervention')" onkeydown="if(event.key==='Enter')filterOverviewCards('intervention')">
+                <div class="risk-card-icon"><i class="bi bi-clipboard-check"></i></div>
+                <div class="risk-card-body">
+                    <span class="risk-card-value" id="riskInterventionCount">--</span>
+                    <span class="risk-card-label">Intervention Required</span>
+                </div>
+            </div>
+            <div class="risk-card risk-card-alerts" tabindex="0" role="button" aria-label="View active alerts" onclick="filterOverviewCards('alerts')" onkeydown="if(event.key==='Enter')filterOverviewCards('alerts')">
+                <div class="risk-card-icon"><i class="bi bi-bell"></i></div>
+                <div class="risk-card-body">
+                    <span class="risk-card-value" id="riskActiveAlerts">--</span>
+                    <span class="risk-card-label">Active Alerts</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inline Filtered List (replaces modal) -->
+        <div class="risk-section">
+            <div class="risk-section-header">
+                <h6 id="riskOverviewListTitle"><i class="bi bi-exclamation-octagon me-2 text-danger"></i>High Risk Students</h6>
+            </div>
+            <div id="riskOverviewListContainer">
+                <div class="risk-loading">Loading...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STUDENTS TAB -->
+    <div class="risk-tab-content" id="riskTab-students">
+        <div class="risk-filters">
+            <div class="risk-filter-group">
+                <label>Risk Level:</label>
+                <select id="riskLevelFilter" onchange="filterStudentRisk()">
+                    <option value="">All Risk Levels</option>
+                    <option value="LOW">Low</option>
+                    <option value="MODERATE">Moderate</option>
+                    <option value="HIGH">High</option>
+                </select>
+            </div>
+            <div class="risk-filter-group">
+                <label>Grade:</label>
+                <select id="riskGradeFilter" onchange="filterStudentRisk()">
+                    <option value="">All Grades</option>
+                </select>
+            </div>
+            <div class="risk-filter-group">
+                <label>Search:</label>
+                <input type="text" id="riskSearchFilter" placeholder="Search by name..." oninput="filterStudentRisk()">
+            </div>
+            <div class="risk-filter-group">
+                <button class="btn btn-sm btn-outline-primary" onclick="loadStudentsRisk()" title="Refresh">
+                    <i class="bi bi-arrow-clockwise"></i> Refresh
+                </button>
+            </div>
+        </div>
+        <div id="studentsRiskContainer">
+            <div class="risk-loading">Loading student risk data...</div>
+        </div>
+    </div>
+
+    <!-- ALERTS TAB -->
+    <div class="risk-tab-content" id="riskTab-alerts">
+        <div class="risk-filters">
+            <div class="risk-filter-group">
+                <label>Status:</label>
+                <select id="alertStatusFilter" onchange="loadAlerts()">
+                    <option value="">All Statuses</option>
+                    <option value="active" selected>Active</option>
+                    <option value="acknowledged">Acknowledged</option>
+                    <option value="resolved">Resolved</option>
+                </select>
+            </div>
+            <div class="risk-filter-group">
+                <label>Risk Level:</label>
+                <select id="alertRiskFilter" onchange="loadAlerts()">
+                    <option value="">All Levels</option>
+                    <option value="HIGH">High</option>
+                    <option value="MODERATE">Moderate</option>
+                    <option value="LOW">Low</option>
+                </select>
+            </div>
+            <div class="risk-filter-group">
+                <button class="btn btn-sm btn-outline-primary" onclick="loadAlerts()" title="Refresh">
+                    <i class="bi bi-arrow-clockwise"></i> Refresh
+                </button>
+            </div>
+        </div>
+        <div id="alertsContainer">
+            <div class="risk-loading">Loading alerts...</div>
+        </div>
+    </div>
+
+    <!-- INTERVENTIONS TAB -->
+    <div class="risk-tab-content" id="riskTab-interventions">
+        <div class="risk-filters">
+            <div class="risk-filter-group">
+                <label>Status:</label>
+                <select id="interventionStatusFilter" onchange="loadInterventions()">
+                    <option value="">All Statuses</option>
+                    <option value="open" selected>Open</option>
+                    <option value="in_progress">In Progress</option>
+                    <option value="resolved">Resolved</option>
+                </select>
+            </div>
+            <div class="risk-filter-group">
+                <button class="btn btn-sm btn-outline-primary" onclick="loadInterventions()" title="Refresh">
+                    <i class="bi bi-arrow-clockwise"></i> Refresh
+                </button>
+            </div>
+        </div>
+        <div id="interventionsContainer">
+            <div class="risk-loading">Loading interventions...</div>
+        </div>
+    </div>
+
+    <!-- ANALYTICS TAB -->
+    <div class="risk-tab-content" id="riskTab-analytics">
+        <div id="analyticsContainer">
+            <div class="risk-loading">Loading analytics...</div>
+        </div>
+    </div>
+
+    <!-- CONFIGURATION TAB -->
+    <div class="risk-tab-content" id="riskTab-config">
+        <div id="configContainer">
+            <div class="risk-loading">Loading configuration...</div>
+        </div>
+    </div>
+
+    <!-- Recalculate Button (Admin only) -->
+    <div class="risk-actions-bar" id="riskActionsBar" style="display:none;">
+        <button class="btn btn-sm btn-outline-warning" onclick="recalculateAllRisk()" id="recalcAllBtn">
+            <i class="bi bi-arrow-repeat me-1"></i> Recalculate All Risk
+        </button>
+        <span class="text-muted small ms-2" id="recalcStatus"></span>
+    </div>
+
+
+</div>

@@ -1,0 +1,19 @@
+﻿{
+    "name":  "attendsync-api-worker",
+    "private":  true,
+    "version":  "1.0.0",
+    "description":  "AttendSync Cloudflare API Worker (D1-backed)",
+    "type":  "module",
+    "scripts":  {
+                    "test":  "node --test tests/unit.test.mjs tests/settings-cache.test.mjs tests/report-templates.test.mjs tests/sf4-history.test.mjs tests/login-robustness.test.mjs tests/import-photo.test.mjs tests/import-modal.test.mjs tests/import-500.test.mjs tests/import-history-status-check.test.mjs tests/admin-approval-refresh.test.mjs tests/clear-student-data.test.mjs tests/message-unsend.test.mjs tests/risk-sf2-navigation.test.mjs tests/duplicate-pending-registration.test.mjs tests/modal-ui.test.mjs tests/student-registration-sf4.test.mjs tests/student-count-sync.test.mjs tests/user-presence.test.mjs tests/admin-guardian-qr.test.mjs tests/guardian-qr-realtime-preview.test.mjs tests/import-drag-drop.test.mjs tests/security-remediation.test.mjs tests/import-zip-photo.test.mjs tests/security-final.test.mjs tests/automation-lease.test.mjs tests/teacher-approval-authz.test.mjs tests/method-security.test.mjs tests/guardian-notification-pipeline.test.mjs tests/guardian-telegram.test.mjs tests/security-scope.test.mjs tests/security-hardening.test.mjs tests/login-cookie-regression.test.mjs tests/student-id-allocation.test.mjs",
+                    "test:integration":  "node --test tests/integration.test.mjs",
+                    "test:local-suite":  "node tests/run-local-suite.mjs",
+                    "test:local-e2e":  "node tests/attendance-consistency.test.mjs \u0026\u0026 node tests/single-session.test.mjs",
+                    "test:browser":  "node tests/browser-verify.mjs",
+                    "verify:production":  "node tools/verify-production-readonly.mjs"
+                },
+    "dependencies":  {
+                         "bcryptjs":  "^2.4.3",
+                         "qrcode":  "^1.5.4"
+                     }
+}

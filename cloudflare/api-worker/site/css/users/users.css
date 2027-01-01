@@ -1,0 +1,589 @@
+/* ============================================
+   USER MANAGEMENT MODULE STYLES
+   ============================================ */
+
+/* Name Preview Highlight */
+.user-name-preview-active {
+    color: var(--school-red, #7A0F14);
+    font-weight: 500;
+}
+
+.user-name-preview-default {
+    color: #94a3b8;
+    font-style: italic;
+}
+
+/* User Import Error Table Scroll */
+.user-import-error-table {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+/* Delete / Reset Modal Labels */
+.modal-confirm-user-name {
+    font-weight: 700;
+    color: #0f172a;
+}
+
+/* Compact user count badge */
+.user-count-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #475569;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    white-space: nowrap;
+    margin-left: 8px;
+    line-height: 1.4;
+}
+
+/* ============================================
+   USERS — TABLE
+   ============================================ */
+
+.users-table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 -4px;
+    padding: 0 4px;
+    border-radius: 10px;
+    border: 1px solid var(--card-border, rgba(226, 232, 240, 0.85));
+    background: white;
+    box-shadow: var(--shadow-sm, 0 1px 3px rgba(15, 23, 42, 0.05));
+}
+
+.users-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    min-width: 700px;
+    table-layout: fixed;
+}
+
+/* Column widths — balanced */
+.users-table thead th:nth-child(1),
+.users-table tbody td:nth-child(1) {
+    width: 28%;
+    min-width: 160px;
+} /* Name */
+
+.users-table thead th:nth-child(2),
+.users-table tbody td:nth-child(2) {
+    width: 18%;
+    min-width: 120px;
+} /* Username */
+
+.users-table thead th:nth-child(3),
+.users-table tbody td:nth-child(3) {
+    width: 14%;
+    min-width: 90px;
+} /* Role */
+
+.users-table thead th:nth-child(4),
+.users-table tbody td:nth-child(4) {
+    width: 25%;
+    min-width: 140px;
+} /* Assigned Class */
+
+.users-table thead th:nth-child(5),
+.users-table tbody td:nth-child(5) {
+    width: 15%;
+    min-width: 120px;
+} /* Actions */
+
+.users-table thead th {
+    background: #f1f5f9;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 12px 14px;
+    border-bottom: 2px solid #e2e8f0;
+    text-align: left;
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+.users-table tbody td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+
+.users-table tbody tr {
+    transition: all 0.2s ease;
+}
+
+.users-table tbody tr:hover {
+    background: rgba(139, 26, 26, 0.025);
+}
+
+/* ============================================
+   USERS — BADGES
+   ============================================ */
+
+.badge-role {
+    font-size: 0.65rem;
+    padding: 3px 14px;
+    border-radius: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.badge-role.administrator {
+    background: #fdf2f2;
+    color: #7A0F14;
+    border: 1px solid #fecaca;
+}
+
+.badge-role.teacher {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+}
+
+.badge-role.guard {
+    background: #fffbeb;
+    color: #92400e;
+    border: 1px solid #fde68a;
+}
+
+.badge-status-user {
+    font-size: 0.6rem;
+    padding: 2px 12px;
+    border-radius: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.badge-status-user.active {
+    background: #ecfdf5;
+    color: #065f46;
+}
+
+.badge-status-user.inactive {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.badge-status-user.pending {
+    background: #fffbeb;
+    color: #92400e;
+}
+
+/* ============================================
+   USERS — ACTIONS
+   ============================================ */
+
+.users-table .actions-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+.users-table .actions-group .btn {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0;
+    border-radius: 6px !important;
+    font-size: 0.85rem !important;
+    border: none !important;
+    transition: all 0.2s ease !important;
+}
+
+/* ============================================
+   USERS — TOOLBAR
+   ============================================ */
+
+.users-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: #f8fafc;
+    border-radius: 10px;
+    border: 1px solid #e8ecf1;
+    margin-bottom: 16px;
+}
+
+.users-toolbar .search-wrapper {
+    flex: 1;
+    min-width: 180px;
+    position: relative;
+}
+
+.users-toolbar .search-wrapper input {
+    width: 100%;
+    padding: 6px 12px 6px 32px;
+    height: 36px;
+    border-radius: 8px;
+    border: 2px solid #e5e7eb;
+    font-size: 0.85rem;
+    background: #fafbfc;
+    transition: all 0.25s ease;
+}
+
+.users-toolbar .search-wrapper input:focus {
+    border-color: var(--school-gold);
+    box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.12);
+    background: white;
+    outline: none;
+}
+
+.users-toolbar .search-wrapper i {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+.users-toolbar .filter-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.users-toolbar .filter-group label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.users-toolbar select {
+    padding: 4px 28px 4px 10px;
+    height: 36px;
+    border-radius: 8px;
+    border: 2px solid #e5e7eb;
+    font-size: 0.8rem;
+    background: white;
+    color: #1e293b;
+    min-width: 110px;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364758b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    transition: all 0.25s ease;
+}
+
+/* ============================================
+   USERS — MODAL
+   ============================================ */
+
+.users-modal .modal-content {
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+    overflow: hidden;
+}
+
+.users-modal .modal-header {
+    background: #ffffff;
+    border-bottom: 1px solid #e8ecf1;
+    padding: 14px 20px;
+}
+
+.users-modal .modal-header h5 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--school-red);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.users-modal .modal-body {
+    padding: 20px 24px;
+    max-height: calc(90vh - 140px);
+    overflow-y: auto;
+    flex: 1 1 auto;
+}
+
+.users-modal .modal-footer {
+    flex-shrink: 0;
+    padding: 12px 20px;
+    border-top: 1px solid #e8ecf1;
+    background: #fafbfc;
+}
+
+.users-modal .form-group {
+    margin-bottom: 16px;
+}
+
+.users-modal .form-group label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 4px;
+    display: block;
+}
+
+.users-modal .form-control {
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    height: 40px;
+    transition: all 0.25s ease;
+}
+
+.users-modal .form-control:focus {
+    border-color: var(--school-maroon, #7A0F14);
+    box-shadow: 0 0 0 3px rgba(139, 26, 26, 0.12);
+    outline: none;
+}
+
+/* ============================================
+   USERS — EMPTY STATE
+   ============================================ */
+
+.empty-state-users {
+    text-align: center;
+    padding: 48px 20px;
+    background: #f8fafc;
+    border-radius: 12px;
+    border: 2px dashed #e2e8f0;
+}
+
+.empty-state-users .empty-icon {
+    font-size: 2.5rem;
+    color: #cbd5e1;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.empty-state-users .empty-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+
+.empty-state-users .empty-subtitle {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+/* ============================================
+   RESET PASSWORD MODAL
+   ============================================ */
+
+.reset-password-modal .modal-body {
+    padding: 20px 24px;
+}
+
+.reset-password-modal .form-group {
+    margin-bottom: 16px;
+}
+
+.reset-password-modal .form-group label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 4px;
+    display: block;
+}
+
+.reset-password-modal .form-group .text-muted {
+    font-size: 0.7rem;
+    margin-top: 4px;
+}
+
+.reset-password-modal .form-group code {
+    background: #f1f5f9;
+    padding: 1px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    color: #1e293b;
+}
+
+/* Password input wrapper — for toggle button */
+.password-input-wrapper {
+    position: relative;
+}
+
+.password-input-wrapper input {
+    padding-right: 44px;
+}
+
+.password-toggle-btn {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.password-toggle-btn:hover {
+    color: #475569;
+    background: #f1f5f9;
+}
+
+/* ============================================
+   IMPORT MODAL
+   ============================================ */
+
+.import-modal .modal-body {
+    padding: 20px 24px;
+}
+
+.import-modal .instruction-box {
+    padding: 12px 16px;
+    background: #f8fafc;
+    border-radius: 8px;
+    border-left: 3px solid var(--school-gold);
+    margin-bottom: 16px;
+}
+
+.import-modal .file-input-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.import-modal .file-input-group .btn {
+    flex-shrink: 0;
+}
+
+/* ============================================
+   USERS MODULE — INSTITUTIONAL REFINEMENTS V2
+   ============================================ */
+
+/* Modal Form Controls — institutional focus ring */
+.users-modal .form-control:focus,
+.users-modal .form-select:focus {
+    border-color: #c1a84c !important;
+    box-shadow: 0 0 0 3px rgba(193, 168, 76, 0.22) !important;
+    outline: none !important;
+}
+
+/* Modal Primary Button — institutional maroon instead of Bootstrap blue */
+.users-modal .btn-primary,
+#saveUserBtn {
+    background: linear-gradient(135deg, #6f161b 0%, #8b1a1a 100%) !important;
+    border: 1px solid rgba(111, 22, 27, 0.45) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 4px 12px -2px rgba(111, 22, 27, 0.32) !important;
+}
+
+.users-modal .btn-primary:hover,
+#saveUserBtn:hover {
+    background: linear-gradient(135deg, #551014 0%, #6f161b 100%) !important;
+    box-shadow: 0 6px 18px -3px rgba(111, 22, 27, 0.42) !important;
+}
+
+/* Modal Secondary Buttons — institutional */
+.users-modal .btn-secondary {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    color: #475569 !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+}
+
+.users-modal .btn-secondary:hover {
+    background: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+    color: #334155 !important;
+}
+
+/* Success Modal Icon Container */
+.users-modal .success-icon {
+    color: #10b981 !important;
+}
+
+/* Users Toolbar Search — gold focus */
+.users-toolbar input[type='text']:focus,
+.users-toolbar input[type='search']:focus {
+    border-color: #c1a84c !important;
+    box-shadow: 0 0 0 3px rgba(193, 168, 76, 0.22) !important;
+}
+
+/* Users Toolbar Select — gold focus */
+.users-toolbar select:focus {
+    border-color: #c1a84c !important;
+    box-shadow: 0 0 0 3px rgba(193, 168, 76, 0.22) !important;
+}
+
+/* Import Modal Template Button — institutional */
+.import-modal .btn-outline-primary {
+    border-color: var(--school-red, #7A0F14) !important;
+    color: var(--school-red, #7A0F14) !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+}
+
+.import-modal .btn-outline-primary:hover {
+    background: var(--school-red, #7A0F14) !important;
+    color: #ffffff !important;
+}
+
+/* Import Modal Success Button — keep green but refined */
+.import-modal .btn-success {
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%) !important;
+    border: 1px solid rgba(5, 150, 105, 0.4) !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+}
+
+/* Users Table Wrapper — institutional elevation override */
+.users-table-wrapper {
+    border: 1px solid rgba(120, 83, 58, 0.12) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 16px 36px -24px rgba(65, 28, 28, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.03) !important;
+}
+
+/* Users Table Header — institutional */
+.users-table thead th {
+    background: linear-gradient(180deg, #faf8f5, #f5f2ee) !important;
+    border-bottom: 2px solid rgba(120, 83, 58, 0.12) !important;
+}
+
+/* Admin Avatar Placeholder — maroon instead of Bootstrap blue */
+.settings-container .rounded-circle.bg-primary,
+.users-table .bg-primary {
+    background: linear-gradient(135deg, #6f161b, #8b1a1a) !important;
+    color: #ffffff !important;
+}
+
+/* Pagination in Users */
+.users-table-wrapper + .d-flex .pagination .page-item.active .page-link {
+    background-color: var(--school-red, #7A0F14) !important;
+    border-color: var(--school-red, #7A0F14) !important;
+}

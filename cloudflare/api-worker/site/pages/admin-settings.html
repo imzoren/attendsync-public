@@ -1,0 +1,1114 @@
+<!-- Administrator Settings Page -->
+<div class="settings-container">
+
+
+    <div class="settings-wrapper">
+        <!-- Sidebar -->
+        <div class="settings-sidebar">
+            <div class="settings-nav">
+                <button class="settings-nav-item active" data-target="account">
+                    <i class="bi bi-person-circle"></i>
+                    <span>Account</span>
+                </button>
+                <button class="settings-nav-item" data-target="school">
+                    <i class="bi bi-building"></i>
+                    <span>School</span>
+                </button>
+                <button class="settings-nav-item" data-target="attendance">
+                    <i class="bi bi-clock-history"></i>
+                    <span>Attendance</span>
+                </button>
+                <button class="settings-nav-item" data-target="telegram">
+                    <i class="bi bi-send"></i>
+                    <span>Telegram</span>
+                </button>
+                <button class="settings-nav-item" data-target="preferences">
+                    <i class="bi bi-sliders2"></i>
+                    <span>Preferences</span>
+                </button>
+                <!-- System Handover removed from normal Settings navigation.
+                     Backend handover/reset APIs remain restricted; nothing here is exposed. -->
+                <button class="settings-nav-item" data-target="users">
+                    <i class="bi bi-people"></i>
+                    <span>Users</span>
+                </button>
+                <button class="settings-nav-item" data-target="backup">
+                    <i class="bi bi-database"></i>
+                    <span>Backup</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="settings-content">
+            <!-- ACCOUNT SECTION -->
+            <div class="settings-section active" id="section-account">
+                <div class="settings-card">
+                    <div class="card-header">
+                        <h6><i class="bi bi-person-circle me-2"></i>Administrator Account</h6>
+                        <p class="text-muted small mb-0">Manage your administrator profile and password</p>
+                    </div>
+                    <div class="settings-card-body">
+                        <!-- Profile Summary -->
+                        <div class="d-flex align-items-center mb-4 p-3 bg-light rounded">
+                            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3" style="width:56px;height:56px;font-size:1.25rem;font-weight:600;" id="asAdminAvatar">A</div>
+                            <div>
+                                <div class="fw-semibold" id="asAdminDisplayName">Administrator</div>
+                                <small class="text-muted">Administrator Account</small>
+                            </div>
+                        </div>
+                        <!-- Profile Form -->
+                        <form id="adminProfileForm">
+                            <h6 class="mb-3"><i class="bi bi-person me-1"></i> Profile Information</h6>
+                            <div class="row g-3">
+                                <div class="col-md-3 form-group">
+                                    <label class="form-label">First Name <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control form-control-sm" id="asAdminFirstName" required>
+                                </div>
+                                <div class="col-md-3 form-group">
+                                    <label class="form-label">Middle Name</label>
+                                    <input type="text" class="form-control form-control-sm" id="asAdminMiddleName">
+                                </div>
+                                <div class="col-md-3 form-group">
+                                    <label class="form-label">Last Name <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control form-control-sm" id="asAdminLastName" required>
+                                </div>
+                                <div class="col-md-3 form-group">
+                                    <label class="form-label">Suffix</label>
+                                    <select class="form-select form-select-sm" id="asAdminSuffix">
+                                        <option value="">None</option>
+                                        <option value="Jr.">Jr.</option>
+                                        <option value="Sr.">Sr.</option>
+                                        <option value="II">II</option>
+                                        <option value="III">III</option>
+                                        <option value="IV">IV</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 form-group">
+                                    <div class="p-2 bg-light rounded small">
+                                        <span class="text-muted">Name Preview: </span>
+                                        <strong id="asAdminNamePreview"></strong>
+                                    </div>
+                                </div>
+                                <div class="col-12 form-group">
+                                    <button type="submit" class="btn btn-primary btn-sm">
+                                        <i class="bi bi-check2 me-1"></i> Save Profile
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                        <hr>
+                        <!-- Password Form -->
+                        <form id="adminPasswordForm">
+                            <h6 class="mb-3"><i class="bi bi-shield-lock me-1"></i> Change Password</h6>
+                            <div class="row g-3">
+                                <div class="col-md-4 form-group">
+                                    <label class="form-label">Username</label>
+                                    <input type="text" class="form-control form-control-sm" id="asAdminUsername" disabled>
+                                </div>
+                                <div class="col-md-4 form-group">
+                                    <label class="form-label">Current Password <span class="text-danger">*</span></label>
+                                    <input type="password" class="form-control form-control-sm" id="asAdminCurrentPassword" required>
+                                </div>
+                                <div class="col-md-4 form-group">
+                                    <label class="form-label">New Password <span class="text-danger">*</span></label>
+                                    <input type="password" class="form-control form-control-sm" id="asAdminNewPassword" required minlength="4">
+                                </div>
+                                <div class="col-md-4 form-group">
+                                    <label class="form-label">Confirm New Password <span class="text-danger">*</span></label>
+                                    <input type="password" class="form-control form-control-sm" id="asAdminConfirmPassword" required minlength="4">
+                                </div>
+                                <div class="col-12 form-group">
+                                    <button type="submit" class="btn btn-primary btn-sm">
+                                        <i class="bi bi-key me-1"></i> Change Password
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SCHOOL SECTION -->
+            <div class="settings-section" id="section-school">
+                <div class="settings-card">
+                    <div class="card-header">
+                        <h6>School Information</h6>
+                        <p class="text-muted small">Update your school details</p>
+                    </div>
+                    <div class="settings-card-body">
+                        <form id="adminSettingsForm">
+                            <div class="row g-3">
+                                <div class="col-12 form-group">
+                                    <label class="form-label">School Name</label>
+                                    <input type="text" class="form-control" id="asSchoolName" placeholder="Enter school name">
+                                </div>
+                                <div class="col-md-6 form-group">
+                                    <label class="form-label">School ID</label>
+                                    <input type="text" class="form-control" id="asSchoolId" placeholder="e.g., 304704">
+                                    <small class="text-muted" style="font-size:0.7rem;">Official DepEd School ID (6 digits)</small>
+                                </div>
+                                <div class="col-md-6 form-group">
+                                    <label class="form-label">Region</label>
+                                    <input type="text" class="form-control" id="asRegion" placeholder="e.g., CARAGA">
+                                </div>
+                                <div class="col-md-6 form-group">
+                                    <label class="form-label">Division</label>
+                                    <input type="text" class="form-control" id="asDivision" placeholder="e.g., Agusan del Sur">
+                                </div>
+                                <div class="col-md-6 form-group">
+                                    <label class="form-label">District</label>
+                                    <input type="text" class="form-control" id="asDistrict" placeholder="e.g., Bunawan District">
+                                </div>
+                                <div class="col-12 form-group">
+                                    <label class="form-label">Principal / School Head Name <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="asPrincipalName" placeholder="e.g., Juan Dela Cruz">
+                                    <small class="text-muted" style="font-size:0.7rem;">This name appears on SF2/SF4 printed forms. Leave blank to show "Not Assigned Yet".</small>
+                                </div>
+                                <div class="col-12 form-group">
+                                    <label class="form-label">School Address</label>
+                                    <input type="text" class="form-control" id="asSchoolAddress" placeholder="Enter school address">
+                                </div>
+                                <div class="col-12 form-group">
+                                    <label class="form-label">Contact Number</label>
+                                    <input type="text" class="form-control" id="asSchoolContact" placeholder="Enter contact number">
+                                </div>
+                                <div class="col-12 form-group">
+                                    <label class="form-label">School Logo</label>
+                                    <div class="d-flex align-items-start gap-3">
+                                        <img id="asSchoolLogoPreview" src="assets/school-logo.png" alt="School Logo" style="width:72px;height:72px;object-fit:contain;border:1px solid #e2e8f0;border-radius:8px;background:white;padding:4px;">
+                                        <div class="flex-grow-1">
+                                            <input type="file" class="form-control" id="asSchoolLogo" accept="image/jpeg,image/png,image/webp">
+                                            <small class="text-muted" style="font-size:0.7rem;">JPG, PNG, WEBP only. Max 2MB. Preview before saving.</small>
+                                            <div id="asSchoolLogoName" class="small text-muted mt-1" style="font-size:0.7rem;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 form-group">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="bi bi-check2 me-1"></i> Save Changes
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- SCHOOL CALENDAR: official calendar import + verification -->
+                <div class="settings-card" style="margin-top:1rem; border-left:4px solid #f59e0b;">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-0"><i class="bi bi-calendar-check me-1"></i> School Calendar Verification</h6>
+                            <p class="text-muted small mb-0">Automatic absence marking stays OFF until the official calendar is imported and verified here by the school.</p>
+                        </div>
+                        <span id="calVerifyBadge" class="badge bg-danger">UNVERIFIED</span>
+                    </div>
+                    <div class="settings-card-body">
+                        <div class="alert alert-info small" role="alert" style="margin-bottom:0.75rem; padding:0.75rem 0.85rem;">
+                            <div class="fw-semibold mb-1"><i class="bi bi-list-ol me-1"></i> How to enable absence marking</div>
+                            <ol class="mb-1 ps-3">
+                                <li><b>Import</b> the official school calendar (seeded preview data is never treated as official).</li>
+                                <li><b>Review</b> the dates below — they must match the official ASNHS / DepEd issuance.</li>
+                                <li>Click <b>Mark Calendar Verified</b> and paste the official source note (e.g. &ldquo;ASNHS FY2026-2027, DepEd DO 009 s.2026 + division memo&hellip;&rdquo;).</li>
+                                <li>Keep <b>Absence Automation</b> (Attendance Settings) set to <b>Enabled</b> — the master switch for all automatic Absent marking; set it <b>Disabled</b> to pause absence processing without touching the calendar.</li>
+                            </ol>
+                            <div class="text-muted">While UNVERIFIED, <b>nothing is marked Absent, ever</b>. Weekends, holidays and suspended classes are never marked once verified either. You can <b>Pause Processing</b> at any time with one click.</div>
+                        </div>
+                        <div id="calStatusMessage" class="alert alert-warning small" role="alert" style="margin-bottom:0.75rem;">
+                            <strong><i class="bi bi-exclamation-triangle me-1"></i> Attendance processing is disabled.</strong><br>
+                            Import the official school calendar below, or press <em>Mark Calendar Verified</em> after confirming the existing rows are official. Unauthorized dates will never be marked Absent.
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-6 small">
+                                <strong>Verification status:</strong> <span id="calStatusText">loading…</span><br>
+                                <strong>Verified at:</strong> <span id="calVerifiedAt">—</span><br>
+                                <strong>Verified by:</strong> <span id="calVerifiedBy">—</span><br>
+                                <strong>Note:</strong> <span id="calVerifiedNote">—</span>
+                            </div>
+                            <div class="col-md-6 small">
+                                <strong>Today:</strong> <span id="calTodayDate">—</span><br>
+                                <strong>Day type:</strong> <span id="calTodayType">—</span><br>
+                                <strong>Authorized:</strong> <span id="calTodayAuthorized">—</span><br>
+                                <strong>Reason:</strong> <span id="calTodayReason">—</span>
+                            </div>
+                        </div>
+                        <div class="row g-3 mt-1">
+                            <div class="col-12">
+                                <label class="form-label small mb-1" for="calVerifyNote">Official source note (required to verify)</label>
+                                <input type="text" class="form-control" id="calVerifyNote" maxlength="300" placeholder="e.g. ASNHS FY2026-2027 calendar — DepEd memo / school-head approval">
+                            </div>
+                        </div>
+                        <hr>
+                        <label class="form-label small">Import official calendar (one entry per line: <code>YYYY-MM-DD,day_type,notes</code>)<br>
+                            <small class="text-muted">Allowed day types: <code>school_day</code>, <code>makeup_class</code>, <code>weekend</code>, <code>holiday</code>, <code>suspended</code>, <code>no_classes</code></small>
+                        </label>
+                        <textarea class="form-control" id="calImportText" rows="6" placeholder="2026-06-08,school_day,Classes begin&#10;2026-06-12,no_classes,Regular holiday&#10;2026-11-02,holiday,All Souls' Day"></textarea>
+                        <div class="d-flex gap-2 mt-2 flex-wrap">
+                            <button type="button" class="btn btn-outline-primary btn-sm" id="calImportBtn"><i class="bi bi-upload me-1"></i> Import calendar</button>
+                            <button type="button" class="btn btn-outline-success btn-sm" id="calVerifyBtn"><i class="bi bi-shield-check me-1"></i> Mark Calendar Verified</button>
+                            <button type="button" class="btn btn-outline-danger btn-sm" id="calUnverifyBtn"><i class="bi bi-pause-circle me-1"></i> Pause Processing</button>
+                            <button type="button" class="btn btn-link btn-sm" id="calRefreshBtn"><i class="bi bi-arrow-clockwise me-1"></i> Refresh</button>
+                        </div>
+                        <small class="text-muted d-block mt-1"><i class="bi bi-shield-lock me-1"></i> Verification is a one-click, fully reversible decision — nothing is written to the database until you press a button. <b>Import</b> only stores calendar rows; <b>Mark Calendar Verified</b> is the separate switch that arms absence marking; <b>Pause Processing</b> disarms it instantly. Any direct calendar edit clears verification automatically.</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ATTENDANCE SECTION -->
+            <div class="settings-section" id="section-attendance">
+
+                <!-- ATTENDANCE AUTOMATION PANEL -->
+                <div class="settings-card" style="margin-bottom:1rem; border-left:4px solid #2563eb;" id="automationPanel">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-0"><i class="bi bi-gear-wide-connected me-1"></i> Attendance Automation</h6>
+                            <p class="text-muted small mb-0">Background scheduler: always runs. Control absence processing and guardian notifications below.</p>
+                        </div>
+                        <span class="badge bg-success" id="attAutoCronBadge"><i class="bi bi-clock-history me-1"></i>CRON ACTIVE</span>
+                    </div>
+                    <div class="settings-card-body">
+                        <div id="attAutoAlert" class="alert alert-info small" role="alert" style="margin-bottom:0.75rem; padding:0.75rem 0.85rem;">
+                            <strong><i class="bi bi-hourglass-split me-1"></i> Loading automation status…</strong>
+                        </div>
+
+                        <div class="row g-3">
+                            <!-- Absent processing control -->
+                            <div class="col-md-6">
+                                <div class="border rounded p-3 h-100 d-flex flex-column" id="attAutoAbsenceCard" style="background:#fbfbff; border-top:3px solid #2563eb; border-radius:10px;">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <div>
+                                            <h6 class="mb-0 fw-semibold"><i class="bi bi-calendar-x-fill me-1" style="color:#2563eb;"></i> Auto Absence Processing</h6>
+                                            <small class="text-muted">Marks unscanned students Absent after the Time-In cutoff</small>
+                                        </div>
+                                        <span id="attAutoAbsenceBadge" class="badge bg-secondary" style="font-size:0.8rem;">—</span>
+                                    </div>
+                                    <p class="small text-muted mb-2"><i class="bi bi-globe2 me-1"></i>Deadline: <strong id="attAutoCutoff">08:00</strong> (Asia/Manila)</p>
+                                    <div class="d-flex gap-2 mt-auto">
+                                        <button type="button" class="btn btn-sm btn-success" id="attAutoAbsenceEnableBtn"><i class="bi bi-play-circle me-1"></i> Enable</button>
+                                        <button type="button" class="btn btn-sm btn-outline-danger" id="attAutoAbsenceDisableBtn"><i class="bi bi-pause-circle me-1"></i> Pause / Disable</button>
+                                    </div>
+                                    <div id="attAutoAbsenceMsg" class="small mt-2" style="min-height:1.25rem;"></div>
+                                </div>
+                            </div>
+                            <!-- Guardian notifications control -->
+                            <div class="col-md-6">
+                                <div class="border rounded p-3 h-100 d-flex flex-column" id="attAutoNotifyCard" style="background:#fbfbff; border-top:3px solid #7c3aed; border-radius:10px;">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <div>
+                                            <h6 class="mb-0 fw-semibold"><i class="bi bi-broadcast-pin me-1" style="color:#7c3aed;"></i> Guardian Notifications</h6>
+                                            <small class="text-muted">Finalized Absent / Half-Day messages</small>
+                                        </div>
+                                        <span id="attAutoNotifyBadge" class="badge bg-secondary" style="font-size:0.8rem;">—</span>
+                                    </div>
+                                    <p class="small text-muted mb-2"><i class="bi bi-info-circle me-1"></i>Sends after the day finalizes (not at 08:00 morning cutoff).</p>
+                                    <div class="d-flex gap-2 mt-auto">
+                                        <button type="button" class="btn btn-sm btn-success" id="attAutoNotifyEnableBtn"><i class="bi bi-play-circle me-1"></i> Enable</button>
+                                        <button type="button" class="btn btn-sm btn-outline-danger" id="attAutoNotifyDisableBtn"><i class="bi bi-pause-circle me-1"></i> Pause / Disable</button>
+                                    </div>
+                                    <div id="attAutoNotifyMsg" class="small mt-2" style="min-height:1.25rem;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Scheduler read-only info -->
+                        <div class="mt-3 p-2 rounded small" style="background:#eff6ff; border-left:3px solid #0ea5e9;">
+                            <i class="bi bi-shield-check me-1" style="color:#0ea5e9;"></i><strong>Scheduler is always active:</strong> Cron runs every 1 minute <code>*/1 * * * *</code> against the deployed Worker. Disabling automation or notifications does <strong>not</strong> stop Cron — it simply skips the disabled steps. This is deliberate: the engine never goes cold; verification and monitoring are always running.
+                        </div>
+
+                        <!-- Monitoring -->
+                        <div class="row g-3 mt-2 small">
+                            <div class="col-md-4"><strong>Calendar:</strong> <span id="attAutoCalendar">—</span></div>
+                            <div class="col-md-4"><strong>Last run:</strong> <span id="attAutoLastRun">—</span></div>
+                            <div class="col-md-4"><strong>Errors (last run):</strong> <span id="attAutoLastErrors">0</span></div>
+                        </div>
+                        <div class="row g-3 mt-1 small">
+                            <div class="col-md-3"><strong>Evaluated:</strong> <span id="attAutoEvaluated">—</span></div>
+                            <div class="col-md-3"><strong>Marked absent:</strong> <span id="attAutoMarked">—</span></div>
+                            <div class="col-md-3"><strong>Half-day:</strong> <span id="attAutoHalfDay">—</span></div>
+                            <div class="col-md-3"><strong>Notifications sent:</strong> <span id="attAutoSent">—</span></div>
+                        </div>
+                        <div class="row g-3 mt-1 small">
+                            <div class="col-md-12"><strong>App-tracked D1 rows today (estimated):</strong> <span id="attAutoUsage">—</span><br>
+                            <span class="text-muted" id="attAutoUsageKinds">—</span><br>
+                            <span class="text-muted">Application-side estimate, not provider usage. Authoritative numbers: Cloudflare dashboard → Workers &amp; Pages → D1 → Metrics.</span></div>
+                        </div>
+                        <div class="row g-3 mt-1 small">
+                            <div class="col-md-12"><strong>Last error:</strong> <span id="attAutoLastError" class="text-danger">none</span></div>
+                            <div class="col-md-12"><strong>Heartbeat:</strong> <span id="attAutoHeartbeat">—</span> · <strong>Today:</strong> <span id="attAutoToday">—</span> · <strong>Day type:</strong> <span id="attAutoDayType">—</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <div class="card-header">
+                        <h6>Attendance Settings</h6>
+                        <p class="text-muted small">Configure QR attendance time slots</p>
+                    </div>
+                    <div class="settings-card-body">
+                        <form id="qrSettingsForm">
+                            <!-- Morning Session -->
+                            <div class="session-group morning">
+                                <div class="session-label">
+                                    <span class="session-dot morning"></span>
+                                    <span class="fw-semibold">Morning Session</span>
+                                    <span class="badge bg-light text-muted">AM</span>
+                                </div>
+                                <div class="row g-2">
+                                    <div class="col-md-4 form-group">
+                                        <label class="form-label">Time In Start</label>
+                                        <input type="time" class="form-control" id="asTimeInStart">
+                                    </div>
+                                    <div class="col-md-4 form-group">
+                                        <label class="form-label">Time In End</label>
+                                        <input type="time" class="form-control" id="asTimeInEnd">
+                                    </div>
+                                    <div class="col-md-4 form-group">
+                                        <label class="form-label">Late Threshold</label>
+                                        <input type="time" class="form-control" id="asLateThreshold">
+                                    </div>
+                                    <div class="col-md-4 form-group">
+                                        <label class="form-label">Time Out Start</label>
+                                        <input type="time" class="form-control" id="asTimeOutStart">
+                                    </div>
+                                    <div class="col-md-4 form-group">
+                                        <label class="form-label">Time Out End</label>
+                                        <input type="time" class="form-control" id="asTimeOutEnd">
+                                    </div>
+                                    <div class="col-md-4 form-group">
+                                        <label class="form-label">Time Out Warning</label>
+                                        <input type="time" class="form-control" id="asTimeOutWarning">
+                                        <small class="text-muted">When to send Time Out reminder</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Afternoon Session -->
+                            <div class="session-group afternoon">
+                                <div class="session-label">
+                                    <span class="session-dot afternoon"></span>
+                                    <span class="fw-semibold">Afternoon Session</span>
+                                    <span class="badge bg-light text-muted">PM</span>
+                                </div>
+                                <div class="row g-2">
+                                    <div class="col-md-4 form-group">
+                                        <label class="form-label">Time In Start</label>
+                                        <input type="time" class="form-control" id="asAfternoonTimeInStart">
+                                    </div>
+                                    <div class="col-md-4 form-group">
+                                        <label class="form-label">Time In End</label>
+                                        <input type="time" class="form-control" id="asAfternoonTimeInEnd">
+                                    </div>
+                                    <div class="col-md-4 form-group">
+                                        <label class="form-label">Late Threshold</label>
+                                        <input type="time" class="form-control" id="asAfternoonLateThreshold">
+                                    </div>
+                                    <div class="col-md-4 form-group">
+                                        <label class="form-label">Time Out Start</label>
+                                        <input type="time" class="form-control" id="asAfternoonTimeOutStart">
+                                    </div>
+                                    <div class="col-md-4 form-group">
+                                        <label class="form-label">Time Out End</label>
+                                        <input type="time" class="form-control" id="asAfternoonTimeOutEnd">
+                                    </div>
+                                    <div class="col-md-4 form-group">
+                                        <label class="form-label">Time Out Warning</label>
+                                        <input type="time" class="form-control" id="asAfternoonTimeOutWarning">
+                                        <small class="text-muted">When to send Time Out reminder</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- General Settings -->
+                            <div class="session-group general">
+                                <div class="session-label">
+                                    <span class="session-dot general"></span>
+                                    <span class="fw-semibold">General Settings</span>
+                                </div>
+                                <div class="row g-2">
+                                    <div class="col-md-4 form-group">
+                                        <label class="form-label">QR Scan Duration</label>
+                                        <div class="input-group">
+                                            <input type="number" class="form-control" id="asQRScanDuration" min="1" max="60" value="5">
+                                            <span class="input-group-text">seconds</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 form-group">
+                                        <label class="form-label">Enable Afternoon</label>
+                                        <select class="form-select" id="asEnableAfternoon">
+                                            <option value="1">Yes</option>
+                                            <option value="0">No</option>
+                                        </select>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="mt-3">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-check2 me-1"></i> Save Changes
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TELEGRAM SECTION -->
+            <div class="settings-section" id="section-telegram">
+                <div class="settings-card">
+                    <div class="settings-card-header d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6>Telegram Templates</h6>
+                            <p class="text-muted small">Customize notification messages. Every field shows a live character counter, placeholder validation, a Preview rendered with real sample values, and is restorable with one click via Reset to default. Messages are limited to 4096 characters (Telegram's maximum).</p>
+                        </div>
+                    </div>
+                    <div class="settings-card-body">
+                        <form id="telegramTemplatesForm">
+                            <div class="row g-3">
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label" for="asTelegramBotUsername">Telegram Bot Username</label>
+                                    <input type="text" class="form-control" id="asTelegramBotUsername" placeholder="AttendSyncGuardianBot" autocomplete="off" spellcheck="false">
+                                    <div class="helper-text">Existing bot username (without <code>@</code>) used for Guardian QR/registration deep links (<code>https://t.me/&lt;username&gt;?start=...</code>). Admin only. Changing this does not rotate the bot token or webhook.</div>
+                                </div>
+                                <div class="col-12"><hr class="my-1"></div>
+                                <div class="col-12 telegram-template-group">
+                                    <label class="form-label">Guardian Linking Confirmation Message</label>
+                                    <textarea class="form-control" id="asLinkMessage" rows="5" placeholder="Sent to a guardian right after their /start link succeeds."></textarea>
+                                    <div class="helper-text">Sent to the guardian when their Telegram link succeeds. Placeholders: <code>{GuardianName}</code>, <code>{Students}</code>, <code>{School}</code>, <code>{Date}</code>, <code>{Time}</code></div>
+                                </div>
+                                <div class="col-12 telegram-template-group">
+                                    <label class="form-label">Time In Message</label>
+                                    <textarea class="form-control" id="asTimeInMessage" rows="5" placeholder="Welcome! Your attendance has been recorded."></textarea>
+                                    <div class="helper-text">Placeholders: <code>{Name}</code>, <code>{LRN}</code>, <code>{Grade}</code>, <code>{Section}</code>, <code>{Time}</code>, <code>{Date}</code>, <code>{School}</code>, <code>{Session}</code></div>
+                                </div>
+                                <div class="col-12 telegram-template-group">
+                                    <label class="form-label">Late Message</label>
+                                    <textarea class="form-control" id="asLateMessage" rows="5" placeholder="You arrived late today."></textarea>
+                                    <div class="helper-text">Placeholders: <code>{Name}</code>, <code>{LRN}</code>, <code>{Grade}</code>, <code>{Section}</code>, <code>{Time}</code>, <code>{Date}</code>, <code>{School}</code>, <code>{Session}</code></div>
+                                </div>
+                                <div class="col-12 telegram-template-group">
+                                    <label class="form-label">Time Out Message</label>
+                                    <textarea class="form-control" id="asTimeOutMessage" rows="5" placeholder="Have a safe trip home!"></textarea>
+                                    <div class="helper-text">Placeholders: <code>{Name}</code>, <code>{LRN}</code>, <code>{Grade}</code>, <code>{Section}</code>, <code>{Time}</code>, <code>{Date}</code>, <code>{School}</code>, <code>{Session}</code></div>
+                                </div>
+                                <div class="col-12 telegram-template-group">
+                                    <label class="form-label">Absent Message</label>
+                                    <textarea class="form-control" id="asAbsentMessage" rows="5" placeholder="You were marked absent today."></textarea>
+                                    <div class="helper-text">Placeholders: <code>{Name}</code>, <code>{LRN}</code>, <code>{Grade}</code>, <code>{Section}</code>, <code>{Date}</code>, <code>{School}</code>, <code>{Session}</code></div>
+                                </div>
+                                <div class="col-12 telegram-template-group">
+                                    <label class="form-label">Excused Message</label>
+                                    <textarea class="form-control" id="asExcusedMessage" rows="5" placeholder="You have been excused."></textarea>
+                                    <div class="helper-text">Placeholders: <code>{Name}</code>, <code>{LRN}</code>, <code>{Grade}</code>, <code>{Section}</code>, <code>{Date}</code>, <code>{School}</code>, <code>{Reason}</code>, <code>{Session}</code></div>
+                                </div>
+                                <div class="col-12 telegram-template-group">
+                                    <label class="form-label">Time Out Warning Message</label>
+                                    <textarea class="form-control" id="asTimeOutWarningMessage" rows="5" placeholder="Time Out Reminder! Please remember to scan your Time Out before leaving."></textarea>
+                                    <div class="helper-text">Sent automatically at the configured Time-Out Warning time (morning 11:45 AM / afternoon 4:45 PM) to linked guardians of every student with a Time-In but no Time-Out scan. Placeholders: <code>{Name}</code>, <code>{LRN}</code>, <code>{Grade}</code>, <code>{Section}</code>, <code>{Time}</code>, <code>{Date}</code>, <code>{School}</code>, <code>{Session}</code>, <code>{TimeOutStart}</code>, <code>{TimeOutWarning}</code>, <code>{TimeOutEnd}</code></div>
+                                </div>
+                                <div class="col-12 telegram-template-group">
+                                    <label class="form-label">Final Missing-Time-Out Message</label>
+                                    <textarea class="form-control" id="asMissingTimeOutMessage" rows="5" placeholder="Final notice sent when the Time-Out window closes with no scan."></textarea>
+                                    <div class="helper-text">Sent automatically <strong>once per student, session and date</strong> when the configured Time-Out window closes and still no Time-Out scan exists. Status is never changed to Absent. Placeholders: <code>{Name}</code>, <code>{LRN}</code>, <code>{Grade}</code>, <code>{Section}</code>, <code>{Time}</code>, <code>{Date}</code>, <code>{School}</code>, <code>{Session}</code>, <code>{TimeOutStart}</code>, <code>{TimeOutWarning}</code>, <code>{TimeOutEnd}</code></div>
+                                </div>
+                                <!--  ADDED: Half-Day Message -->
+                                <div class="col-12 telegram-template-group">
+                                    <label class="form-label">Half-Day Message</label>
+                                    <textarea class="form-control" id="asHalfDayMessage" rows="5" placeholder="Half-Day Attendance Notification..."></textarea>
+                                    <div class="helper-text">Sent when student attended only one of the two sessions. Placeholders: <code>{Name}</code>, <code>{LRN}</code>, <code>{Grade}</code>, <code>{Section}</code>, <code>{Time}</code>, <code>{Date}</code>, <code>{School}</code>, <code>{Session}</code></div>
+                                </div>
+                                <div class="col-12 telegram-template-group">
+                                    <label class="form-label">Attendance Correction Message</label>
+                                    <textarea class="form-control" id="asManualAttendanceMessage" rows="5" placeholder="Sent when a teacher or Administrator changes an attendance record."></textarea>
+                                    <div class="helper-text">Sent after a successful Teacher/Administrator attendance change. Placeholders: <code>{Name}</code>, <code>{LRN}</code>, <code>{Grade}</code>, <code>{Section}</code>, <code>{Date}</code>, <code>{School}</code>, <code>{Session}</code>, <code>{Time}</code>, <code>{PreviousStatus}</code>, <code>{NewStatus}</code>, <code>{EventId}</code></div>
+                                </div>
+
+                                <!-- RISK & ATTENDANCE ALERTS SECTION -->
+                                <div class="col-12 mt-3 mb-1">
+                                    <hr class="my-2">
+                                    <h6 class="text-muted small text-uppercase fw-bold"><i class="bi bi-shield-exclamation me-1"></i> Risk & Attendance Alerts</h6>
+                                    <div class="helper-text mb-2">These messages are sent when a student's attendance risk crosses a configured threshold. Risk thresholds are configured in <strong>Risk Management  Configuration</strong>.</div>
+                                </div>
+
+                                <div class="col-12 telegram-template-group">
+                                    <label class="form-label">Moderate Risk  Consecutive Absences</label>
+                                    <textarea class="form-control" id="asRiskModerateConsecAbsenceMsg" rows="5" placeholder="Moderate Risk notification for consecutive absences..."></textarea>
+                                    <div class="helper-text">Placeholders: <code>{Name}</code>, <code>{LRN}</code>, <code>{Grade}</code>, <code>{Section}</code>, <code>{Date}</code>, <code>{School}</code>, <code>{ConsecutiveAbsences}</code>, <code>{Threshold}</code>, <code>{RiskLevel}</code>, <code>{AttendanceRate}</code></div>
+                                </div>
+                                <div class="col-12 telegram-template-group">
+                                    <label class="form-label">Moderate Risk  Total Absences</label>
+                                    <textarea class="form-control" id="asRiskModerateTotalAbsenceMsg" rows="5" placeholder="Moderate Risk notification for total absences..."></textarea>
+                                    <div class="helper-text">Placeholders: <code>{Name}</code>, <code>{LRN}</code>, <code>{Grade}</code>, <code>{Section}</code>, <code>{Date}</code>, <code>{School}</code>, <code>{TotalAbsences}</code>, <code>{Threshold}</code>, <code>{RiskLevel}</code>, <code>{AttendanceRate}</code></div>
+                                </div>
+                                <div class="col-12 telegram-template-group">
+                                    <label class="form-label">Moderate Risk  Consecutive Lates</label>
+                                    <textarea class="form-control" id="asRiskModerateConsecLateMsg" rows="5" placeholder="Moderate Risk notification for consecutive lates..."></textarea>
+                                    <div class="helper-text">Placeholders: <code>{Name}</code>, <code>{LRN}</code>, <code>{Grade}</code>, <code>{Section}</code>, <code>{Date}</code>, <code>{School}</code>, <code>{ConsecutiveLates}</code>, <code>{Threshold}</code>, <code>{RiskLevel}</code>, <code>{AttendanceRate}</code></div>
+                                </div>
+                                <div class="col-12 telegram-template-group">
+                                    <label class="form-label">High Risk  Consecutive Absences</label>
+                                    <textarea class="form-control" id="asRiskHighConsecAbsenceMsg" rows="5" placeholder="High Risk notification for consecutive absences..."></textarea>
+                                    <div class="helper-text">Placeholders: <code>{Name}</code>, <code>{LRN}</code>, <code>{Grade}</code>, <code>{Section}</code>, <code>{Date}</code>, <code>{School}</code>, <code>{ConsecutiveAbsences}</code>, <code>{Threshold}</code>, <code>{RiskLevel}</code>, <code>{AttendanceRate}</code></div>
+                                </div>
+                                <div class="col-12 telegram-template-group">
+                                    <label class="form-label">Low Attendance Rate</label>
+                                    <textarea class="form-control" id="asRiskLowAttendanceMsg" rows="5" placeholder="Low attendance rate notification..."></textarea>
+                                    <div class="helper-text">Placeholders: <code>{Name}</code>, <code>{LRN}</code>, <code>{Grade}</code>, <code>{Section}</code>, <code>{Date}</code>, <code>{School}</code>, <code>{AttendanceRate}</code>, <code>{Threshold}</code>, <code>{RiskLevel}</code></div>
+                                </div>
+                                <div class="col-12 telegram-template-group">
+                                    <label class="form-label">Intervention Required</label>
+                                    <textarea class="form-control" id="asRiskInterventionRequiredMsg" rows="5" placeholder="Intervention required notification..."></textarea>
+                                    <div class="helper-text">Placeholders: <code>{Name}</code>, <code>{LRN}</code>, <code>{Grade}</code>, <code>{Section}</code>, <code>{Date}</code>, <code>{School}</code>, <code>{RiskLevel}</code>, <code>{TriggerType}</code>, <code>{ConsecutiveAbsences}</code>, <code>{AttendanceRate}</code></div>
+                                </div>
+                                <div class="col-12 form-group">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="bi bi-check2 me-1"></i> Save Changes
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SYSTEM HANDOVER removed from Settings UI; backend retained. Hidden, no navigation. -->
+            <div class="settings-section" id="section-handover" hidden style="display:none" aria-hidden="true">
+                <!-- SAFETY BANNER -->
+                <div class="settings-card" style="margin-bottom:1rem; border-left:4px solid #b45309;">
+                    <div class="settings-card-body" style="padding:0.9rem 1rem;">
+                        <div class="alert alert-warning small mb-0" role="alert" style="padding:0.75rem 0.85rem; margin-bottom:0;">
+                            <strong><i class="bi bi-exclamation-triangle-fill me-1"></i>DEVELOPMENT &amp; TESTING PREPARATION MODE</strong><br>
+                            This page is for preparing the official turnover of AttendSync to the school. It is <strong>not</strong> a completed handover, it does not activate attendance automation, and it never deletes data without an Administrator typing <code>RESET TEST DATA</code>. All permanent school records are preserved. Nothing in this panel changes Cron (<code>*/1 * * * *</code>) or any live setting until you explicitly decide to.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OVERVIEW / DASHBOARD -->
+                <div class="settings-card" style="margin-bottom:1rem;">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-0"><i class="bi bi-clipboard-data me-1"></i> System Handover Overview</h6>
+                            <p class="text-muted small mb-0">Current readiness at a glance — refreshed whenever the page loads.</p>
+                        </div>
+                        <span id="handoverReadyBadge" class="badge bg-secondary" style="font-size:0.85rem;">LOADING…</span>
+                    </div>
+                    <div class="settings-card-body">
+                        <div class="row g-3">
+                            <div class="col-6 col-md-3"><div class="border rounded p-2 text-center"><div class="text-muted small">Permanent rows</div><div id="handoverPermCount" class="fs-5 fw-bold">—</div></div></div>
+                            <div class="col-6 col-md-3"><div class="border rounded p-2 text-center"><div class="text-muted small">Test students identified</div><div id="handoverTestStudents" class="fs-5 fw-bold">—</div></div></div>
+                            <div class="col-6 col-md-3"><div class="border rounded p-2 text-center"><div class="text-muted small">Test attendance rows</div><div id="handoverTestAttendance" class="fs-5 fw-bold">—</div></div></div>
+                            <div class="col-6 col-md-3"><div class="border rounded p-2 text-center"><div class="text-muted small">Readiness score</div><div id="handoverChecklistScore" class="fs-5 fw-bold">—</div></div></div>
+                        </div>
+                        <div class="mt-2 small"><strong>Automation switches:</strong> <span id="handoverAbsenceSwitch">—</span> · <span id="handoverNotifySwitch">—</span> · <strong>Cron:</strong> <span class="badge bg-info text-dark">*/1 * * * *</span> · <strong>Handover:</strong> <span id="handoverCompleteState">not handed over</span></div>
+                        <div id="handoverLastReset" class="text-muted small mt-1">No test-data reset has been recorded yet.</div>
+                    </div>
+                </div>
+
+                <!-- DATA INVENTORY -->
+                <div class="settings-card" style="margin-bottom:1rem;">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-0"><i class="bi bi-database me-1"></i> Data Inventory &amp; Classification</h6>
+                            <p class="text-muted small mb-0">What exists, who it belongs to, and what Reset is even allowed to touch.</p>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-primary" id="handoverRefreshInventoryBtn"><i class="bi bi-arrow-clockwise me-1"></i>Refresh</button>
+                    </div>
+                    <div class="settings-card-body">
+                        <div class="row g-2">
+                            <div class="col-md-6">
+                                <div class="small fw-bold text-uppercase text-muted"><i class="bi bi-shield-check me-1"></i>Permanent (preserved)</div>
+                                <div class="table-responsive mt-1" style="max-height:220px; overflow:auto;"><table class="table table-sm table-hover mb-0 small" id="handoverPermanentTable"><thead><tr><th>Table</th><th class="text-end">Rows</th><th>Classification</th></tr></thead><tbody></tbody></table></div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="small fw-bold text-uppercase text-muted"><i class="bi bi-search me-1"></i>Reset candidates (test-linked)</div>
+                                <div class="table-responsive mt-1" style="max-height:220px; overflow:auto;"><table class="table table-sm table-hover mb-0 small" id="handoverTestTable"><thead><tr><th>Table</th><th class="text-end">Test rows</th><th class="text-end">Total rows</th></tr></thead><tbody></tbody></table></div>
+                                <div class="small fw-bold text-uppercase text-muted mt-2"><i class="bi bi-eye me-1"></i>Review required (never auto-deleted)</div>
+                                <div class="table-responsive mt-1" style="max-height:160px; overflow:auto;"><table class="table table-sm mb-0 small" id="handoverReviewTable"><thead><tr><th>Table</th><th>Reason</th></tr></thead><tbody></tbody></table></div>
+                            </div>
+                        </div>
+                        <div id="handoverInventoryMeta" class="text-muted small mt-2">Loading inventory…</div>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <!-- BACKUP / ARTIFACTS -->
+                    <div class="col-lg-6">
+                        <div class="settings-card h-100">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <div><h6 class="mb-0"><i class="bi bi-shield-lock me-1"></i> Database Backup Status</h6><p class="text-muted small mb-0">Reset requires a verified restorable backup.</p></div>
+                            </div>
+                            <div class="settings-card-body">
+                                <div class="alert alert-info small" role="alert" style="padding:0.6rem 0.8rem; margin-bottom:0.6rem;">
+                                    <strong>Safe backup requirement.</strong> Create a backup <em>before</em> Reset. The backup is a self-contained restore artifact (KV) — identity is checked against the current database every time it is used.
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small">Reason for backup</label>
+                                    <input type="text" class="form-control form-control-sm" id="handoverBackupReason" placeholder="e.g. pre-turnover verification">
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button type="button" class="btn btn-sm btn-outline-primary" id="handoverCreateBackupBtn"><i class="bi bi-plus-circle me-1"></i>Create verified backup</button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" id="handoverListBackupsBtn"><i class="bi bi-list-ul me-1"></i>List backups</button>
+                                </div>
+                                <div id="handoverBackupMsg" class="small mt-2"></div>
+                                <div class="table-responsive mt-2" style="max-height:220px; overflow:auto;">
+                                    <table class="table table-sm small" id="handoverBackupTable"><thead><tr><th>Backup</th><th>Reason</th><th class="text-end">Rows</th><th>Status</th><th></th></tr></thead><tbody></tbody></table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RESET CONTROLS -->
+                    <div class="col-lg-6">
+                        <div class="settings-card h-100" style="border-left:4px solid #dc2626;">
+                            <div class="card-header"><div><h6 class="mb-0"><i class="bi bi-trash3 me-1"></i> Testing Data Reset</h6><p class="text-muted small mb-0">Preview first, then execute. Both absence switches must be OFF.</p></div></div>
+                            <div class="settings-card-body">
+                                <!-- Clearly visible action buttons required by the turnover policy -->
+                                <div class="d-flex flex-wrap gap-2 mb-2">
+                                    <button type="button" class="btn btn-sm btn-outline-danger" id="handoverResetAttendanceBtn" data-scope="A"><i class="bi bi-x-circle me-1"></i>Reset Attendance Records</button>
+                                    <button type="button" class="btn btn-sm btn-outline-danger" id="handoverResetNotificationsBtn" data-scope="B"><i class="bi bi-bell-slash me-1"></i>Reset Notification Records</button>
+                                    <button type="button" class="btn btn-sm btn-outline-danger" id="handoverResetScansBtn" data-scope="C"><i class="bi bi-qr-code-scan me-1"></i>Reset QR / Scanner Records</button>
+                                </div>
+                                <div class="mb-2"><button type="button" class="btn btn-sm btn-danger w-100" id="handoverResetAllApprovedBtn" data-scope="A,B,C"><i class="bi bi-trash3 me-1"></i>Reset All Approved Testing Data</button></div>
+                                <div class="mb-2 small fw-semibold text-muted text-uppercase">Reset scope</div>
+                                <div class="form-check"><input class="form-check-input handoverScope" type="checkbox" value="A" id="handoverScopeA" checked><label class="form-check-label small" for="handoverScopeA"><strong>A — Attendance</strong>: attendance rows for explicitly-tested students</label></div>
+                                <div class="form-check"><input class="form-check-input handoverScope" type="checkbox" value="B" id="handoverScopeB" checked><label class="form-check-label small" for="handoverScopeB"><strong>B — Notifications</strong>: attendance notification ledger for the same test records</label></div>
+                                <div class="form-check"><input class="form-check-input handoverScope" type="checkbox" value="C" id="handoverScopeC" checked><label class="form-check-label small" for="handoverScopeC"><strong>C — QR &amp; scans</strong>: scan_audit rows for the same test records</label></div>
+                                <div class="form-check mt-1"><input class="form-check-input" type="checkbox" id="handoverDeleteTestStudents"><label class="form-check-label small" for="handoverDeleteTestStudents">Also delete explicitly-created test student accounts</label></div>
+                                <div class="form-check"><input class="form-check-input" type="checkbox" id="handoverDeleteTestGuardians"><label class="form-check-label small" for="handoverDeleteTestGuardians">Also delete guardians whose ONLY links are to those test students</label></div>
+                                <div class="d-flex gap-2 mt-2"><button type="button" class="btn btn-sm btn-outline-secondary" id="handoverPreviewBtn"><i class="bi bi-eye me-1"></i>Preview impact</button></div>
+                                <div id="handoverPreviewOut" class="mt-2 small" style="display:none; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.6rem 0.75rem; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; white-space:pre-wrap; max-height:200px; overflow:auto;"></div>
+                                <div class="mt-2 pt-2 border-top">
+                                    <label class="form-label small" for="handoverResetConfirm">Type <code>RESET TEST DATA</code> to confirm</label>
+                                    <input type="text" class="form-control form-control-sm" id="handoverResetConfirm" placeholder="RESET TEST DATA" autocomplete="off">
+                                    <div class="mt-2 d-flex gap-2">
+                                        <select class="form-select form-select-sm w-auto" id="handoverBackupSelect" style="max-width:280px;"><option value="">— select verified backup —</option></select>
+                                        <button type="button" class="btn btn-sm btn-danger" id="handoverExecuteBtn"><i class="bi bi-trash3 me-1"></i>Reset All Approved Testing Data</button>
+                                    </div>
+                                    <div id="handoverResetMsg" class="small mt-2"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CHECKLIST -->
+                <div class="settings-card" style="margin-top:1rem;">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <div><h6 class="mb-0"><i class="bi bi-list-check me-1"></i> Pre-Handover Checklist</h6><p class="text-muted small mb-0">Machine-checked where possible — no item is auto-marked without evidence.</p></div>
+                        <div class="d-flex align-items-center gap-2"><div class="progress" style="width:180px; height:10px;"><div id="handoverChecklistBar" class="progress-bar bg-success" role="progressbar" style="width:0%;"></div></div><span id="handoverChecklistText" class="small fw-semibold">0%</span></div>
+                    </div>
+                    <div class="settings-card-body">
+                        <div class="table-responsive" style="max-height:340px; overflow:auto;"><table class="table table-sm small" id="handoverChecklistTable"><thead><tr><th>Requirement</th><th>Type</th><th>Result</th><th>Detail</th></tr></thead><tbody></tbody></table></div>
+                        <div id="handoverChecklistMsg" class="small mt-2"></div>
+                    </div>
+                </div>
+
+                <!-- READINESS REPORT & OFFICIAL HANDOVER -->
+                <div class="settings-card" style="margin-top:1rem;">
+                    <div class="card-header"><div><h6 class="mb-0"><i class="bi bi-flag me-1"></i> Final Handover Readiness &amp; Official Turnover</h6><p class="text-muted small mb-0">Only when every checklist item passes can an authorized administrator produce a Readiness Report. Marking official turnover does <strong>not</strong> activate automation.</p></div></div>
+                    <div class="settings-card-body">
+                        <div class="d-flex flex-wrap gap-2 align-items-center">
+                            <button type="button" class="btn btn-sm btn-outline-primary" id="handoverGenerateReportBtn"><i class="bi bi-file-text me-1"></i>Generate Readiness Report</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary" id="handoverViewReportBtn"><i class="bi bi-eye me-1"></i>View latest report</button>
+                            <button type="button" class="btn btn-sm btn-danger" id="handoverCompleteBtn" disabled><i class="bi bi-unlock me-1"></i>OFFICIAL HANDOVER</button>
+                        </div>
+                        <pre id="handoverReportPre" class="small mt-2" style="display:none; white-space:pre-wrap; background:#0f172a; color:#e2e8f0; padding:0.75rem; border-radius:8px; max-height:320px; overflow:auto;"></pre>
+                        <div id="handoverHandoverMsg" class="small mt-2"></div>
+                    </div>
+                </div>
+
+                <!-- RESET HISTORY -->
+                <div class="settings-card" style="margin-top:1rem;">
+                    <div class="card-header d-flex justify-content-between align-items-center"><div><h6 class="mb-0"><i class="bi bi-clock-history me-1"></i> Reset History &amp; Audit Logs</h6><p class="text-muted small mb-0">Append-only audit trail — kept even after testing data is removed.</p></div><button type="button" class="btn btn-sm btn-outline-secondary" id="handoverRefreshAuditBtn"><i class="bi bi-arrow-clockwise me-1"></i>Refresh</button></div>
+                    <div class="settings-card-body">
+                        <div class="table-responsive" style="max-height:240px; overflow:auto;"><table class="table table-sm small" id="handoverAuditTable"><thead><tr><th>When</th><th>Action</th><th>Actor</th><th>Result</th><th>Deleted</th><th>Reason</th></tr></thead><tbody></tbody></table></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PREFERENCES SECTION -->
+            <div class="settings-section" id="section-preferences">
+                <div class="settings-card">
+                    <div class="card-header">
+                        <h6>System Preferences</h6>
+                        <p class="text-muted small">Configure your system settings</p>
+                    </div>
+                    <div class="settings-card-body">
+                        <form id="systemPreferencesForm">
+                            <div class="row g-3">
+                                <div class="col-12 form-group">
+                                    <label class="form-label">Timezone</label>
+                                    <select class="form-select" id="asTimezone">
+                                        <option value="Asia/Manila">Asia/Manila (UTC+08:00)</option>
+                                        <option value="UTC+00:00">UTC+00:00</option>
+                                        <option value="UTC-05:00">UTC-05:00</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 form-group">
+                                    <label class="form-label">Date Format</label>
+                                    <select class="form-select" id="asDateFormat">
+                                        <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+                                        <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+                                        <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 form-group">
+                                    <label class="form-label">School Year</label>
+                                    <select class="form-select" id="asSchoolYear">
+                                        <option value="2025-2026">2025-2026</option>
+                                        <option value="2026-2027">2026-2027</option>
+                                        <option value="2027-2028">2027-2028</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 form-group">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="bi bi-check2 me-1"></i> Save Changes
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- APPEARANCE & ACCESSIBILITY -->
+                <div class="settings-card mt-4">
+                    <div class="card-header">
+                        <h6><i class="bi bi-palette me-2"></i>Appearance & Accessibility</h6>
+                        <p class="text-muted small">Personalize the application appearance and accessibility preferences. Changes apply instantly and persist.</p>
+                    </div>
+                    <div class="settings-card-body">
+                        <form id="appearanceForm">
+                            <!-- Text Size -->
+                            <div class="pref-group" style="flex-direction:column; align-items:stretch;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+                                    <div>
+                                        <label class="pref-label">Text Size</label>
+                                        <p class="pref-desc">Adjust base font size for better readability.</p>
+                                    </div>
+                                    <span class="badge bg-light text-dark" id="prefTextSizeValue" style="font-size:0.7rem; min-width:48px; text-align:center;">100%</span>
+                                </div>
+                                <div class="segmented-control" id="prefTextSize" style="margin-top:8px;">
+                                    <button type="button" data-value="small" class="seg-btn">Small</button>
+                                    <button type="button" data-value="default" class="seg-btn active">Default</button>
+                                    <button type="button" data-value="large" class="seg-btn">Large</button>
+                                    <button type="button" data-value="xlarge" class="seg-btn">Extra Large</button>
+                                </div>
+                                <div class="text-size-slider-wrap" style="display:flex; align-items:center; gap:8px; margin-top:10px;">
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" id="textSizeMinus" aria-label="Decrease text size" style="width:32px; height:32px; padding:0; display:flex; align-items:center; justify-content:center; border-radius:6px;"></button>
+                                    <input type="range" id="prefTextSizeSlider" min="80" max="140" step="20" value="100" aria-label="Text size" style="flex:1; accent-color: var(--school-red); height:6px;">
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" id="textSizePlus" aria-label="Increase text size" style="width:32px; height:32px; padding:0; display:flex; align-items:center; justify-content:center; border-radius:6px;">+</button>
+                                </div>
+                                <div style="display:flex; justify-content:space-between; font-size:0.6rem; color:#94a3b8; margin-top:2px;">
+                                    <span>Smaller</span><span>Default</span><span>Larger</span>
+                                </div>
+                            </div>
+                            <!-- Density -->
+                            <div class="pref-group">
+                                <label class="pref-label">Density</label>
+                                <p class="pref-desc">Control spacing of tables and cards.</p>
+                                <div class="segmented-control" id="prefDensity">
+                                    <button type="button" data-value="comfortable" class="seg-btn active">Comfortable</button>
+                                    <button type="button" data-value="compact" class="seg-btn">Compact</button>
+                                </div>
+                            </div>
+                            <!-- Theme -->
+                            <div class="pref-group">
+                                <label class="pref-label">Theme</label>
+                                <p class="pref-desc">Light, Dark, or follow system.</p>
+                                <div class="segmented-control" id="prefTheme">
+                                    <button type="button" data-value="light" class="seg-btn active">Light</button>
+                                    <button type="button" data-value="dark" class="seg-btn">Dark</button>
+                                    <button type="button" data-value="system" class="seg-btn">System</button>
+                                </div>
+                            </div>
+                            <!-- Toggles -->
+                            <div class="pref-group">
+                                <label class="pref-label">Eye Comfort</label>
+                                <p class="pref-desc">Warmer, softer tones to reduce strain  not yellow.</p>
+                                <label class="switch"><input type="checkbox" id="prefEyeComfort"><span class="slider"></span></label>
+                            </div>
+                            <div class="pref-group">
+                                <label class="pref-label">Reduce Animations</label>
+                                <p class="pref-desc">Minimize non-essential transitions.</p>
+                                <label class="switch"><input type="checkbox" id="prefReduceMotion"><span class="slider"></span></label>
+                            </div>
+                            <div class="pref-group">
+                                <label class="pref-label">High Contrast</label>
+                                <p class="pref-desc">Stronger contrast for text and controls.</p>
+                                <label class="switch"><input type="checkbox" id="prefHighContrast"><span class="slider"></span></label>
+                            </div>
+                            <div class="mt-3">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-check2 me-1"></i> Save Appearance
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- USERS SECTION -->
+            <div class="settings-section" id="section-users">
+                <div class="settings-card">
+                    <div class="card-header">
+                        <h6>User Management</h6>
+                        <p class="text-muted small">Configure user account settings</p>
+                    </div>
+                    <div class="settings-card-body">
+                        <form id="userSettingsForm">
+                            <div class="row g-3">
+                                <div class="col-12 form-group">
+                                    <label class="form-label">Default Password</label>
+                                    <div class="password-input-wrapper">
+                                        <input type="password" class="form-control" id="asDefaultPassword" value="password123">
+                                        <button type="button" class="password-toggle-btn" onclick="toggleDefaultPasswordVisibility()" title="Show/Hide password">
+                                            <i class="bi bi-eye" id="defaultPasswordIcon"></i>
+                                        </button>
+                                    </div>
+                                    <div class="form-text text-muted" style="font-size: 0.75rem; margin-top: 4px;">
+                                        Default password used when creating new user accounts.
+                                    </div>
+                                </div>
+                                <div class="col-12 form-group">
+                                    <label class="form-label">Password Policy</label>
+                                    <select class="form-select" id="asPasswordPolicy">
+                                        <option value="simple">Simple (4+ characters)</option>
+                                        <option value="medium" selected>Medium (8+ characters)</option>
+                                        <option value="strong">Strong (8+ chars, mixed case, numbers, symbols)</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 form-group">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="bi bi-check2 me-1"></i> Save Changes
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BACKUP SECTION -->
+            <div class="settings-section" id="section-backup">
+                <div class="settings-card">
+                    <div class="card-header">
+                        <h6>Backup & Maintenance</h6>
+                        <p class="text-muted small">System backup and student data maintenance</p>
+                    </div>
+                    <div class="settings-card-body">
+                        <!-- System Backup -->
+                        <div class="p-3 rounded" style="background:#f0fdf4; border:1px solid #bbf7d0;">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-1" style="font-size:0.9rem;"><i class="bi bi-cloud-arrow-down me-2" style="color:#16a34a;"></i>System Backup</h6>
+                                    <p class="text-muted small mb-0" style="font-size:0.75rem;">Create a complete ZIP backup of the current system before major maintenance.</p>
+                                </div>
+                                <button class="btn btn-success btn-sm" id="backupSystemBtn" onclick="triggerSystemBackup()" style="white-space:nowrap;">
+                                    <i class="bi bi-download me-1"></i> Backup System
+                                </button>
+                            </div>
+                            <div id="backupStatusArea" class="mt-2" style="display:none; font-size:0.75rem;"></div>
+                        </div>
+
+                        <!-- Pending/deferred file cleanup from prior Clear Student Data operations -->
+                        <div id="pendingCleanupArea" class="mt-3 p-2 rounded" style="display:none; font-size:0.75rem; background:#fff7ed; border:1px solid #fed7aa;"></div>
+
+                    </div>
+                </div>
+
+                <!-- CLEAR STUDENT DATA - ADMINISTRATOR ONLY -->
+                <div class="settings-card mt-3" style="border:1px solid #fecaca;">
+                    <div class="card-header" style="background:#fef2f2; border-bottom:1px solid #fecaca;">
+                        <h6 style="color:#991b1b;"><i class="bi bi-exclamation-triangle-fill me-2" style="color:#dc2626;"></i>Clear Student Data  Destructive</h6>
+                        <p class="small mb-0" style="color:#7f1d1d;">Permanently removes student-related data for a fresh school-year. Administrator only. Use with caution.</p>
+                    </div>
+                    <div class="settings-card-body">
+                        <div class="alert alert-danger py-2" style="font-size:0.75rem;">
+                            <strong>What will be removed:</strong> students, student_guardians, attendance, attendance_notification_logs, learner_status, risk_alerts, risk_interventions, student_risk_cache, message_log (student), import_errors, webrtc participants, guardian links (orphan guardians only), photos in <code>uploads/students/*</code>, QR codes in <code>uploads/qrcodes/*</code>, excused proofs. <strong>Will NOT delete:</strong> users/Admin/Teacher/Guard, settings, school config, tables/schema, logs.
+                        </div>
+                        <form id="clearStudentDataForm" onsubmit="return false;">
+                            <div class="row g-2 align-items-end">
+                                <div class="col-md-3 form-group">
+                                    <label class="form-label">Scope</label>
+                                    <select class="form-select form-select-sm" id="clearScope">
+                                        <option value="all">All Students</option>
+                                        <option value="grade">Grade</option>
+                                        <option value="grade_section">Grade + Section</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3 form-group" id="clearGradeWrap" style="display:none;">
+                                    <label class="form-label">Grade</label>
+                                    <select class="form-select form-select-sm" id="clearGrade">
+                                        <option value="">Select Grade</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3 form-group" id="clearSectionWrap" style="display:none;">
+                                    <label class="form-label">Section</label>
+                                    <select class="form-select form-select-sm" id="clearSection">
+                                        <option value="">Select Section</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3 form-group">
+                                    <button type="button" class="btn btn-outline-primary btn-sm w-100" id="clearPreviewBtn" onclick="previewClearStudentData()">
+                                        <i class="bi bi-eye me-1"></i> Preview
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="clearPreviewArea" class="mt-3 p-2 bg-light rounded" style="display:none; font-size:0.8rem;"></div>
+                            <div class="mt-3 d-flex gap-2">
+                                <button type="button" class="btn btn-danger btn-sm" id="clearExecuteBtn" onclick="showClearWarningModal()" disabled>
+                                    <i class="bi bi-trash3 me-1"></i> Clear Student Data
+                                </button>
+                                <small class="text-muted align-self-center" style="font-size:0.7rem;">Requires preview & confirmation.</small>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CLEAR WARNING MODAL -->
+            <!-- Attendance Automation confirmation modal -->
+            <div class="modal fade" id="attAutoConfirmModal" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content" style="border:2px solid #2563eb;">
+                        <div class="modal-header" style="background:#eff6ff;">
+                            <h6 class="modal-title" style="color:#1e40af;"><i id="attAutoConfirmIcon" class="bi bi-exclamation-triangle-fill me-2"></i><span id="attAutoConfirmTitle">Confirm action</span></h6>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div id="attAutoConfirmBody" style="font-size:0.9rem; line-height:1.5;"></div>
+                            <div id="attAutoConfirmWarn" class="alert alert-warning small mt-2" role="alert" style="display:none; margin-bottom:0; padding:0.6rem 0.8rem;"></div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                            <button type="button" class="btn btn-primary btn-sm" id="attAutoConfirmAcceptBtn">
+                                <i class="bi bi-check-lg me-1"></i><span id="attAutoConfirmAcceptLabel">Confirm</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal fade" id="clearWarningModal" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content" style="border:2px solid #dc2626;">
+                        <div class="modal-header" style="background:#fef2f2;">
+                            <h6 class="modal-title" style="color:#991b1b;"><i class="bi bi-exclamation-triangle-fill me-2"></i>Confirm Destructive Clear</h6>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="alert alert-danger" style="font-size:0.85rem;">
+                                <strong>WARNING:</strong> This will <u>permanently delete</u> <span id="clearWarningCount" style="font-weight:700;">0</span> students and all related records/files. This cannot be undone.
+                            </div>
+                            <div id="clearWarningDetails" style="font-size:0.75rem; max-height:150px; overflow:auto; background:#f8fafc; padding:8px; border-radius:6px; border:1px solid #e2e8f0;"></div>
+                            <div class="mt-3">
+                                <label class="form-label" style="font-size:0.8rem;">Type <code>CLEAR STUDENTS</code> to confirm:</label>
+                                <input type="text" class="form-control form-control-sm" id="clearConfirmInput" placeholder="CLEAR STUDENTS" autocomplete="off">
+                            </div>
+                            <div class="mt-2 text-muted" style="font-size:0.7rem;">Scope: <span id="clearWarningScope"></span></div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                            <button type="button" class="btn btn-danger btn-sm" id="clearConfirmBtn" onclick="executeClearStudentData()" disabled>
+                                <i class="bi bi-trash3 me-1"></i> Yes, Permanently Delete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- MANUAL MESSAGE MODAL -->
+<!-- ========================================== -->
+<div class="modal fade" id="manualMessageModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="bi bi-chat-dots me-2"></i>Send Manual Message
+                </h5>
+                <button type="button" class="btn-close" id="modalCloseBtn"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-5">
+                        <div class="mb-3">
+                            <label class="form-label">Search Student</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-search"></i></span>
+                                <input type="text" class="form-control" id="modalStudentSearch" placeholder="Type name or LRN...">
+                            </div>
+                        </div>
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <label class="form-label">Grade</label>
+                                <select class="form-select" id="modalGradeFilter">
+                                    <option value="">All Grades</option>
+                                    <option value="7">Grade 7</option>
+                                    <option value="8">Grade 8</option>
+                                    <option value="9">Grade 9</option>
+                                    <option value="10">Grade 10</option>
+                                    <option value="11">Grade 11</option>
+                                    <option value="12">Grade 12</option>
+                                </select>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label">Section</label>
+                                <select class="form-select" id="modalSectionFilter">
+                                    <option value="">All Sections</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div id="modalStudentList" style="max-height:300px; overflow-y:auto; border:1px solid #e2e8f0; border-radius:8px;">
+                            <div class="text-center py-4 text-muted">
+                                <i class="bi bi-person me-1"></i> Loading students...
+                            </div>
+                        </div>
+                        <div class="mt-2 text-muted small" id="modalStudentCount">0 students</div>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="mb-3">
+                            <label class="form-label">Recipient</label>
+                            <div class="form-control" id="modalRecipient" style="background:#f8fafc; min-height:40px; display:flex; align-items:center;">
+                                <span class="text-muted">Select a student from the list</span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Message</label>
+                            <textarea class="form-control" id="modalMessageContent" rows="3" placeholder="Type your message here..." maxlength="4096"></textarea>
+                            <div class="d-flex justify-content-end mt-1">
+                                <small class="text-muted" id="modalCharCount">0 / 4096</small>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Preview</label>
+                            <div id="modalPreview" style="background:#f8fafc; border-radius:8px; padding:12px; min-height:80px; border:1px solid #e2e8f0;">
+                                <div class="text-muted text-center">
+                                    <i class="bi bi-chat-square-text me-1"></i>
+                                    Select a student and type a message
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-primary" id="modalSendBtn" disabled>
+                                <i class="bi bi-send me-1"></i> Send
+                            </button>
+                            <button class="btn btn-outline-secondary" id="modalClearBtn">
+                                <i class="bi bi-x-lg"></i> Clear
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="modalCloseFooterBtn">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Settings Notification Container -->
+<div id="settingsNotificationContainer"></div>

@@ -1,0 +1,33 @@
+# AttendSync — Staging Worker configuration
+# Worker: attendsync-api-staging (isolated from production)
+# D1: attendsync-staging (11a5ee25-b8a9-492f-9331-cca5a4691ab8)
+# KV:  APP_KV_STAGING (8638eaba313349b19e329b34a9d9dc2a)
+
+name = "attendsync-api-staging"
+main = "index.js"
+compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[assets]
+directory = "./site"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "attendsync-staging"
+database_id = "11a5ee25-b8a9-492f-9331-cca5a4691ab8"
+
+[[kv_namespaces]]
+binding = "APP_KV"
+id = "8638eaba313349b19e329b34a9d9dc2a"
+
+[vars]
+ENVIRONMENT = "staging"
+
+[observability]
+enabled = true
+
+[triggers]
+crons = []

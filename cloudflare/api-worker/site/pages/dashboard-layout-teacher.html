@@ -1,0 +1,133 @@
+<div id="dashboardApp" class="visible">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="sidebar-logo-wrap">
+                <img src="assets/school-logo.png" alt="School Logo" class="school-logo" data-school-logo>
+            </div>
+            <div class="brand-text-wrap">
+                <span class="brand-text" data-school-name>Agusan del Sur National Science High School</span>
+            </div>
+        </div>
+        <div class="sidebar-scroll">
+            <nav class="nav flex-column" id="sidebarNav">
+                <div class="nav-section-label">Overview</div>
+                <button class="nav-link active" data-page="dashboard" onclick="loadPage('dashboard')">
+                    <i class="bi bi-grid-1x2"></i> <span>Dashboard</span>
+                </button>
+                <div class="nav-section-label">Classroom</div>
+                <button class="nav-link" data-page="teacher-qr-scanner" onclick="loadPage('teacher-qr-scanner')">
+                    <i class="bi bi-upc-scan"></i> <span>QR Scanner</span>
+                </button>
+                <button class="nav-link" data-page="teacher-register" onclick="loadPage('teacher-register')">
+                    <i class="bi bi-person-plus"></i> <span>Register Student</span>
+                </button>
+                <button class="nav-link" data-page="consolidated" onclick="loadPage('consolidated')">
+                    <i class="bi bi-journal-text"></i> <span>Attendance</span>
+                </button>
+                <div class="nav-section-label">Management</div>
+                <button class="nav-link" data-page="reports" onclick="loadPage('reports')">
+                    <i class="bi bi-file-earmark-bar-graph"></i> <span>Reports</span>
+                </button>
+                <button class="nav-link" data-page="teacher-messages" onclick="loadPage('teacher-messages')">
+                    <i class="bi bi-envelope-paper"></i> <span>Messages</span>
+                </button>
+                <button class="nav-link" data-page="risk-management" onclick="loadPage('risk-management')">
+                    <i class="bi bi-shield-exclamation"></i> <span>Risk Management</span>
+                </button>
+                <div class="nav-section-label">System</div>
+                <button class="nav-link" data-page="settings" onclick="loadPage('settings')">
+                    <i class="bi bi-gear"></i> <span>Settings</span>
+                </button>
+            </nav>
+        </div>
+        <!-- Sidebar Footer Removed: Logout moved to profile dropdown -->
+    </aside>
+
+    <div class="main-content" id="mainContent">
+
+        <!-- TOPBAR -->
+        <div class="topbar-wrapper">
+            <header class="topbar no-print">
+                <div class="topbar-left">
+                    <button class="toggle-sidebar d-lg-none" id="sidebarToggle" onclick="toggleSidebar()">
+                        <i class="bi bi-list"></i>
+                    </button>
+                    
+                    <div class="page-context d-none d-md-flex flex-column align-items-start ms-1">
+                        <div class="d-flex align-items-center">
+                            <span class="topbar-context-label text-muted small fw-medium me-1">Classroom <i class="bi bi-chevron-right mx-1 text-muted" style="font-size: 0.65rem;"></i></span>
+                            <h1 class="topbar-page-title text-dark" id="topbarPageTitle">Overview</h1>
+                        </div>
+                        <span class="class-badge text-muted d-flex align-items-center gap-1" style="font-size: 0.72rem; padding: 0; background: transparent; font-weight: 500;">
+                            Grade <span id="teacherGradeDisplayTop">{{TEACHER_GRADE}}</span> &bull; Section <span id="teacherSectionDisplayTop">{{TEACHER_SECTION}}</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="search-wrap dashboard-search-wrap">
+                        <i class="bi bi-search text-secondary"></i>
+                        <input type="text" placeholder="Search dashboard, students, reports..." id="globalSearch" autocomplete="off" />
+                        <div class="global-search-dropdown" id="globalSearchDropdown" style="display:none;" role="listbox"></div>
+                    </div>
+                    <div class="topbar-divider d-none d-md-block"></div>
+                    <div class="notification-bell-wrap" id="notificationBellWrap">
+                        <button class="btn btn-sm position-relative dashboard-notification-btn" id="notificationBellBtn" type="button" title="Notifications" aria-label="Notifications" aria-haspopup="true" aria-expanded="false">
+                            <i class="bi bi-bell"></i>
+                            <span class="notification-badge" id="notificationBadge" style="display:none;" aria-live="polite"></span>
+                        </button>
+                        <div class="notification-dropdown" id="notificationDropdown" role="menu" aria-hidden="true" style="display:none;"></div>
+                    </div>
+                    <div class="topbar-divider d-none d-md-block"></div>
+                    <div class="dropdown profile-dropdown">
+                        <button class="btn d-flex align-items-center gap-2 border-0 profile-trigger" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <div class="avatar-sm shadow-sm" id="userAvatar">{{USER_INITIALS}}</div>
+                            <span class="profile-name fw-semibold text-dark d-none d-sm-inline" id="userRole">{{USER_ROLE}}</span>
+                            <i class="bi bi-chevron-down small text-muted"></i>
+                        </button>
+                        
+                        <ul class="dropdown-menu dropdown-menu-end profile-menu">
+                            <li>
+                                <button class="dropdown-item profile-logout" id="logoutBtn" type="button" onclick="logout()">
+                                    <i class="bi bi-box-arrow-right me-2"></i>Logout
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+        </div>
+
+        <!-- PAGE CONTENT -->
+        <div id="page-content">
+            <!-- Content loaded dynamically -->
+        </div>
+
+        <div class="footer-bar no-print">
+            <span data-school-name>Agusan del Sur National Science High School</span> &bull; QR Attendance Monitoring System
+        </div>
+    </div>
+</div>
+
+<script>
+// Ensure logout is exposed globally
+console.log('Teacher Dashboard Layout loaded');
+
+// ============================================
+// SIDEBAR ACTIVE STATE
+// ============================================
+function setActiveSidebarItem(pageName) {
+    document.querySelectorAll('#sidebarNav .nav-link').forEach(function(el) {
+        el.classList.remove('active');
+        if (el.dataset.page === pageName) {
+            el.classList.add('active');
+        }
+    });
+}
+
+// Expose for loadPage
+window.setActiveSidebarItem = setActiveSidebarItem;
+</script>
+
+

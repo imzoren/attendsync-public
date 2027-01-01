@@ -1,0 +1,746 @@
+/* ============================================
+   LOGIN PAGE — POLISHED PREMIUM
+   Authoritative login styles (loads after style.css)
+   ============================================ */
+
+/* ============================================
+   UTILITY HELPERS
+   ============================================ */
+.tracking-wide { letter-spacing: 0.05em; }
+.hover-primary:hover { color: var(--school-red) !important; text-decoration: underline !important; }
+.brand-primary-color { color: var(--school-red); }
+.brand-accent-color { color: var(--school-gold); }
+.brand-accent-bg { background-color: rgba(201, 168, 76, 0.15); border: 1px solid rgba(201, 168, 76, 0.3); }
+
+/* ============================================
+   MAIN CONTAINER — Override style.css fixed positioning
+   login.html is standalone, not part of the SPA
+   ============================================ */
+#loginPage {
+    background: #f8f9fb;
+    min-height: 100vh;
+    position: relative !important;
+    inset: auto !important;
+}
+
+/* ============================================
+   LEFT PANEL — SCHOOL BRANDING WITH PHOTO
+   ============================================ */
+.login-left {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(107, 20, 20, 0.82) 0%,
+            rgba(60, 10, 10, 0.90) 40%,
+            rgba(60, 10, 10, 0.92) 60%,
+            rgba(20, 2, 2, 0.96) 100%
+        ),
+        url('../assets/school-bg.jpg');
+    background-size: cover;
+    background-position: center 40%;
+    background-repeat: no-repeat;
+    box-shadow: inset -10px 0 30px rgba(0, 0, 0, 0.15);
+}
+
+.brand-title {
+    letter-spacing: -0.01em;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.25);
+}
+
+.brand-qr-icon {
+    opacity: 0.95;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4));
+}
+
+/* ============================================
+   DECORATIVE ELEMENTS — QR MOTIF
+   ============================================ */
+
+/* Dot-grid background pattern */
+.brand-bg-pattern {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 2px, transparent 2px);
+    background-size: 32px 32px;
+    opacity: 0.25;
+}
+
+/* Soft gold/red glow effects */
+.brand-bg-glow {
+    filter: blur(90px);
+    opacity: 0.22;
+    pointer-events: none;
+    mix-blend-mode: screen;
+}
+
+.brand-bg-glow.glow-1 {
+    width: 450px;
+    height: 450px;
+    background: var(--school-gold);
+    top: -120px;
+    right: -120px;
+}
+
+.brand-bg-glow.glow-2 {
+    width: 350px;
+    height: 350px;
+    background: #ff6b6b;
+    bottom: -60px;
+    left: -60px;
+}
+
+/* QR decoration master container */
+.qr-decoration-container {
+    opacity: 0.28;
+    overflow: hidden;
+}
+
+/* Tech grid overlay */
+.tech-grid {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 64px 64px;
+    opacity: 0.4;
+    mask-image: radial-gradient(circle at center, black 0%, transparent 85%);
+    -webkit-mask-image: radial-gradient(circle at center, black 0%, transparent 85%);
+}
+
+/* Scanner corner brackets */
+.scanner-bracket {
+    width: 140px;
+    height: 140px;
+    border: 1px solid rgba(201, 168, 76, 0.1);
+}
+
+.scanner-bracket.top-right {
+    top: 30px;
+    right: 30px;
+    border-left: none;
+    border-bottom: none;
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-top-color: rgba(201, 168, 76, 0.4);
+    border-right-color: rgba(201, 168, 76, 0.4);
+}
+
+.scanner-bracket.bottom-left {
+    bottom: 30px;
+    left: 30px;
+    border-right: none;
+    border-top: none;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    border-bottom-color: rgba(201, 168, 76, 0.4);
+    border-left-color: rgba(201, 168, 76, 0.4);
+}
+
+/* Abstract floating QR modules */
+.qr-module {
+    background: rgba(255, 255, 255, 0.015);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+}
+
+.qr-module.module-1 {
+    width: 280px;
+    height: 280px;
+    top: -50px;
+    left: -50px;
+    border-radius: 16px;
+}
+
+.qr-module.module-2 {
+    width: 340px;
+    height: 340px;
+    bottom: -70px;
+    right: -70px;
+    border-radius: 20px;
+    background: rgba(201, 168, 76, 0.015);
+    border-color: rgba(201, 168, 76, 0.05);
+}
+
+/* Inner squares mimicking QR finder-pattern eyes */
+.qr-module::after {
+    content: '';
+    position: absolute;
+    border: 2px solid rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+}
+
+.qr-module.module-1::after {
+    top: 32px;
+    left: 32px;
+    width: 48px;
+    height: 48px;
+}
+
+.qr-module.module-2::after {
+    border-color: rgba(201, 168, 76, 0.06);
+    bottom: 40px;
+    right: 40px;
+    width: 64px;
+    height: 64px;
+}
+
+/* Gold QR alignment squares */
+.qr-alignment-square {
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(201, 168, 76, 0.4);
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.qr-alignment-square::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    background: rgba(201, 168, 76, 0.4);
+    border-radius: 1px;
+}
+
+.qr-alignment-square.sq-1 { top: 25%; right: 18%; }
+.qr-alignment-square.sq-2 { bottom: 25%; left: 12%; }
+.qr-alignment-square.sq-3 { top: 15%; left: 35%; opacity: 0.7; }
+
+/* ============================================
+   RIGHT PANEL — LOGIN FORM AREA
+   ============================================ */
+.login-right {
+    background-color: transparent;
+}
+
+/* ============================================
+   LOGIN CARD — Premium floating card
+   Overrides style.css transparent card to restore
+   the elevated card look from the HTML classes
+   ============================================ */
+.login-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 2.25rem 2.5rem 2rem;
+    box-shadow:
+        0 24px 48px -12px rgba(10, 15, 30, 0.08),
+        0 4px 16px -2px rgba(10, 15, 30, 0.04),
+        0 0 0 1px rgba(226, 232, 240, 0.85);
+    animation: loginCardIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--school-red, #7A0F14) 0%, #a31318 60%, var(--school-gold, #D4AF37) 100%);
+}
+
+@keyframes loginCardIn {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Circular School logo container inside card */
+.login-card .login-logo-wrap {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 0.75rem auto;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid rgba(212, 175, 55, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    box-shadow: 0 4px 14px rgba(122, 15, 20, 0.08);
+}
+
+.login-card .school-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+    display: block;
+    transition: transform 0.25s ease;
+}
+
+.login-card .login-logo-wrap:hover .school-logo {
+    transform: scale(1.05);
+}
+
+/* ============================================
+   INPUT GROUP — Bordered wrapper approach
+   ============================================ */
+.input-group-custom {
+    border-radius: var(--radius-sm, 8px);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    background-color: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+}
+
+.input-group-custom:hover {
+    border-color: #cbd5e1;
+    background-color: #fafbfc;
+}
+
+.input-group-custom:focus-within {
+    box-shadow: 0 0 0 3px rgba(139, 26, 26, 0.12);
+    background-color: #ffffff;
+    border-color: var(--school-red);
+}
+
+.input-group-custom input.form-control {
+    border-radius: var(--radius-sm, 8px);
+    height: 50px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #1e293b;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.input-group-custom input.form-control::placeholder {
+    color: #94a3b8;
+    font-weight: 400;
+    font-size: 0.9rem;
+}
+
+.input-group-custom input.form-control:focus {
+    box-shadow: none !important;
+    background-color: transparent !important;
+}
+
+/* Hide native Edge/Chromium password reveal icon */
+.input-group-custom input[type="password"]::-ms-reveal,
+.input-group-custom input[type="password"]::-ms-clear {
+    display: none;
+}
+
+/* Left-side icons (person, lock) */
+.input-group-custom i {
+    font-size: 1.1rem;
+    color: #94a3b8;
+    transition: color 0.25s ease;
+}
+
+.input-group-custom:focus-within i.bi-person,
+.input-group-custom:focus-within i.bi-lock {
+    color: var(--school-red);
+}
+
+/* ============================================
+   PASSWORD TOGGLE BUTTON
+   ============================================ */
+.toggle-password {
+    background: transparent;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 0 0.85rem !important;
+    border-radius: 0 var(--radius-sm, 8px) var(--radius-sm, 8px) 0;
+}
+
+.toggle-password i {
+    font-size: 1.05rem;
+    transition: color 0.2s ease;
+}
+
+.toggle-password:hover {
+    background: rgba(139, 26, 26, 0.04);
+}
+
+.toggle-password:hover i {
+    color: var(--school-red);
+}
+
+.toggle-password:focus-visible {
+    outline: 2px solid var(--school-gold, #D4AF37);
+    outline-offset: -2px;
+    border-radius: 4px;
+}
+
+/* ============================================
+   FORM LABELS
+   ============================================ */
+#loginPage .form-label {
+    letter-spacing: 0.01em;
+    color: #334155;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+/* ============================================
+   CHECKBOX — Remember me
+   ============================================ */
+.custom-checkbox {
+    width: 1.1rem;
+    height: 1.1rem;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background-color: #ffffff;
+    flex-shrink: 0;
+}
+
+.custom-checkbox:hover {
+    border-color: var(--school-red-light, #a82828);
+}
+
+.custom-checkbox:checked {
+    background-color: var(--school-red);
+    border-color: var(--school-red);
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
+}
+
+.custom-checkbox:focus-visible {
+    box-shadow: 0 0 0 3px rgba(139, 26, 26, 0.2);
+    outline: none;
+}
+
+/* ============================================
+   LOGIN BUTTON
+   ============================================ */
+.btn-login {
+    background: linear-gradient(135deg, var(--school-red) 0%, var(--school-red-dark) 100%);
+    height: 52px;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 14px rgba(139, 26, 26, 0.22);
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Shimmer sweep on hover */
+.btn-login::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn-login:hover {
+    background: linear-gradient(135deg, #a02020 0%, var(--school-red) 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(139, 26, 26, 0.3);
+}
+
+.btn-login:hover::before {
+    left: 100%;
+}
+
+.btn-login:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 8px rgba(139, 26, 26, 0.25);
+}
+
+.btn-login:focus-visible {
+    outline: 2px solid var(--school-gold, #D4AF37);
+    outline-offset: 3px;
+}
+
+.btn-login:disabled {
+    opacity: 0.65;
+    transform: none;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+/* ============================================
+   ALERT BANNER
+   ============================================ */
+#loginAlert {
+    border: 1px solid transparent;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    display: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#loginAlert.show {
+    display: flex;
+    align-items: center;
+    animation: alertSlideDown 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes alertSlideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+#loginAlert i {
+    font-size: 1.05rem;
+    flex-shrink: 0;
+}
+
+#loginAlert.alert-danger {
+    background-color: #fef2f2;
+    border-color: #fecaca;
+    color: #b91c1c;
+}
+
+#loginAlert.alert-success {
+    background-color: #f0fdf4;
+    border-color: #bbf7d0;
+    color: #15803d;
+}
+
+/* ============================================
+   LOGIN FOOTER
+   ============================================ */
+.login-footer {
+    font-size: 0.78rem;
+    color: #94a3b8;
+}
+
+.login-footer a {
+    color: #64748b;
+    transition: color 0.2s ease;
+}
+
+.login-footer a:hover {
+    color: var(--school-red);
+}
+
+/* ============================================
+   RESPONSIVE — SHORT-HEIGHT DESKTOP
+   Target: 1366×768 (primary) and similar
+   ============================================ */
+@media (max-height: 900px) and (min-width: 992px) {
+    .login-left,
+    .login-right {
+        padding-top: 1.25rem !important;
+        padding-bottom: 1.25rem !important;
+    }
+
+    .login-card {
+        padding: 1.75rem 2.25rem !important;
+    }
+
+    .login-card .text-center.mb-4 {
+        margin-bottom: 0.85rem !important;
+        padding-bottom: 0 !important;
+    }
+
+    .login-card .login-logo-wrap {
+        width: 60px !important;
+        height: 60px !important;
+        margin-bottom: 0.5rem !important;
+    }
+
+    .login-card .form-group.mb-3 {
+        margin-bottom: 0.85rem !important;
+    }
+
+    .login-card .form-check.mb-4 {
+        margin-bottom: 0.85rem !important;
+    }
+
+    .login-footer {
+        margin-top: 0.85rem !important;
+        padding-top: 0.5rem !important;
+    }
+
+    /* Slightly reduce brand text on short screens */
+    .brand-title {
+        font-size: 2rem;
+    }
+
+    .brand-subtitle {
+        font-size: 1.05rem;
+    }
+}
+
+/* Very short height (≤700px) */
+@media (max-height: 700px) and (min-width: 992px) {
+    .login-card {
+        padding: 1.25rem 1.75rem !important;
+    }
+
+    .login-card .login-logo-wrap {
+        width: 50px !important;
+        height: 50px !important;
+    }
+
+    .input-group-custom input.form-control {
+        height: 44px;
+    }
+
+    .btn-login {
+        height: 46px;
+        font-size: 0.95rem;
+    }
+}
+
+/* ============================================
+   RESPONSIVE — TABLET (≤991.98px)
+   ============================================ */
+@media (max-width: 991.98px) {
+    .login-left {
+        min-height: auto;
+        padding: 2.5rem 2rem 2rem !important;
+    }
+
+    .brand-title {
+        font-size: 1.85rem;
+    }
+
+    .brand-subtitle {
+        font-size: 1.05rem;
+    }
+
+    .login-right {
+        padding: 2rem 1.5rem 2.5rem !important;
+    }
+
+    .login-card {
+        padding: 1.75rem 1.5rem !important;
+    }
+
+    .qr-module.module-1 {
+        width: 180px;
+        height: 180px;
+    }
+
+    .qr-module.module-2 {
+        width: 220px;
+        height: 220px;
+    }
+
+    .scanner-bracket {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+/* ============================================
+   RESPONSIVE — MOBILE (≤576px)
+   Covers 375px, 390px, 414px
+   ============================================ */
+@media (max-width: 576px) {
+    .login-left {
+        padding: 2rem 1.25rem 1.5rem !important;
+    }
+
+    .brand-title {
+        font-size: 1.45rem;
+    }
+
+    .brand-subtitle {
+        font-size: 0.92rem;
+    }
+
+    .brand-desc {
+        font-size: 0.78rem;
+    }
+
+    .login-right {
+        padding: 1.25rem 1rem 2rem !important;
+    }
+
+    .login-card {
+        padding: 1.5rem 1.25rem !important;
+        border-radius: 12px;
+    }
+
+    .login-card .login-logo-wrap {
+        width: 56px !important;
+        height: 56px !important;
+    }
+
+    .btn-login {
+        height: 46px;
+        font-size: 0.92rem;
+    }
+}
+
+/* ============================================
+   RESPONSIVE — NARROW MOBILE (≤360px)
+   Covers 320px
+   ============================================ */
+@media (max-width: 360px) {
+    .login-left {
+        padding: 1.5rem 1rem 1rem !important;
+    }
+
+    .brand-title {
+        font-size: 1.25rem;
+    }
+
+    .login-card {
+        padding: 1.25rem 0.85rem !important;
+    }
+
+    .input-group-custom input.form-control {
+        font-size: 0.85rem;
+        padding-left: 2.35rem !important;
+    }
+}
+
+/* ============================================
+   REDUCED MOTION — Respect user preferences
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+    .login-card {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+
+    #loginAlert.show {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+
+    .btn-login::before {
+        display: none;
+    }
+
+    .btn-login:hover,
+    .btn-login:active {
+        transform: none;
+    }
+
+    .login-card .school-logo:hover {
+        transform: none;
+    }
+
+    .brand-bg-glow {
+        animation: none;
+    }
+
+    .brand-qr-icon {
+        animation: none;
+    }
+}

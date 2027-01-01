@@ -1,0 +1,345 @@
+<!-- ============================================ -->
+<!-- DASHBOARD WELCOME HERO (DASHBOARD-ONLY) -->
+<!-- ============================================ -->
+<div class="dashboard-hero admin-dashboard-hero mb-4 animate-in">
+    <div class="hero-ornament hero-ornament-one" aria-hidden="true"></div>
+    <div class="hero-ornament hero-ornament-two" aria-hidden="true"></div>
+    <div class="hero-gold-line" aria-hidden="true"></div>
+    <div class="hero-media" aria-hidden="true"></div>
+
+    <div class="hero-content hero-content-main">
+        <div class="hero-copy-block">
+            <span class="hero-greeting-prefix">Good day,</span>
+            <h2 class="hero-title" id="dashboardGreeting">Administrator!</h2>
+            <p class="hero-subtitle" data-school-name>Agusan del Sur National Science High School</p>
+            <p class="hero-description">Together for a Disciplined, Innovative, and Brighter Tomorrow.</p>
+        </div>
+        <div class="hero-aside-copy">
+            <span class="hero-aside-label">Institutional Focus</span>
+            <h3>Education Builds Better Communities.</h3>
+        </div>
+    </div>
+
+    <div class="hero-meta-row">
+        <div class="hero-status"><i class="bi bi-calendar3"></i> <span id="todayDate"></span></div>
+        <div class="hero-status hero-status-accent"><i class="bi bi-mortarboard"></i> <span>School Year 2026 - 2027</span></div>
+    </div>
+
+    <div class="hero-actions" id="heroActions">
+        <button class="btn btn-hero" onclick="loadPage('fingerprint')"><i class="bi bi-upc-scan"></i> Scan QR</button>
+        <button class="btn btn-hero-outline" onclick="loadPage('register-student')"><i class="bi bi-person-plus"></i> Register Student</button>
+        <button class="btn btn-hero-outline" onclick="loadPage('reports')"><i class="bi bi-file-earmark-bar-graph"></i> View Reports</button>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- ATTENDANCE STATE BANNER (honest empty/pending state) -->
+<!-- ============================================ -->
+<div id="attendanceStateBanner" style="display:none;" class="animate-in"></div>
+
+<!-- ============================================ -->
+<!-- STATISTICS CARDS -->
+<!-- ============================================ -->
+<div class="dashboard-stats-grid animate-in animate-in-delay-1">
+    <!-- Total Students -->
+    <div class="kpi-card kpi-total">
+        <div class="kpi-wave" aria-hidden="true"></div>
+        <div class="kpi-card-body d-flex justify-content-between align-items-start mb-2">
+            <div class="kpi-copy">
+                <div class="kpi-label">Total Students</div>
+                <div class="kpi-number" id="totalStudents">&mdash;</div>
+                <div class="kpi-trend-row">
+                    <span class="kpi-trend positive"><i class="bi bi-arrow-up-right"></i> Live census</span>
+                    <span class="kpi-compare">Current active enrollment</span>
+                </div>
+            </div>
+            <div class="kpi-icon"><i class="bi bi-people-fill"></i></div>
+        </div>
+    </div>
+    
+    <!-- Present Today -->
+    <div class="kpi-card kpi-present">
+        <div class="kpi-wave" aria-hidden="true"></div>
+        <div class="kpi-card-body d-flex justify-content-between align-items-start mb-2">
+            <div class="kpi-copy">
+                <div class="kpi-label">Present Today</div>
+                <div class="kpi-number" id="presentToday">&mdash;</div>
+                <div class="kpi-trend-row">
+                    <span class="kpi-trend positive"><i class="bi bi-arrow-up-right"></i> On track</span>
+                    <span class="kpi-compare">Compared with total students</span>
+                </div>
+            </div>
+            <div class="kpi-icon"><i class="bi bi-check-circle-fill"></i></div>
+        </div>
+    </div>
+    
+    <!-- Late Today -->
+    <div class="kpi-card kpi-late">
+        <div class="kpi-wave" aria-hidden="true"></div>
+        <div class="kpi-card-body d-flex justify-content-between align-items-start mb-2">
+            <div class="kpi-copy">
+                <div class="kpi-label">Late Today</div>
+                <div class="kpi-number" id="lateToday">&mdash;</div>
+                <div class="kpi-trend-row">
+                    <span class="kpi-trend warning"><i class="bi bi-activity"></i> Arrival watch</span>
+                    <span class="kpi-compare">Compared with total students</span>
+                </div>
+            </div>
+            <div class="kpi-icon"><i class="bi bi-clock-fill"></i></div>
+        </div>
+    </div>
+    
+    <!-- Half-Day Today -->
+    <div class="kpi-card kpi-halfday">
+        <div class="kpi-wave" aria-hidden="true"></div>
+        <div class="kpi-card-body d-flex justify-content-between align-items-start mb-2">
+            <div class="kpi-copy">
+                <div class="kpi-label">Half-Day Today</div>
+                <div class="kpi-number" id="halfDayToday">&mdash;</div>
+                <div class="kpi-trend-row">
+                    <span class="kpi-trend neutral"><i class="bi bi-clock-history"></i> Partial attendance</span>
+                    <span class="kpi-compare">Compared with total students</span>
+                </div>
+            </div>
+            <div class="kpi-icon"><i class="bi bi-clock-history"></i></div>
+        </div>
+    </div>
+    
+    <!-- Absent Today -->
+    <div class="kpi-card kpi-absent">
+        <div class="kpi-wave" aria-hidden="true"></div>
+        <div class="kpi-card-body d-flex justify-content-between align-items-start mb-2">
+            <div class="kpi-copy">
+                <div class="kpi-label">Absent Today</div>
+                <div class="kpi-number" id="absentToday">&mdash;</div>
+                <div class="kpi-trend-row">
+                    <span class="kpi-trend danger"><i class="bi bi-exclamation-circle"></i> Needs review</span>
+                    <span class="kpi-compare">Compared with total students</span>
+                </div>
+            </div>
+            <div class="kpi-icon"><i class="bi bi-person-x-fill"></i></div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- CHARTS SECTION -->
+<!-- ============================================ -->
+<div class="row g-3 mb-3 animate-in animate-in-delay-2 dashboard-analytics-row">
+    <!-- Weekly/Monthly Attendance Trend -->
+    <div class="col-xl-7 col-lg-7 dashboard-analytics-primary">
+        <div class="chart-box analytics-card trend-card">
+            <div class="analytics-card-header d-flex justify-content-between align-items-start mb-2">
+                <div>
+                    <h6 class="card-title mb-0"><i class="bi bi-bar-chart-fill me-1"></i> Attendance Trend</h6>
+                    <p id="chartSubtitle" class="text-muted mb-0 analytics-subtitle">Last 7 days attendance by status</p>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <select id="chartPeriodSelect" class="form-select form-select-sm" style="width: auto; font-size: 0.75rem; padding: 0.25rem 1.5rem 0.25rem 0.5rem; border-radius: 6px; border: 1px solid #e2e8f0; background: white; cursor: pointer;">
+                        <option value="weekly">Weekly</option>
+                        <option value="monthly">Monthly</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="chart-content trend-chart-content">
+                <!-- Loading State -->
+                <div id="weeklyChartLoading" class="text-center py-3 d-flex flex-column align-items-center justify-content-center" style="min-height: 220px;">
+                    <div class="spinner-border spinner-border-sm text-secondary mb-2" role="status"></div>
+                    <span class="text-muted" style="font-size: 0.85rem;">Loading chart data...</span>
+                </div>
+
+                <!-- Empty State -->
+                <div id="weeklyChartEmpty" class="text-center py-3 w-100 d-flex flex-column align-items-center justify-content-center" style="display: none !important; min-height: 220px;">
+                    <i class="bi bi-bar-chart text-muted mb-2" style="font-size: 1.5rem; opacity: 0.5;"></i>
+                    <span class="text-muted" style="font-size: 0.85rem;">No attendance data available</span>
+                </div>
+
+                <div id="weeklyChartContainer" class="mt-1 flex-grow-1 d-flex flex-column" style="display: none !important;">
+                    <div class="trend-chart-scroll">
+                        <div class="chart-placeholder" id="weeklyBars">
+                            <!-- Bars will be dynamically created by JavaScript -->
+                        </div>
+                        <div class="chart-labels" id="chartLabels">
+                            <!-- Labels will be dynamically created by JavaScript -->
+                        </div>
+                    </div>
+                    <div class="chart-legend">
+                        <div class="chart-legend-item">
+                            <span class="legend-swatch" style="background: #10b981;"></span> Present
+                        </div>
+                        <div class="chart-legend-item">
+                            <span class="legend-swatch" style="background: var(--school-gold);"></span> Late
+                        </div>
+                        <div class="chart-legend-item">
+                            <span class="legend-swatch" style="background: #7c3aed;"></span> Half-Day
+                        </div>
+                        <div class="chart-legend-item">
+                            <span class="legend-swatch" style="background: #ef4444;"></span> Absent
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Today's Attendance Pie Chart -->
+    <div class="col-xl-5 col-lg-5 dashboard-analytics-secondary">
+        <div class="chart-box analytics-card attendance-card">
+            <div class="analytics-card-header attendance-card-header">
+                <div>
+                    <h6 class="card-title mb-0"><i class="bi bi-pie-chart-fill me-1"></i> Today's Attendance</h6>
+                    <p class="text-muted mb-0 analytics-subtitle">Status distribution for today</p>
+                </div>
+                <button class="btn btn-link btn-sm analytics-link-action p-0" type="button" onclick="loadPage('reports')">View Details</button>
+            </div>
+            
+            <!-- Loading State -->
+            <div id="pieChartLoading" class="text-center py-3 flex-grow-1 d-flex flex-column align-items-center justify-content-center" style="min-height: 120px;">
+                <div class="spinner-border spinner-border-sm text-secondary mb-2" role="status"></div>
+                <span class="text-muted" style="font-size: 0.85rem;">Loading attendance...</span>
+            </div>
+
+            <div id="pieChartContainer" class="pie-chart-container mt-1 flex-grow-1" style="display: none !important;">
+                <div class="pie-chart-flex">
+                    <div class="pie-sample" id="pieChart" style="position: relative;">
+                        <svg class="pie-chart-svg" viewBox="0 0 120 120">
+                            <!-- Background Ring -->
+                            <circle cx="60" cy="60" r="40" fill="transparent" stroke="#f1f5f9" stroke-width="20" />
+                            
+                            <!-- Segments (r=40, circum=251.32) -->
+                            <circle id="piePresent" cx="60" cy="60" r="40" fill="transparent" 
+                                    stroke="#10b981" stroke-width="20"
+                                    stroke-dasharray="0 251.32" stroke-dashoffset="0"
+                                    transform="rotate(-90 60 60)" class="pie-chart-circle" />
+                            <circle id="pieLate" cx="60" cy="60" r="40" fill="transparent" 
+                                    stroke="var(--school-gold)" stroke-width="20"
+                                    stroke-dasharray="0 251.32" stroke-dashoffset="0"
+                                    transform="rotate(-90 60 60)" class="pie-chart-circle" />
+                            <circle id="pieAbsent" cx="60" cy="60" r="40" fill="transparent" 
+                                    stroke="#ef4444" stroke-width="20"
+                                    stroke-dasharray="0 251.32" stroke-dashoffset="0"
+                                    transform="rotate(-90 60 60)" class="pie-chart-circle" />
+                            <circle id="pieHalfDay" cx="60" cy="60" r="40" fill="transparent" 
+                                    stroke="#7c3aed" stroke-width="20"
+                                    stroke-dasharray="0 251.32" stroke-dashoffset="0"
+                                    transform="rotate(-90 60 60)" class="pie-chart-circle" />
+                                    
+                            <!-- Center Label -->
+                            <text id="pieCenterNumber" x="60" y="58" text-anchor="middle" fill="#0f172a" font-size="16" font-weight="800">&mdash;</text>
+                            <text id="pieCenterLabel" x="60" y="70" text-anchor="middle" fill="#64748b" font-size="8" font-weight="600" text-transform="uppercase" letter-spacing="0.5">Total</text>
+                        </svg>
+                    </div>
+                    <div class="pie-legend">
+                        <div class="pie-legend-item">
+                            <div class="color-dot" style="background-color: #10b981;"></div>
+                            <span class="legend-label">Present</span>
+                            <span class="legend-percent" id="piePresentLabel">&mdash;</span>
+                        </div>
+                        <div class="pie-legend-item">
+                            <div class="color-dot" style="background-color: var(--school-gold);"></div>
+                            <span class="legend-label">Late</span>
+                            <span class="legend-percent" id="pieLateLabel">&mdash;</span>
+                        </div>
+                        <div class="pie-legend-item">
+                            <div class="color-dot" style="background-color: #ef4444;"></div>
+                            <span class="legend-label">Absent</span>
+                            <span class="legend-percent" id="pieAbsentLabel">&mdash;</span>
+                        </div>
+                        <div class="pie-legend-item" id="halfDayLegendItem">
+                            <div class="color-dot" style="background-color: #7c3aed;"></div>
+                            <span class="legend-label">Half-Day</span>
+                            <span class="legend-percent" id="pieHalfDayLabel">&mdash;</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- ALL CLASSES OVERVIEW TABLE -->
+<!-- ============================================ -->
+<div class="table-wrap mt-3 animate-in animate-in-delay-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
+        <h6 class="card-title mb-0"><i class="bi bi-book-fill me-1"></i> <span id="classTableTitle">All Classes Overview</span></h6>
+        <div class="d-flex align-items-center gap-2">
+            <span class="text-muted small" style="font-size:0.7rem;">Show:</span>
+            <select id="classTimeFilter" class="form-select form-select-sm" style="width: auto; font-size: 0.75rem; padding: 0.25rem 1.5rem 0.25rem 0.5rem; border-radius: 6px; border: 1px solid #e2e8f0; background: white;">
+                <option value="daily">Daily</option>
+                <option value="weekly">Last 7 Days</option>
+                <option value="monthly" selected>Monthly</option>
+            </select>
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table class="table class-overview-table align-middle" style="min-width:600px;">
+            <thead class="table-light">
+                <tr>
+                    <th style="width:80px;">Grade Level</th>
+                    <th style="width:120px;">Section</th>
+                    <th style="width:60px; text-align:center;">Male</th>
+                    <th style="width:60px; text-align:center;">Female</th>
+                    <th style="width:70px; text-align:center;">Total</th>
+                    <th style="width:100px; text-align:center;">Attendance</th>
+                </tr>
+            </thead>
+            <tbody id="classTableBody">
+                <tr>
+                    <td colspan="6" class="text-center py-3 text-muted">
+                        <div class="spinner-border spinner-border-sm me-2" role="status"></div>
+                        Loading class data...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- KPI DETAIL MODAL -->
+<!-- ============================================ -->
+<div class="modal fade" id="kpiDetailModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="bi bi-people-fill me-2"></i>
+                    <span id="kpiDetailTitle">Students</span>
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="kpi-detail-stats" style="text-align: center; margin-bottom: 16px;">
+                    <div class="kpi-detail-number" id="kpiDetailNumber" style="font-size: 2.5rem; font-weight: 700; color: #0f172a; line-height: 1;">0</div>
+                    <div class="kpi-detail-label" id="kpiDetailLabel" style="font-size: 0.85rem; color: #64748b; font-weight: 600; text-transform: uppercase;">Total Students</div>
+                </div>
+                <div class="kpi-detail-list" id="kpiDetailList">
+                    <!-- Student list rendered dynamically -->
+                    <div class="text-center text-muted small py-3">Details unavailable in demo mode.</div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- STYLES FOR DASHBOARD -->
+<!-- ============================================ -->
+
+
+
+
+
+
+
+
+
+
+
+
+

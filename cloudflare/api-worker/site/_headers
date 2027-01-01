@@ -1,0 +1,29 @@
+# =====================================================================
+# AttendSync — static asset response headers (Cloudflare Workers assets)
+# =====================================================================
+# Read by the Cloudflare static-asset layer (like Pages _headers/: it is NOT
+# served as a file). Cache-Control is already applied by the platform; these are
+# the additive hardening headers the Worker sets on /api/* and /backend/* too.
+#
+# CSP/HSTS/Permissions-Policy added 2026-12-15 (stabilization) in a form
+# compatible with the shipped frontend (inline handlers + jsDelivr +
+# Google Fonts + camera). The Worker (index.js harden()) sets the same
+# headers on every response; this block covers asset-served responses too.
+# Keep the two in sync.
+#
+# X-Frame-Options: SAMEORIGIN still allows the app's own same-origin framing.
+# =====================================================================
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://cdn.jsdelivr.net https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+  Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000
+
+# Defence in depth: never serve internal docs, logs or SQL over HTTP
+# (the shipped site/ directory contains none, but keep the block if that changes).
+/*.md
+  X-Robots-Tag: noindex
+/*.log
+  X-Robots-Tag: noindex

@@ -1,0 +1,947 @@
+/* ============================================
+   STUDENTS — TABLE (PREMIUM ADMIN)
+   ============================================ */
+
+.students-table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 16px;
+    border: 1px solid rgba(120, 83, 58, 0.12);
+    background: white;
+    box-shadow: 0 16px 36px -24px rgba(65, 28, 28, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+    margin-bottom: 1rem;
+    position: relative;
+    max-width: 100%;
+    width: 100%;
+    padding: 0;
+}
+
+.students-table {
+    width: 100%;
+    min-width: 1120px;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.85rem;
+    table-layout: auto;
+}
+
+.students-table thead th {
+    background: #f1f5f9;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 10px 10px;
+    border-bottom: 2px solid #e2e8f0;
+    text-align: left;
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+.students-table tbody td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+    color: #334155;
+}
+
+.students-table tbody tr {
+    transition: background-color 0.15s ease;
+    cursor: pointer;
+}
+
+.students-table tbody tr:hover {
+    background-color: rgba(139, 26, 26, 0.025) !important;
+}
+
+/* ============================================
+   COLUMN SIZING & ALIGNMENT SPECIFICATIONS
+   Scoped with #page-content to override core table defaults.
+   Desktop/tablet table only; phone cards own their own sizing.
+   ============================================ */
+@media (min-width: 768px) {
+#page-content .students-table {
+    width: 100% !important;
+    min-width: 1020px !important;
+}
+
+#page-content .students-table th.col-check,
+#page-content .students-table td.col-check,
+#page-content .students-table thead th:first-child,
+#page-content .students-table tbody td:first-child {
+    width: 40px !important;
+    min-width: 40px !important;
+    max-width: 40px !important;
+    text-align: center !important;
+    padding: 10px 2px !important;
+}
+
+#page-content .students-table th.col-id,
+#page-content .students-table td.col-id,
+#page-content .students-table thead th:nth-child(2),
+#page-content .students-table tbody td:nth-child(2) {
+    width: 130px !important;
+    min-width: 130px !important;
+    padding: 10px 8px !important;
+    white-space: nowrap !important;
+}
+
+#page-content .students-table th.col-photo,
+#page-content .students-table td.col-photo,
+#page-content .students-table thead th:nth-child(3),
+#page-content .students-table tbody td:nth-child(3) {
+    width: 68px !important;
+    min-width: 68px !important;
+    max-width: 68px !important;
+    text-align: center !important;
+    padding: 8px 4px !important;
+}
+
+#page-content .students-table th.col-name,
+#page-content .students-table td.col-name,
+#page-content .students-table thead th:nth-child(4),
+#page-content .students-table tbody td:nth-child(4) {
+    min-width: 170px !important;
+    padding: 10px 8px 10px 14px !important;
+    white-space: nowrap !important;
+}
+
+#page-content .students-table th.col-grade,
+#page-content .students-table td.col-grade,
+#page-content .students-table thead th:nth-child(5),
+#page-content .students-table tbody td:nth-child(5) {
+    width: 55px !important;
+    min-width: 55px !important;
+    padding: 10px 4px !important;
+    text-align: center !important;
+}
+
+#page-content .students-table th.col-section,
+#page-content .students-table td.col-section,
+#page-content .students-table thead th:nth-child(6),
+#page-content .students-table tbody td:nth-child(6) {
+    width: 85px !important;
+    min-width: 85px !important;
+    padding: 10px 6px !important;
+    white-space: nowrap !important;
+}
+
+#page-content .students-table th.col-parent,
+#page-content .students-table td.col-parent,
+#page-content .students-table thead th:nth-child(7),
+#page-content .students-table tbody td:nth-child(7) {
+    min-width: 135px !important;
+    padding: 10px 8px !important;
+    white-space: nowrap !important;
+}
+
+#page-content .students-table th.col-contact,
+#page-content .students-table td.col-contact,
+#page-content .students-table thead th:nth-child(8),
+#page-content .students-table tbody td:nth-child(8) {
+    width: 115px !important;
+    min-width: 115px !important;
+    padding: 10px 6px !important;
+    white-space: nowrap !important;
+}
+
+#page-content .students-table th.col-qr,
+#page-content .students-table td.col-qr,
+#page-content .students-table thead th:nth-child(9),
+#page-content .students-table tbody td:nth-child(9) {
+    width: 50px !important;
+    min-width: 50px !important;
+    padding: 10px 4px !important;
+    text-align: center !important;
+}
+
+#page-content .students-table th.col-status,
+#page-content .students-table td.col-status,
+#page-content .students-table thead th:nth-child(10),
+#page-content .students-table tbody td:nth-child(10) {
+    width: 95px !important;
+    min-width: 95px !important;
+    padding: 10px 6px !important;
+    white-space: nowrap !important;
+}
+}
+
+/* Column-specific typography */
+.students-table tbody td.col-id strong,
+.students-table tbody td:nth-child(2) strong {
+    font-size: 0.8rem;
+    color: #64748b;
+    font-family: monospace;
+    background: #f1f5f9;
+    padding: 3px 6px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+    border: 1px solid #e2e8f0;
+}
+
+.students-table tbody td.col-name strong,
+.students-table tbody td:nth-child(4) strong {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.students-table tbody td.col-grade,
+.students-table tbody td:nth-child(5),
+.students-table tbody td.col-section .badge,
+.students-table tbody td:nth-child(6) .badge {
+    font-weight: 600;
+}
+
+.students-table tbody td.col-section .badge,
+.students-table tbody td:nth-child(6) .badge {
+    background-color: #f1f5f9 !important;
+    color: #334155 !important;
+    border: 1px solid #cbd5e1;
+}
+
+/* Student photo — Circular & Centered */
+.student-avatar {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    flex-shrink: 0 !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+    border: 1.5px solid #ffffff !important;
+    outline: 1px solid rgba(120, 83, 58, 0.18) !important;
+    background: #f8fafc;
+}
+
+.student-avatar-placeholder {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    border-radius: 50% !important;
+    background: var(--school-red, #7A0F14) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    font-size: 0.85rem !important;
+    text-transform: uppercase !important;
+    vertical-align: middle !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+    border: 1.5px solid #ffffff !important;
+    outline: 1px solid rgba(120, 83, 58, 0.18) !important;
+}
+
+/* ============================================
+   STUDENTS — MOBILE & TABLET RESPONSIVE
+   ============================================ */
+
+@media (max-width: 992px) {
+    .students-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    
+    .students-header .header-actions {
+        flex-wrap: wrap;
+    }
+    
+    .search-wrapper {
+        flex: 1;
+        min-width: 150px;
+    }
+    
+    .filters-bar {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px 12px;
+    }
+    
+    .filters-bar .filter-group {
+        flex: 1 1 auto;
+        min-width: 80px;
+    }
+    
+    .filters-bar select {
+        min-width: 80px;
+        font-size: 0.75rem;
+        height: 32px;
+    }
+    
+    .filters-bar .reset-filters-btn {
+        margin-left: 0;
+        width: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .students-header .page-title {
+        font-size: 1rem;
+    }
+
+    /* NOTE: the .filters-bar column rules that used to live here matched at
+       exactly 768px, where the tablet layout is still active, and they lost the
+       align-items fight against Bootstrap's .align-items-end — leaving a narrow
+       right-aligned filter column beside a large empty panel. The phone filter
+       layout is owned by css/responsive.css (§3b / §10). */
+
+    .students-table-wrapper {
+        margin: 0 0 1rem 0;
+        padding: 0 !important;
+        border-radius: 12px;
+    }
+    
+    .students-table {
+        min-width: 1080px;
+        font-size: 0.8rem;
+    }
+    
+    .students-table thead th,
+    .students-table tbody td {
+        padding: 9px 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .students-table {
+        min-width: 1040px;
+        font-size: 0.78rem;
+    }
+    
+    .students-table thead th,
+    .students-table tbody td {
+        padding: 8px 6px;
+    }
+    
+    .student-avatar,
+    .student-avatar-placeholder {
+        width: 36px !important;
+        height: 36px !important;
+        min-width: 36px !important;
+        min-height: 36px !important;
+        font-size: 0.75rem;
+    }
+    
+    .search-wrapper {
+        min-width: 100%;
+    }
+    
+    .search-wrapper input {
+        height: 36px;
+        font-size: 0.8rem;
+    }
+}
+
+/* ============================================
+   TABLE — INSTITUTIONAL REFINEMENTS V2
+   ============================================ */
+
+/* Elevated Table Wrapper */
+.students-table-wrapper {
+    position: relative !important;
+    border: 1px solid rgba(120, 83, 58, 0.12) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 16px 36px -24px rgba(65, 28, 28, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.03) !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+}
+
+/* Refined Table Header */
+.students-table thead th {
+    background: linear-gradient(180deg, #faf8f5, #f5f2ee) !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    color: #475569 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    padding: 10px 10px !important;
+    border-bottom: 2px solid rgba(120, 83, 58, 0.12) !important;
+    vertical-align: middle !important;
+    white-space: nowrap !important;
+}
+
+.students-table tbody td {
+    padding: 9px 10px !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    vertical-align: middle !important;
+    color: #334155 !important;
+}
+
+/* Refined Table Hover Row */
+.students-table tbody tr:hover {
+    background: rgba(111, 22, 27, 0.025) !important;
+}
+
+/* ============================================
+   STICKY ACTIONS COLUMN (PINNED TO RIGHT EDGE)
+   Desktop/tablet table only; phone cards reset it.
+   ============================================ */
+
+@media (min-width: 768px) {
+.students-table th.col-actions,
+.students-table thead th:last-child {
+    position: sticky !important;
+    right: 0 !important;
+    top: 0 !important;
+    z-index: 10 !important;
+    width: 84px !important;
+    min-width: 84px !important;
+    max-width: 84px !important;
+    text-align: center !important;
+    background: #f6f3ee !important;
+    background: linear-gradient(180deg, #faf8f5, #f5f2ee) !important;
+    border-left: 1px solid rgba(226, 232, 240, 0.85) !important;
+    box-shadow: -2px 0 5px -2px rgba(15, 23, 42, 0.04) !important;
+    border-top-right-radius: 15px !important;
+}
+
+.students-table td.col-actions,
+.students-table tbody tr[data-student-id] td:last-child {
+    position: sticky !important;
+    right: 0 !important;
+    z-index: 4 !important;
+    width: 84px !important;
+    min-width: 84px !important;
+    max-width: 84px !important;
+    text-align: center !important;
+    background: #ffffff !important;
+    border-left: 1px solid rgba(226, 232, 240, 0.75) !important;
+    box-shadow: -2px 0 5px -2px rgba(15, 23, 42, 0.04) !important;
+    padding: 8px 6px !important;
+    vertical-align: middle !important;
+}
+
+/* Hover state on sticky cell */
+.students-table tbody tr:hover td.col-actions,
+.students-table tbody tr:hover td:last-child {
+    background: #fdf6f6 !important;
+}
+
+/* Selected row state on sticky cell */
+.students-table tbody tr.selected td.col-actions,
+.students-table tbody tr.selected td:last-child,
+.students-table tbody tr:has(input[type='checkbox']:checked) td.col-actions,
+.students-table tbody tr:has(input[type='checkbox']:checked) td:last-child {
+    background: #faf2f2 !important;
+}
+
+/* Bottom corner radius on last row */
+.students-table tbody tr:last-child td.col-actions,
+.students-table tbody tr:last-child td:last-child {
+    border-bottom-right-radius: 15px !important;
+}
+}
+
+/* Ensure actions container is centered */
+.students-table td.col-actions .dropdown,
+.students-table tbody td:last-child .dropdown {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 auto !important;
+}
+
+/* Action Dropdown Trigger — Clean, Minimal, Integrated Three-Dot Button */
+.students-table .dropdown-toggle,
+.students-table .btn-outline-secondary {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    max-width: 30px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 6px !important;
+    border: 1px solid transparent !important;
+    background: transparent !important;
+    color: #64748b !important;
+    font-size: 1.15rem !important;
+    line-height: 1 !important;
+    box-shadow: none !important;
+    transition: all 0.15s ease !important;
+    cursor: pointer !important;
+}
+
+.students-table .dropdown-toggle:hover,
+.students-table .btn-outline-secondary:hover {
+    background: rgba(111, 22, 27, 0.06) !important;
+    border-color: rgba(111, 22, 27, 0.12) !important;
+    color: var(--school-red, #7A0F14) !important;
+    box-shadow: none !important;
+}
+
+.students-table .dropdown-toggle:active,
+.students-table .btn-outline-secondary:active,
+.students-table .dropdown-toggle.show,
+.students-table .dropdown.show .dropdown-toggle {
+    background: rgba(111, 22, 27, 0.1) !important;
+    border-color: rgba(111, 22, 27, 0.18) !important;
+    color: var(--school-red, #7A0F14) !important;
+    box-shadow: none !important;
+}
+
+.students-table .dropdown-toggle:focus,
+.students-table .btn-outline-secondary:focus {
+    box-shadow: 0 0 0 2px rgba(111, 22, 27, 0.12) !important;
+    border-color: transparent !important;
+}
+
+/* Dropdown Menu — Institutional */
+.students-table .dropdown-menu {
+    border-radius: 12px !important;
+    border: 1px solid rgba(120, 83, 58, 0.12) !important;
+    box-shadow: 0 12px 36px -8px rgba(15, 23, 42, 0.15), 0 4px 12px -4px rgba(15, 23, 42, 0.06) !important;
+    padding: 6px !important;
+    min-width: 180px !important;
+    z-index: 1055 !important;
+}
+
+.students-table .dropdown-menu .dropdown-item {
+    border-radius: 8px !important;
+    font-size: 0.82rem !important;
+    padding: 8px 12px !important;
+    color: #334155 !important;
+    transition: background 0.12s ease !important;
+}
+
+.students-table .dropdown-menu .dropdown-item:hover {
+    background: rgba(111, 22, 27, 0.05) !important;
+    color: var(--school-red, #7A0F14) !important;
+}
+
+.students-table .dropdown-menu .dropdown-item.text-danger:hover {
+    background: rgba(239, 68, 68, 0.08) !important;
+    color: #dc2626 !important;
+}
+
+/* QR Code Icon — Institutional Gold instead of Blue */
+.students-table .bi-qr-code.text-primary {
+    color: var(--school-gold, #c1a84c) !important;
+}
+
+/* Status Badge — Clean Refined */
+.students-table .badge {
+    font-size: 0.68rem !important;
+    font-weight: 600 !important;
+    padding: 4px 10px !important;
+    border-radius: 20px !important;
+    letter-spacing: 0.02em !important;
+}
+
+/* Selected Row Highlight */
+.students-table tbody tr.selected,
+.students-table tbody tr:has(input[type='checkbox']:checked) {
+    background: rgba(111, 22, 27, 0.04) !important;
+}
+
+/* Checkbox Styling */
+.students-table .form-check-input:checked {
+    background-color: var(--school-red, #7A0F14) !important;
+    border-color: var(--school-red, #7A0F14) !important;
+}
+
+.students-table .form-check-input:focus {
+    box-shadow: 0 0 0 3px rgba(122, 15, 20, 0.18) !important;
+    border-color: var(--school-red, #7A0F14) !important;
+}
+
+/* ============================================
+   MOBILE CARD LIST (≤767.98) — structural reflow
+   Table rows become intentional student cards.
+   Kept in this file (loaded after responsive.css)
+   so !important column widths are reliably beaten.
+   ============================================ */
+@media (max-width: 767.98px) {
+    .students-table-wrapper {
+        overflow-x: visible !important;
+        border-radius: 14px !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+    }
+
+    #page-content .students-table,
+    .students-table {
+        min-width: 0 !important;
+        width: 100% !important;
+        display: block !important;
+        table-layout: auto !important;
+    }
+
+    .students-table thead {
+        display: none !important;
+    }
+
+    .students-table tbody {
+        display: block !important;
+        padding: 4px 4px 8px;
+    }
+
+    /* Loading / empty / error rows stay full-width blocks */
+    .students-table tbody tr:has(td[colspan]) {
+        display: block !important;
+        border: none !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        padding: 8px 4px !important;
+        margin: 0 !important;
+    }
+
+    .students-table tbody tr:has(td[colspan]) td {
+        display: block !important;
+        position: static !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        border: none !important;
+        padding: 8px !important;
+        text-align: center !important;
+        white-space: normal !important;
+    }
+
+    /* Data rows → cards */
+    .students-table tbody tr:not(:has(td[colspan])) {
+        display: grid !important;
+        grid-template-columns: auto auto minmax(0, 1fr);
+        grid-template-areas:
+            "check photo name"
+            "check photo id"
+            "status status status"
+            "grade section section"
+            "parent parent parent"
+            "contact contact contact"
+            "qr actions actions";
+        gap: 7px 10px;
+        align-items: center;
+        margin: 0 4px 10px;
+        padding: 14px;
+        background: #fff !important;
+        border: 1px solid #e8ecf1 !important;
+        border-radius: 16px !important;
+        box-shadow: 0 8px 22px -18px rgba(15, 23, 42, 0.24) !important;
+        cursor: default;
+        overflow: visible;
+    }
+
+    .students-table tbody tr:not(:has(td[colspan])):hover {
+        background: #fff !important;
+        border-color: rgba(111, 22, 27, 0.14) !important;
+    }
+
+    .students-table tbody tr.selected:not(:has(td[colspan])),
+    .students-table tbody tr:has(input[type='checkbox']:checked):not(:has(td[colspan])) {
+        background: rgba(111, 22, 27, 0.04) !important;
+        border-color: rgba(111, 22, 27, 0.22) !important;
+    }
+
+    /* Reset every cell: kill sticky/fixed widths, base padding, borders and
+       the page-level .table cell typography. Scoped with #page-content so it
+       outranks style.css nth-child widths and core.css `#page-content .table
+       tbody td` !important padding. */
+    #page-content .students-table tbody tr:not(:has(td[colspan])) td {
+        position: static !important;
+        display: flex !important;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 8px;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        text-align: left !important;
+        white-space: normal !important;
+        background: transparent !important;
+        font-size: 0.82rem !important;
+        color: #334155;
+    }
+
+    .students-table tbody tr:not(:has(td[colspan])) td::before {
+        flex: 0 0 auto;
+        font-weight: 600;
+        font-size: 0.64rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #94a3b8;
+        white-space: nowrap;
+    }
+
+    /* --- Header: checkbox | photo | name (+id below) | status --- */
+    .students-table td.col-check {
+        grid-area: check;
+        align-self: start;
+        justify-content: center;
+    }
+
+    .students-table td.col-check::before {
+        content: none !important;
+    }
+
+    .students-table td.col-photo {
+        grid-area: photo;
+        align-self: start;
+        justify-content: center;
+    }
+
+    .students-table td.col-photo::before {
+        content: none !important;
+    }
+
+    .students-table .student-avatar,
+    .students-table .student-avatar-placeholder {
+        width: 46px !important;
+        height: 46px !important;
+        min-width: 46px !important;
+        min-height: 46px !important;
+        font-size: 0.9rem !important;
+    }
+
+    .students-table td.col-name {
+        grid-area: name;
+        min-width: 0;
+        align-items: center;
+    }
+
+    .students-table td.col-name::before {
+        content: none !important;
+    }
+
+    .students-table td.col-name strong,
+    .students-table td.col-name a {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #0f172a;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+        white-space: normal;
+        display: block;
+        min-width: 0;
+    }
+
+    .students-table td.col-id {
+        grid-area: id;
+        min-width: 0;
+    }
+
+    .students-table td.col-id::before {
+        content: none !important;
+    }
+
+    .students-table td.col-id strong,
+    .students-table tbody td.col-id strong,
+    .students-table tbody td:nth-child(2) strong {
+        font-size: 0.72rem !important;
+        background: #f1f5f9 !important;
+        color: #64748b !important;
+        padding: 2px 6px !important;
+        border-radius: 4px !important;
+        border: 1px solid #e2e8f0 !important;
+        letter-spacing: 0.4px;
+        white-space: nowrap;
+    }
+
+    #page-content .students-table tbody tr:not(:has(td[colspan])) td.col-status {
+        grid-area: status;
+        flex-direction: row;
+        align-items: center !important;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 6px !important;
+        width: 100% !important;
+        padding: 7px 0 !important;
+        border-top: 1px dashed #e8ecf1 !important;
+        border-bottom: 1px dashed #e8ecf1 !important;
+    }
+
+    .students-table td.col-status::before {
+        content: none !important;
+    }
+
+    .students-table td.col-status .badge {
+        white-space: nowrap;
+        font-size: 0.68rem !important;
+    }
+
+    /* --- Meta line: Grade • Section --- */
+    .students-table td.col-grade {
+        grid-area: grade;
+        justify-content: flex-start;
+    }
+
+    .students-table td.col-grade::before {
+        content: "Grade";
+    }
+
+    .students-table td.col-section {
+        grid-area: section;
+        justify-content: flex-start;
+    }
+
+    .students-table td.col-section::before {
+        content: "Sec";
+    }
+
+    .students-table td.col-section .badge {
+        background-color: #f1f5f9 !important;
+        color: #334155 !important;
+        border: 1px solid #cbd5e1 !important;
+    }
+
+    .students-table td.col-parent {
+        grid-area: parent;
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .students-table td.col-parent::before {
+        content: "Guardian";
+    }
+
+    .students-table td.col-contact {
+        grid-area: contact;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .students-table td.col-contact::before {
+        content: "Contact";
+    }
+
+    #page-content .students-table tbody tr:not(:has(td[colspan])) td.col-parent,
+    #page-content .students-table tbody tr:not(:has(td[colspan])) td.col-contact {
+        width: 100% !important;
+        font-size: 0.78rem !important;
+        color: #475569;
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+        overflow-wrap: anywhere;
+    }
+
+    /* --- Footer: QR action + actions menu --- */
+    .students-table td.col-qr {
+        grid-area: qr;
+        justify-content: flex-start;
+    }
+
+    .students-table td.col-qr::before {
+        content: none !important;
+    }
+
+    .students-table td.col-qr i,
+    .students-table td.col-qr .btn {
+        font-size: 1.15rem;
+        min-width: 44px;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .students-table td.col-actions {
+        grid-area: actions;
+        position: static !important;
+        justify-content: flex-end !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        border-left: none !important;
+        padding: 0 !important;
+    }
+
+    .students-table td.col-actions::before {
+        content: none !important;
+    }
+
+    .students-table .dropdown-toggle,
+    .students-table .btn-outline-secondary {
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+        max-width: 44px !important;
+        font-size: 1.25rem !important;
+    }
+
+    .students-table .dropdown-menu {
+        position: fixed !important;
+        left: 12px !important;
+        right: 12px !important;
+        bottom: 12px !important;
+        top: auto !important;
+        transform: none !important;
+        min-width: 0 !important;
+        width: auto !important;
+        margin: 0 !important;
+        border-radius: 14px !important;
+        padding: 8px !important;
+        z-index: 1080 !important;
+    }
+
+    .students-table .dropdown-menu .dropdown-item {
+        min-height: 44px !important;
+        font-size: 0.9rem !important;
+        padding: 10px 14px !important;
+    }
+
+    /* Very narrow phones: stack meta pairs vertically for readability */
+    @media (max-width: 380px) {
+        .students-table tbody tr:not(:has(td[colspan])) {
+            grid-template-columns: auto auto minmax(0, 1fr);
+            grid-template-areas:
+                "check photo name"
+                "check photo id"
+                "status status status"
+                "grade section section"
+                "parent parent parent"
+                "contact contact contact"
+                "qr qr actions";
+            gap: 6px 8px;
+        }
+
+        #page-content .students-table tbody tr:not(:has(td[colspan])) td.col-status {
+            align-items: flex-start !important;
+            flex-direction: row !important;
+            flex-wrap: wrap;
+            gap: 6px !important;
+            padding-top: 4px !important;
+            border-top: 1px dashed #eef2f7 !important;
+            width: 100% !important;
+        }
+
+        .students-table td.col-actions {
+            justify-content: flex-end !important;
+        }
+    }
+
+    @media (min-width: 480px) and (max-width: 767.98px) and (orientation: landscape) {
+        .students-table tbody tr:not(:has(td[colspan])) {
+            grid-template-columns: auto 48px minmax(0, 1.35fr) minmax(0, 0.9fr);
+            grid-template-areas:
+                "check photo name status"
+                "check photo id status"
+                "grade section parent contact"
+                "qr qr actions actions";
+            column-gap: 12px;
+        }
+    }
+}

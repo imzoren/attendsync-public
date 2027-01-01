@@ -1,0 +1,142 @@
+<!-- TEACHER MESSAGES  Telegram-style Workspace -->
+<div id="messagesApp">
+    <!-- Toolbar -->
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div class="d-flex align-items-center gap-2 bg-white px-3 py-2 rounded-3 border shadow-sm">
+            <i class="bi bi-person-badge text-muted"></i>
+            <span class="fw-bold text-dark small">Class:</span>
+            <span id="teacherClassDisplay" class="text-secondary small fw-semibold">Grade <span id="teacherGradeDisplay"></span>  Section <span id="teacherSectionDisplay"></span></span>
+            <span class="badge bg-secondary-subtle text-secondary border ms-1" style="font-size:0.65rem;"><i class="bi bi-lock-fill me-1"></i> Auto-filtered</span>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 px-3 py-2" id="telegramStatusBadge">
+                <i class="bi bi-telegram me-1"></i><span id="telegramStatusText">Connected</span>
+            </span>
+            <button class="btn btn-secondary-outline btn-sm" id="refreshStudentsBtn" title="Refresh conversations"><i class="bi bi-arrow-clockwise"></i></button>
+        </div>
+    </div>
+
+    <!-- Messaging Workspace -->
+    <div id="teacherMessagesWorkspace" class="teacher-messages-workspace">
+        <!-- LEFT: Conversations -->
+        <div class="conversations-sidebar" id="conversationsSidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-title">
+                    <h6><i class="bi bi-chat-dots me-2"></i>Messages</h6>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="conversation-count" id="modalStudentCount">0 students</span>
+                        <button type="button" class="filters-toggle-btn" id="filtersToggleBtn" aria-label="Filters" title="Filters"><i class="bi bi-sliders"></i> Filters</button>
+                    </div>
+                </div>
+                <div class="search-wrapper">
+                    <i class="bi bi-search"></i>
+                    <input type="text" id="modalStudentSearch" placeholder="Search students..." autocomplete="off">
+                    <button type="button" class="search-clear" id="searchClearBtn" style="display:none;" aria-label="Clear search"><i class="bi bi-x"></i></button>
+                </div>
+                <div id="filtersPopover" class="filters-popover" style="display:none;">
+                    <div class="filter-group">
+                        <label>Grade</label>
+                        <select id="filterGrade"><option value="">All Grades</option><option value="7">Grade 7</option><option value="8">Grade 8</option><option value="9">Grade 9</option><option value="10">Grade 10</option><option value="11">Grade 11</option><option value="12">Grade 12</option></select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Section</label>
+                        <select id="filterSection"><option value="">All Sections</option></select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Guardian Status</label>
+                        <div class="filter-chips" id="filterGuardianStatus">
+                            <button type="button" class="filter-chip active" data-status="">All Students</button>
+                            <button type="button" class="filter-chip" data-status="Linked">Linked</button>
+                            <button type="button" class="filter-chip" data-status="Pending">Pending Link</button>
+                            <button type="button" class="filter-chip" data-status="NoLink">No Link</button>
+                        </div>
+                    </div>
+                    <button type="button" class="filters-reset-btn" id="filtersResetBtn"><i class="bi bi-x-circle me-1"></i>Reset Filters</button>
+                </div>
+            </div>
+            <div id="modalStudentList" class="conversations-list">
+                <div class="conversations-loading">
+                    <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
+                    <span>Loading conversations...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: Chat Panel -->
+        <div class="chat-panel" id="chatPanel">
+            <!-- Empty State -->
+            <div id="chatEmptyState" class="chat-empty-state">
+                <div class="empty-icon"><i class="bi bi-chat-square-text"></i></div>
+                <h5>Select a student</h5>
+                <p>Choose a student from the list to start or view a conversation.</p>
+            </div>
+
+            <!-- Chat Header (hidden until student selected) -->
+            <div id="chatHeader" class="chat-header" style="display:none;">
+                <button type="button" class="chat-back-btn" id="chatBackBtn" aria-label="Back to conversations"><i class="bi bi-arrow-left"></i></button>
+                <div class="chat-header-avatar" id="chatHeaderAvatar">S</div>
+                <div class="chat-header-info">
+                    <div class="chat-header-name" id="chatHeaderName">Student Name</div>
+                    <div class="chat-header-sub" id="chatHeaderSub">Grade 7  Section Academic</div>
+                </div>
+                <div class="chat-header-actions">
+                    <span class="chat-status-badge" id="chatHeaderStatus" style="display:none;"></span>
+                </div>
+            </div>
+
+            <!-- Pending Link Banner -->
+            <div id="pendingLinkBanner" class="pending-link-banner" style="display:none;">
+                <i class="bi bi-info-circle-fill pending-link-icon"></i>
+                <div class="pending-link-text">
+                    <div class="pending-link-title">Guardian account not linked yet</div>
+                    <div class="pending-link-desc">Messages and attachments cannot be sent until the guardian completes account linking.</div>
+                </div>
+            </div>
+
+            <!-- Message History -->
+            <div id="chatHistory" class="chat-history" style="display:none;">
+                <div id="chatHistoryInner" class="chat-history-inner"></div>
+            </div>
+
+            <!-- Hidden legacy elements for JS compatibility -->
+            <div style="display:none;">
+                <div id="modalRecipient"></div>
+                <div id="modalPreview"></div>
+                <div id="modalCharCount">0 / 4096</div>
+                <div id="modalStatus"><span id="modalStatusText"></span></div>
+            </div>
+
+            <!-- Composer -->
+            <div id="chatComposer" class="chat-composer" style="display:none;">
+                <div class="composer-attachment-area">
+                    <div id="attachmentMenu" class="attachment-menu" style="display:none;">
+                        <button type="button" class="attachment-option" data-type="image"><i class="bi bi-image"></i> Photo / Image</button>
+                        <button type="button" class="attachment-option" data-type="video"><i class="bi bi-camera-video"></i> Video</button>
+                    </div>
+                    <div id="attachmentPreview" class="attachment-preview" style="display:none;">
+                        <div class="attachment-preview-thumb">
+                            <img id="attachmentImagePreview" class="attachment-thumb-img" style="display:none;" alt="Preview">
+                            <video id="attachmentVideoPreview" class="attachment-thumb-video" style="display:none;" muted></video>
+                            <i id="attachmentFileIcon" class="bi bi-file-earmark" style="display:none;"></i>
+                        </div>
+                        <div class="attachment-preview-info">
+                            <span id="attachmentName" class="attachment-name"></span>
+                            <span id="attachmentSize" class="attachment-size"></span>
+                        </div>
+                        <button type="button" class="attachment-remove-btn" id="removeAttachmentBtn" aria-label="Remove attachment"><i class="bi bi-x"></i></button>
+                    </div>
+                </div>
+                <div class="composer-row">
+                    <button type="button" class="composer-attach-btn" id="composerAttachBtn" title="Attachment" aria-label="Attachment"><i class="bi bi-plus"></i></button>
+                    <div class="composer-input-wrap">
+                        <textarea id="modalMessageContent" class="composer-input" placeholder="Type a message..." rows="1" maxlength="4096"></textarea>
+                    </div>
+                    <button type="button" class="composer-send-btn" id="modalSendBtn" disabled aria-label="Send message"><i class="bi bi-send-fill"></i></button>
+                    <button type="button" class="btn btn-outline-secondary" id="modalClearBtn" style="display:none;">Clear</button>
+                </div>
+                <input type="file" id="attachmentImageInput" accept=".jpg,.jpeg,.png,.webp,.gif,image/jpeg,image/png,image/webp,image/gif" style="display:none;">
+                <input type="file" id="attachmentVideoInput" accept=".mp4,.webm,.mov,video/mp4,video/webm,video/quicktime" style="display:none;">
+            </div>
+        </div>
+    </div>
+</div>

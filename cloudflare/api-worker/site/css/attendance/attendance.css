@@ -1,0 +1,2340 @@
+/* ============================================
+   ATTENDANCE MODULE - COMPLETE STYLES
+   SF2 Attendance Sheet & SF4 Learner Status
+   ============================================ */
+
+/* Purple status color for Half-Day (Bootstrap doesn't include purple) */
+.bg-purple { background-color: #7c3aed !important; }
+.bg-opacity-10 { --bs-bg-opacity: 0.1; }
+.text-purple { color: #7c3aed !important; }
+
+/* ============================================
+   SF2 / SF4 TABS
+   ============================================ */
+
+.sf-tabs {
+    display: flex;
+    gap: 4px;
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #e8ecf1;
+}
+
+.sf-tab {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sf-tab:hover {
+    color: #1e293b;
+    background: rgba(255,255,255,0.5);
+}
+
+.sf-tab.active {
+    background: white;
+    color: var(--school-red, #7A0F14);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    border-bottom: 2px solid var(--school-gold, #D4AF37);
+}
+
+.sf-tab i {
+    font-size: 1rem;
+}
+
+/* Tab content containers */
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   SF4 DEFAULT HIDDEN - Prevents flash on load
+   ============================================ */
+
+.sf-tab[data-tab="sf4"] {
+    display: none !important;
+}
+
+.sf-tab[data-tab="sf4"].visible {
+    display: inline-flex !important;
+}
+
+/* ============================================
+   SF4 CONTAINER
+   ============================================ */
+
+.sf4-container {
+    animation: fadeIn 0.3s ease;
+}
+
+.sf4-container .card {
+    transition: transform 0.2s;
+}
+
+.sf4-container .card:hover {
+    transform: translateY(-2px);
+}
+
+#sf4Table .badge {
+    font-size: 0.7rem;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+/* ============================================
+   SF4 TOOLBAR
+   ============================================ */
+
+.sf4-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    background: white;
+    padding: 10px 16px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 16px;
+}
+
+.sf4-toolbar .btn-toolbar {
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    background: white;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sf4-toolbar .btn-toolbar:hover {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    transform: translateY(-1px);
+}
+
+.sf4-toolbar .btn-toolbar:active {
+    transform: scale(0.97);
+}
+
+.sf4-toolbar .toolbar-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sf4-toolbar .toolbar-group label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #475569;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.sf4-toolbar .toolbar-group .filter-select {
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    background: white;
+    color: #1e293b;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.attendance-toolbar.hidden-toolbar {
+    display: none !important;
+}
+
+.sf4-toolbar.hidden-toolbar {
+    display: none !important;
+}
+
+.attendance-toolbar.hidden-toolbar {
+    display: none !important;
+}
+
+.sf4-toolbar .record-count {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    white-space: nowrap;
+}
+
+/* ============================================
+   ATTENDANCE TOOLBAR
+   ============================================ */
+
+.attendance-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    background: white;
+    padding: 12px 16px;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+    border: 1px solid #e8ecf1;
+}
+
+.toolbar-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.toolbar-group label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0;
+}
+
+.filter-select {
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    background: white;
+    font-size: 0.85rem;
+    color: #1e293b;
+    min-width: 100px;
+}
+
+.filter-select:focus {
+    border-color: var(--school-gold, #D4AF37);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.1);
+}
+
+.toolbar-actions {
+    display: flex;
+    gap: 6px;
+    margin-left: auto;
+}
+
+.btn-toolbar {
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    background: white;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    font-weight: 500;
+}
+
+.btn-toolbar:hover {
+    background: var(--school-gold, #D4AF37);
+    color: var(--school-red, #7A0F14);
+    border-color: var(--school-gold, #D4AF37);
+}
+
+.btn-toolbar:active {
+    transform: scale(0.97);
+}
+
+/* ============================================
+   SEARCH GROUP
+   ============================================ */
+
+#searchGroup {
+    display: none;
+    align-items: center;
+    gap: 6px;
+}
+
+#studentSearchInput {
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    font-size: 0.85rem;
+    background: white;
+    min-width: 180px;
+}
+
+#studentSearchInput:focus {
+    border-color: var(--school-gold, #D4AF37);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.1);
+}
+
+/* ============================================
+   SHEET HEADER
+   ============================================ */
+
+.sheet-header-official {
+    background: white;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    border: 1px solid #e8ecf1;
+    text-align: center;
+}
+
+.sheet-header-official .sheet-dept {
+    font-size: 0.6rem;
+    color: #94a3b8;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.sheet-header-official .sheet-school {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--school-red, #7A0F14);
+    letter-spacing: 0.5px;
+    margin: 3px 0;
+}
+
+.sheet-header-official .sheet-title {
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 3px 0;
+    margin-bottom: 6px;
+}
+
+.sheet-header-official .sheet-title span {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #1e293b;
+    letter-spacing: 1px;
+}
+
+.sheet-header-official .sheet-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 24px;
+}
+
+.sheet-header-official .sheet-meta-item {
+    font-size: 0.7rem;
+    color: #475569;
+}
+
+.sheet-header-official .sheet-meta-item .label {
+    color: #94a3b8;
+}
+
+.sheet-header-official .sheet-meta-item strong {
+    color: #1e293b;
+}
+
+.sheet-header-official .sheet-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 32px;
+    padding-top: 4px;
+    border-top: 1px solid #e2e8f0;
+    margin-top: 4px;
+}
+
+.sheet-header-official .sheet-footer .adviser-line {
+    color: #1e293b;
+    text-decoration: underline;
+    padding: 0 20px;
+}
+
+/* ============================================
+   TEACHER CLASS BANNER
+   ============================================ */
+
+.teacher-class-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    color: #334155;
+    font-weight: 500;
+    flex-shrink: 0;
+}
+
+.teacher-class-banner i {
+    font-size: 1rem;
+    color: #64748b;
+}
+
+/* ============================================
+   ATTENDANCE LEGEND
+   ============================================ */
+
+.legend-official {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 8px 0;
+    margin-bottom: 12px;
+}
+
+.legend-item {
+    font-size: 0.8rem;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.legend-symbol {
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+/* ============================================
+   ATTENDANCE TABLE WRAPPER
+   ============================================ */
+
+.table-wrapper-official {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e8ecf1;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+.table-scroll-official {
+    overflow-x: auto;
+    overflow-y: auto;
+    max-height: 65vh;
+    position: relative;
+    padding: 0;
+}
+
+/* ============================================
+   LOADING OVERLAY
+   ============================================ */
+
+.loading-overlay-official {
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    border-radius: 12px;
+}
+
+/* ============================================
+   ATTENDANCE TABLE
+   ============================================ */
+
+.attendance-official {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.75rem;
+    min-width: 600px;
+}
+
+.attendance-official th {
+    background: #f8fafc;
+    font-weight: 600;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+    padding: 4px 3px;
+    text-align: center;
+    font-size: 0.7rem;
+    white-space: nowrap;
+}
+
+@media screen {
+    .attendance-official {
+        border-collapse: separate;
+        border-spacing: 0;
+        border-top: 1px solid #e2e8f0;
+        border-left: 1px solid #e2e8f0;
+    }
+    .attendance-official th, .attendance-official td {
+        border: none;
+        border-bottom: 1px solid #e2e8f0;
+        border-right: 1px solid #e2e8f0;
+    }
+    .attendance-official thead {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: #f8fafc;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    .attendance-official thead th {
+        background: #f8fafc; /* ensure opaque */
+        position: sticky;
+        top: 0;
+    }
+    /* 3-row header: week groups, date headers, sub (A/P). Fixed-ish offsets keep stickiness stable. */
+    .attendance-official thead tr:nth-child(1) th { top: 0; z-index: 11; }
+    .attendance-official thead tr:nth-child(2) th { top: var(--att-head-row1-h, 22px); z-index: 11; }
+    .attendance-official thead tr:nth-child(3) th { top: var(--att-head-row2-h, 50px); z-index: 11; }
+    .attendance-official { --att-head-row1-h: 22px; --att-head-row2-h: 50px; }
+    .attendance-official thead th.week-group-header { padding: 3px 4px; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.02em; text-align: center; }
+    .attendance-official thead th.col-date-header,
+    .attendance-official thead th.col-date-sub { background: var(--week-bg, #f8fafc); }
+    .attendance-official thead th.week-sep-right,
+    .attendance-official tbody td.week-sep-right,
+    .attendance-official tfoot td.week-sep-right { border-right: 2px solid var(--week-border, #cbd5e1) !important; }
+    .attendance-official td.week-col { background: var(--week-bg, #fff); }
+    .attendance-official tbody tr:nth-child(even) td.week-col { background: color-mix(in srgb, var(--week-bg, #fcfcfd) 65%, #fcfcfd); }
+    .attendance-official tbody tr:hover td.week-col { background: color-mix(in srgb, var(--week-bg, #f1f5f9) 45%, #f1f5f9); }
+    .attendance-official tr.gender-totals-row td.week-col,
+    .attendance-official tr.monthly-totals td.week-col { background: var(--week-bg, inherit); }
+}
+
+.attendance-official td {
+    border: 1px solid #e2e8f0;
+    padding: 3px 2px;
+    text-align: center;
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+
+@media screen {
+    .attendance-official tbody tr:nth-child(even) {
+        background-color: #fcfcfd;
+    }
+    .attendance-official tbody tr:hover {
+        background-color: #f1f5f9;
+    }
+}
+
+.attendance-official .col-no {
+    width: 30px;
+    min-width: 30px;
+    font-weight: 600;
+    color: #94a3b8;
+    font-size: 0.65rem;
+}
+
+.attendance-official .col-name {
+    min-width: 140px;
+    text-align: left;
+    padding-left: 8px;
+    font-weight: 500;
+}
+
+.attendance-official .col-name.student-name {
+    cursor: pointer;
+    transition: background 0.2s;
+    position: relative;
+}
+
+.attendance-official .col-name.student-name::after {
+    content: '\F4C3';
+    font-family: 'bootstrap-icons';
+    font-size: 0.6rem;
+    color: var(--school-gold, #D4AF37);
+    margin-left: 6px;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.attendance-official .col-name.student-name:hover::after {
+    opacity: 1;
+}
+
+.attendance-official .col-id {
+    min-width: 60px;
+    font-size: 0.65rem;
+    color: #94a3b8;
+}
+
+.attendance-official .col-date {
+    min-width: 28px;
+    width: 28px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    position: relative;
+}
+
+.attendance-official .col-date.weekend {
+    background: #f1f5f9;
+    cursor: default;
+}
+
+.attendance-official .col-date:not(.weekend):hover {
+    background: rgba(201, 168, 76, 0.12);
+    border-color: var(--school-gold, #D4AF37);
+    z-index: 2;
+    transform: scale(1.05);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.attendance-official .col-total {
+    min-width: 28px;
+    width: 28px;
+    font-weight: 600;
+}
+
+.attendance-official .col-remarks {
+    min-width: 80px;
+    font-size: 0.65rem;
+    color: #94a3b8;
+}
+
+/* ✅ FIXED: Actions column styling */
+.attendance-official .col-actions {
+    min-width: 50px;
+    width: 50px;
+    text-align: center;
+    padding: 2px 4px !important;
+}
+
+/* ✅ FIXED: Actions header styling */
+.attendance-official .col-actions-header {
+    font-size: 0.7rem;
+    color: #94a3b8;
+    font-weight: 400;
+    min-width: 50px;
+    width: 50px;
+}
+
+/* Weekday/date headers: consistent alignment and sizing (Mon-Fri + exceptional makeup) */
+.attendance-official th.col-date-header,
+.attendance-official th.col-date-sub {
+    text-align: center;
+    vertical-align: middle;
+    min-width: 30px;
+    width: 30px;
+    padding: 3px 2px;
+}
+.attendance-official .date-number {
+    display: block;
+    font-weight: 700;
+    font-size: 0.72rem;
+    line-height: 1.1;
+    color: #334155;
+}
+.attendance-official .date-weekday {
+    display: block;
+    font-size: 0.52rem;
+    line-height: 1.1;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+}
+.attendance-official th.col-total-header,
+.attendance-official th.col-total-sub,
+.attendance-official th.col-remarks-header,
+.attendance-official th.col-remarks-sub {
+    text-align: center;
+    vertical-align: middle;
+}
+.attendance-official th.col-date-header.makeup,
+.attendance-official td.col-date.makeup,
+.attendance-official th.col-date-sub.makeup {
+    background: #fffbeb; /* subtle: approved exceptional makeup class */
+}
+.attendance-official th.col-date-header.makeup .date-weekday {
+    color: #92400e;
+    font-weight: 600;
+}
+
+/* Sticky identity columns for horizontal scrolling (no overlap) */
+@media screen {
+    .attendance-official th.col-no,
+    .attendance-official td.col-no {
+        position: sticky;
+        left: 0;
+        z-index: 3;
+        background: #fff;
+    }
+    .attendance-official th.col-name,
+    .attendance-official td.col-name {
+        position: sticky;
+        left: 30px; /* col-no width */
+        z-index: 3;
+        background: #fff;
+    }
+    .attendance-official th.col-id,
+    .attendance-official td.col-id {
+        position: sticky;
+        left: 170px; /* col-no + col-name min-width */
+        z-index: 3;
+        background: #fff;
+    }
+    .attendance-official thead th.col-no,
+    .attendance-official thead th.col-name,
+    .attendance-official thead th.col-id { z-index: 12; background: #f8fafc; }
+    .attendance-official tbody tr:nth-child(even) td.col-no,
+    .attendance-official tbody tr:nth-child(even) td.col-name,
+    .attendance-official tbody tr:nth-child(even) td.col-id { background: #fcfcfd; }
+    .attendance-official tbody tr:hover td.col-no,
+    .attendance-official tbody tr:hover td.col-name,
+    .attendance-official tbody tr:hover td.col-id { background: #f1f5f9; }
+    .attendance-official tr.gender-totals-row td.col-no,
+    .attendance-official tr.gender-totals-row td.col-name,
+    .attendance-official tr.gender-totals-row td.col-id,
+    .attendance-official tr.monthly-totals td.col-no,
+    .attendance-official tr.monthly-totals td.col-name,
+    .attendance-official tr.monthly-totals td.col-id { z-index: 4; }
+}
+
+/* Clear student/summary row separation */
+.attendance-official tr.gender-totals-row td {
+    border-top: 2px solid #cbd5e1;
+    border-bottom: 1px solid #e2e8f0;
+}
+.attendance-official tr.male-totals td { background: #f8fbff; }
+.attendance-official tr.female-totals td { background: #fff8fb; }
+.attendance-official tr.other-totals td { background: #f8fafc; }
+.attendance-official tr.combined-totals td {
+    background: #f1f5f9;
+    border-top: 2px solid #94a3b8;
+    border-bottom: 2px solid #94a3b8;
+}
+.attendance-official tr.monthly-totals td {
+    border-top: 2px solid #64748b;
+}
+.attendance-official .col-no { text-align: center; }
+.attendance-official .col-id { text-align: center; }
+
+.attendance-official .day-abbr {
+    font-size: 0.55rem;
+    color: #94a3b8;
+    font-weight: 400;
+}
+
+.attendance-official .status-present {
+    color: #10b981;
+    font-weight: 700;
+}
+
+.attendance-official .status-late {
+    color: #f59e0b;
+    font-weight: 700;
+}
+
+.attendance-official .status-absent {
+    color: #ef4444;
+    font-weight: 700;
+}
+
+.attendance-official .status-halfday {
+    color: #8b1a1a; /* canonical: matches sheet.js legend */
+    font-weight: 700;
+}
+
+.attendance-official .status-missing {
+    color: #f97316;
+    font-weight: 700;
+}
+
+.attendance-official .status-holiday {
+    color: #6366f1;
+    font-size: 0.6rem;
+    font-style: italic;
+}
+
+.attendance-official .status-weekend {
+    color: #cbd5e1;
+}
+
+.attendance-official .status-excused {
+    color: #8b5cf6;
+    font-weight: 700;
+}
+
+.attendance-official .status-norecord {
+    color: #94a3b8;
+}
+
+.attendance-official .total-p {
+    color: #10b981;
+}
+
+.attendance-official .total-l {
+    color: #f59e0b;
+}
+
+.attendance-official .total-a {
+    color: #ef4444;
+}
+
+.attendance-official .monthly-totals {
+    background: #f8fafc;
+    font-weight: 700;
+}
+
+.attendance-official .totals-row {
+    background: #f1f5f9;
+}
+
+.attendance-official .totals-row td {
+    font-size: 0.6rem;
+    padding: 2px;
+}
+
+.attendance-official .total-present {
+    color: #10b981;
+    font-weight: 600;
+}
+
+.attendance-official .total-late {
+    color: #f59e0b;
+    font-weight: 600;
+}
+
+.attendance-official .total-absent {
+    color: #ef4444;
+    font-weight: 600;
+}
+
+/* ============================================
+   STATUS UPDATE FLASH
+   ============================================ */
+
+@keyframes statusFlash {
+    0% { background: rgba(16, 185, 129, 0.3); }
+    100% { background: transparent; }
+}
+
+.attendance-official .col-date.flash-update {
+    animation: statusFlash 0.6s ease;
+}
+
+/* ============================================
+   TABLE FOOTER
+   ============================================ */
+
+.table-footer-official {
+    padding: 8px 16px;
+    font-size: 0.7rem;
+    color: #94a3b8;
+    border-top: 1px solid #e8ecf1;
+    background: #fafbfc;
+}
+
+/* ============================================
+   NO DATA MESSAGE
+   ============================================ */
+
+.no-data-official {
+    padding: 40px 20px;
+    text-align: center;
+    color: #94a3b8;
+}
+
+.no-data-official i {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.no-data-official p {
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* ============================================
+   SF2 SUMMARY FOOTER
+   ============================================ */
+
+.sf2-summary-container {
+    margin-top: 12px;
+    padding: 0 4px;
+    overflow-x: auto;
+}
+
+.sf2-summary-table {
+    width: 100%;
+    max-width: 600px;
+    border-collapse: collapse;
+    font-size: 0.7rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 0 auto;
+}
+
+.sf2-summary-table th,
+.sf2-summary-table td {
+    border: 1px solid #e2e8f0;
+    padding: 4px 8px;
+    text-align: left;
+}
+
+.sf2-summary-table td:first-child {
+    font-weight: 600;
+    color: #1e293b;
+    min-width: 200px;
+}
+
+.sf2-summary-table td:not(:first-child) {
+    text-align: center;
+    min-width: 40px;
+}
+
+.sf2-summary-table tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.sf2-summary-table tr:hover {
+    background: #f1f5f9;
+}
+
+.sf2-summary-table thead th {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 6px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.8rem;
+}
+
+/* ============================================
+   ACTION DROPDOWN - ✅ IMPROVED
+   ============================================ */
+
+.action-dropdown {
+    position: relative;
+    display: inline-block;
+    overflow: visible !important; /* ✅ FIXED: Prevent clipping */
+}
+
+.action-btn {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+.action-btn:hover {
+    background: #e8ecf1;
+    color: #0f172a;
+    transform: scale(1.1);
+}
+
+.action-btn:active {
+    transform: scale(0.95);
+}
+
+.action-menu {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    min-width: 160px;
+    z-index: 1000;
+    padding: 6px 0;
+    border: 1px solid #e2e8f0;
+    animation: dropdownFadeIn 0.15s ease-out;
+    transform-origin: top right;
+}
+
+@keyframes dropdownFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.action-menu a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    color: #1e293b;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: all 0.15s ease;
+    cursor: pointer;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    font-weight: 500;
+}
+
+.action-menu a:hover {
+    background: #f1f5f9;
+}
+
+.action-menu a i {
+    font-size: 0.95rem;
+    width: 20px;
+    color: #64748b;
+    flex-shrink: 0;
+}
+
+.action-menu a:hover i {
+    color: #1e293b;
+}
+
+.action-menu a.text-danger {
+    color: #ef4444;
+}
+
+.action-menu a.text-danger i {
+    color: #ef4444;
+}
+
+.action-menu a.text-danger:hover {
+    background: #fef2f2;
+}
+
+/* ============================================
+   SF4 SNAPSHOT NOTICE AND STATUS
+   ============================================ */
+
+.snapshot-notice {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    margin-top: 8px;
+}
+
+.snapshot-notice i {
+    font-size: 1rem;
+}
+
+.snapshot-notice.from-snapshot {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+}
+
+.snapshot-notice.from-live {
+    background: #fefce8;
+    border: 1px solid #fde68a;
+    color: #78350f;
+}
+
+/* SF4 Status Badge */
+.sf4-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.6rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.sf4-status-badge.draft {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.sf4-status-badge.final {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.sf4-status-badge.archived {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+/* Toolbar button states */
+.btn-toolbar.btn-snapshot-generate {
+    background: #f0fdf4;
+    border-color: #86efac;
+    color: #166534;
+}
+
+.btn-toolbar.btn-snapshot-generate:hover {
+    background: #dcfce7;
+    border-color: #4ade80;
+}
+
+.btn-toolbar.btn-snapshot-finalize {
+    background: #fef3c7;
+    border-color: #fcd34d;
+    color: #92400e;
+}
+
+.btn-toolbar.btn-snapshot-finalize:hover {
+    background: #fde68a;
+    border-color: #f59e0b;
+}
+
+.btn-toolbar.btn-snapshot-finalize:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Snapshot info tooltip */
+.snapshot-info-tip {
+    display: inline-block;
+    font-size: 0.6rem;
+    color: #94a3b8;
+    cursor: help;
+}
+
+.snapshot-info-tip i {
+    font-size: 0.75rem;
+}
+
+/* ============================================
+   TEACHER ATTENDANCE MODAL
+   ============================================ */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(2px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    box-sizing: border-box;
+    /* Same viewport-level layer as the other attendance modals */
+    z-index: 30000;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-container {
+    background: white;
+    border-radius: 16px;
+    max-width: 560px;
+    width: 95%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid #e8ecf1;
+    background: #fafbfc;
+    border-radius: 16px 16px 0 0;
+}
+
+.modal-header h4 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--school-red, #7A0F14);
+}
+
+.modal-header h4 i {
+    margin-right: 8px;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 0 8px;
+    transition: color 0.2s;
+}
+
+.modal-close:hover {
+    color: var(--school-red, #7A0F14);
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+/* Student Info Card in Modal */
+.student-info-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px;
+    background: #f8fafc;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    border: 1px solid #e2e8f0;
+}
+
+.student-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--school-red, #7A0F14);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.student-details h5 {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.student-details span {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    display: block;
+}
+
+/* Status Selector */
+.status-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.status-btn {
+    padding: 10px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    background: white;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.status-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.status-btn.present {
+    color: #10b981;
+}
+.status-btn.present:hover {
+    border-color: #10b981;
+    background: #f0fdf4;
+}
+.status-btn.present.active {
+    border-color: #10b981;
+    background: #10b981;
+    color: white;
+}
+
+.status-btn.late {
+    color: #f59e0b;
+}
+.status-btn.late:hover {
+    border-color: #f59e0b;
+    background: #fffbeb;
+}
+.status-btn.late.active {
+    border-color: #f59e0b;
+    background: #f59e0b;
+    color: white;
+}
+
+.status-btn.absent {
+    color: #ef4444;
+}
+.status-btn.absent:hover {
+    border-color: #ef4444;
+    background: #fef2f2;
+}
+.status-btn.absent.active {
+    border-color: #ef4444;
+    background: #ef4444;
+    color: white;
+}
+
+.status-btn.excused {
+    color: #8b5cf6;
+}
+.status-btn.excused:hover {
+    border-color: #8b5cf6;
+    background: #f5f3ff;
+}
+.status-btn.excused.active {
+    border-color: #8b5cf6;
+    background: #8b5cf6;
+    color: white;
+}
+
+.status-btn.half-day {
+    color: #7c3aed;
+}
+.status-btn.half-day:hover {
+    border-color: #7c3aed;
+    background: #ede9fe;
+}
+.status-btn.half-day.active {
+    border-color: #7c3aed;
+    background: #7c3aed;
+    color: white;
+}
+
+/* Quick popover half-day action */
+.quick-action.half-day .quick-icon {
+    color: #7c3aed;
+}
+.quick-action.half-day:hover {
+    background: #ede9fe;
+    color: #5b21b6;
+}
+
+.form-group {
+    margin-bottom: 10px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    transition: border-color 0.2s;
+    background: white;
+    color: #1e293b;
+    box-sizing: border-box;
+}
+
+.form-control:focus {
+    border-color: var(--school-gold, #D4AF37);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.1);
+}
+
+.form-control::placeholder {
+    color: #94a3b8;
+}
+
+.time-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.remarks-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+/* Modal Actions */
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.btn-secondary {
+    padding: 8px 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: white;
+    color: #475569;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+    background: #f1f5f9;
+}
+
+.btn-primary {
+    padding: 8px 24px;
+    border: none;
+    border-radius: 8px;
+    background: var(--school-red, #7A0F14);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-primary:hover {
+    background: #6b1414;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(139, 26, 26, 0.3);
+}
+
+.btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ============================================
+   QUICK ATTENDANCE POPOVER
+   ============================================ */
+
+.quick-popover {
+    position: fixed;
+    z-index: 10000;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 12px 48px rgba(0,0,0,0.18), 0 4px 16px rgba(0,0,0,0.06);
+    min-width: 200px;
+    max-width: 280px;
+    padding: 6px;
+    animation: quickPopoverIn 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+    border: 1px solid rgba(226, 232, 240, 0.6);
+    backdrop-filter: blur(2px);
+    transform-origin: top left;
+}
+
+@keyframes quickPopoverIn {
+    from {
+        opacity: 0;
+        transform: scale(0.92) translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes quickPopoverOut {
+    from {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.92) translateY(-4px);
+    }
+}
+
+.quick-popover-inner {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.quick-popover-header {
+    padding: 10px 12px 8px 12px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.quick-popover-student {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #0f172a;
+    line-height: 1.2;
+}
+
+.quick-popover-date {
+    display: block;
+    font-size: 0.65rem;
+    color: #94a3b8;
+    margin-top: 1px;
+    font-weight: 500;
+}
+
+.quick-popover-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 6px 8px 8px 8px;
+}
+
+.quick-action {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #475569;
+    width: 100%;
+}
+
+.quick-action:hover {
+    background: #f1f5f9;
+    transform: scale(1.02);
+}
+
+.quick-action:active {
+    transform: scale(0.96);
+}
+
+.quick-action .quick-icon {
+    font-size: 0.9rem;
+    font-weight: 700;
+    width: 20px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.quick-action .quick-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.quick-action.present .quick-icon {
+    color: #10b981;
+}
+.quick-action.present:hover {
+    background: #ecfdf5;
+    color: #065f46;
+}
+
+.quick-action.late .quick-icon {
+    color: #f59e0b;
+}
+.quick-action.late:hover {
+    background: #fffbeb;
+    color: #92400e;
+}
+
+.quick-action.absent .quick-icon {
+    color: #ef4444;
+}
+.quick-action.absent:hover {
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+.quick-action.excused .quick-icon {
+    color: #8b5cf6;
+}
+.quick-action.excused:hover {
+    background: #f5f3ff;
+    color: #5b21b6;
+}
+
+/* Excused Reason Popover */
+.quick-excused-reason {
+    padding: 10px 12px 12px 12px;
+    border-top: 1px solid #f1f5f9;
+    animation: quickPopoverIn 0.15s ease;
+}
+
+.quick-reason-input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: #0f172a;
+    background: #f8fafc;
+    transition: all 0.2s;
+    box-sizing: border-box;
+}
+
+.quick-reason-input:focus {
+    border-color: #8b5cf6;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+    background: white;
+}
+
+.quick-reason-input::placeholder {
+    color: #94a3b8;
+}
+
+.quick-reason-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+    justify-content: flex-end;
+}
+
+.quick-reason-cancel {
+    padding: 5px 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    background: white;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.quick-reason-cancel:hover {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.quick-reason-save {
+    padding: 5px 16px;
+    border: none;
+    border-radius: 6px;
+    background: #8b5cf6;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.quick-reason-save:hover {
+    background: #7c3aed;
+    transform: scale(1.02);
+}
+
+.quick-reason-save:active {
+    transform: scale(0.96);
+}
+
+/* Quick save feedback */
+@keyframes quickSavePulse {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.3); }
+    70% { transform: scale(0.9); }
+    100% { transform: scale(1); }
+}
+
+.quick-save-feedback {
+    animation: quickSavePulse 0.4s ease;
+}
+
+/* Quick feedback toast */
+.quick-feedback-toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #10b981;
+    color: white;
+    padding: 8px 24px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
+    z-index: 10001;
+    animation: quickPopoverIn 0.25s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    pointer-events: none;
+}
+
+/* ============================================
+   MODAL TOAST
+   ============================================ */
+
+.modal-toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #10b981;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 10000;
+    animation: slideUp 0.3s ease;
+}
+
+/* ============================================
+   MOBILE RESPONSIVE
+   ============================================ */
+
+/* Laptop/tablet: keep matrix readable with horizontal scroll */
+@media (max-width: 1024px) {
+    .table-scroll-official { max-height: 60vh; }
+    .attendance-official { font-size: 0.72rem; }
+    .attendance-official .col-name { min-width: 130px; }
+    .attendance-official .col-date { min-width: 26px; width: 26px; }
+    @media screen {
+        .attendance-official th.col-id, .attendance-official td.col-id { left: 160px; }
+    }
+}
+
+@media (max-width: 768px) {
+    .sf-tabs {
+        flex-direction: column;
+        gap: 2px;
+        border-radius: 8px;
+    }
+    
+    .sf-tab {
+        padding: 8px 16px;
+        justify-content: center;
+        border-radius: 6px;
+        font-size: 0.8rem;
+    }
+    
+    .sf-tab.active {
+        box-shadow: none;
+        border-left: 3px solid var(--school-red, #7A0F14);
+    }
+    
+    .attendance-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+    
+    .toolbar-group {
+        flex-wrap: wrap;
+    }
+    
+    .toolbar-actions {
+        margin-left: 0;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+    }
+    
+    #searchGroup {
+        margin-left: 0 !important;
+        justify-content: flex-end;
+    }
+    
+    #studentSearchInput {
+        min-width: 120px;
+        font-size: 0.75rem;
+    }
+    
+    .attendance-official {
+        font-size: 0.65rem;
+        min-width: 500px;
+    }
+    
+    .attendance-official .col-no { min-width: 26px; width: 26px; }
+    .attendance-official .col-name {
+        min-width: 110px;
+    }
+    @media screen {
+        .attendance-official th.col-name, .attendance-official td.col-name { left: 26px; }
+        .attendance-official th.col-id, .attendance-official td.col-id { left: 136px; }
+    }
+    
+    .attendance-official .col-date {
+        min-width: 22px;
+        width: 22px;
+    }
+    
+    .attendance-official .col-total {
+        min-width: 22px;
+        width: 22px;
+    }
+    
+    .attendance-official .col-actions {
+        min-width: 40px;
+        width: 40px;
+    }
+    
+    .action-menu {
+        min-width: 140px;
+        right: -8px;
+    }
+    
+    .action-menu a {
+        font-size: 0.8rem;
+        padding: 6px 12px;
+    }
+    
+    .modal-container {
+        width: 98%;
+        margin: 10px;
+    }
+    
+    .status-selector {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .time-fields {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Legacy compact popover sizing — must NOT apply to the viewport-level
+       .quick-edit-modal overlay (it would re-introduce the left-pinned
+       max-width over-constraint on small screens). */
+    .quick-popover:not(.quick-edit-modal) {
+        min-width: 160px;
+        max-width: 220px;
+        padding: 4px;
+        border-radius: 12px;
+    }
+    
+    .quick-popover-header {
+        padding: 6px 10px 4px 10px;
+    }
+    
+    .quick-popover-student {
+        font-size: 0.75rem;
+    }
+    
+    .quick-popover-date {
+        font-size: 0.6rem;
+    }
+    
+    .quick-popover-actions {
+        gap: 2px;
+        padding: 4px 6px 6px 6px;
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .quick-action {
+        padding: 6px 8px;
+        font-size: 0.7rem;
+        gap: 4px;
+        border-radius: 6px;
+    }
+    
+    .quick-action .quick-icon {
+        font-size: 0.75rem;
+        width: 16px;
+    }
+    
+    .quick-action .quick-label {
+        font-size: 0.65rem;
+    }
+    
+    .quick-excused-reason {
+        padding: 6px 8px 8px 8px;
+    }
+    
+    .quick-reason-input {
+        font-size: 0.7rem;
+        padding: 6px 10px;
+    }
+    
+    .quick-reason-actions {
+        gap: 4px;
+    }
+    
+    .quick-reason-cancel,
+    .quick-reason-save {
+        font-size: 0.65rem;
+        padding: 4px 10px;
+    }
+    
+    .sf4-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+    
+    .sf4-toolbar .toolbar-group {
+        flex-wrap: wrap;
+    }
+    
+    .sf4-toolbar .toolbar-group:last-child {
+        margin-left: 0 !important;
+    }
+    
+    .sf2-summary-table {
+        font-size: 0.6rem;
+        max-width: 100%;
+    }
+    
+    .sf2-summary-table td:first-child {
+        min-width: 120px;
+    }
+}
+
+@media (max-width: 480px) {
+    .sf-tab {
+        font-size: 0.7rem;
+        padding: 6px 12px;
+    }
+    
+    .sf-tab i {
+        font-size: 0.8rem;
+    }
+    
+    .attendance-official {
+        font-size: 0.55rem;
+        min-width: 400px;
+    }
+    
+    .attendance-official .col-no { min-width: 24px; width: 24px; font-size: 0.55rem; }
+    .attendance-official .col-name {
+        min-width: 70px;
+        padding-left: 4px;
+    }
+    .attendance-official .col-id { min-width: 48px; font-size: 0.52rem; }
+    @media screen {
+        .attendance-official th.col-name, .attendance-official td.col-name { left: 24px; }
+        .attendance-official th.col-id, .attendance-official td.col-id { left: 94px; }
+    }
+    
+    .attendance-official .col-date {
+        min-width: 18px;
+        width: 18px;
+        padding: 2px 1px;
+    }
+    
+    .attendance-official .col-total {
+        min-width: 18px;
+        width: 18px;
+    }
+    
+    .attendance-official th {
+        font-size: 0.55rem;
+        padding: 2px 1px;
+    }
+    
+    .attendance-official td {
+        font-size: 0.55rem;
+        padding: 2px 1px;
+    }
+    
+    .attendance-official .col-actions {
+        min-width: 30px;
+        width: 30px;
+        padding: 2px 2px !important;
+    }
+    
+    .action-btn {
+        font-size: 0.9rem;
+        padding: 2px 4px;
+    }
+    
+    .action-menu {
+        min-width: 120px;
+        right: -12px;
+    }
+    
+    .action-menu a {
+        font-size: 0.7rem;
+        padding: 4px 10px;
+    }
+    
+    .sheet-header-official {
+        padding: 10px 12px;
+    }
+    
+    .modal-body {
+        padding: 12px;
+    }
+    
+    .status-selector {
+        grid-template-columns: 1fr 1fr;
+        gap: 4px;
+    }
+    
+    .status-btn {
+        padding: 8px 10px;
+        font-size: 0.75rem;
+    }
+    
+    .student-info-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+    }
+    
+    .sf4-toolbar .btn-toolbar {
+        font-size: 0.75rem;
+        padding: 4px 8px;
+    }
+    
+    .sf2-summary-table {
+        font-size: 0.5rem;
+    }
+    
+    .sf2-summary-table td {
+        padding: 3px 4px;
+    }
+    
+    .sf2-summary-table td:first-child {
+        min-width: 80px;
+        font-size: 0.5rem;
+    }
+}
+
+
+
+/* ============================================
+   ATTENDANCE MODALS — compact, centered, formal
+   Single layer per workflow. z-index above sidebar.
+   ============================================ */
+
+/* --- shared viewport-level layer --------------------------------------
+   Both attendance overlays live in <div id="attendance-modal-root">
+   directly under <body> (adopted out of #page-content by JS), so their
+   position can NEVER be affected by the sidebar, the SF2 table wrapper,
+   table/page scroll, or any ancestor positioning/stacking context.
+   Offsets use longhand top/right/bottom/left (not the `inset` shorthand)
+   so older tablet browsers resolve them correctly, and every property
+   leaked from the legacy .quick-popover popover rule is explicitly
+   reset — a max-width/left+right over-constraint here was what pinned
+   the old modal to the left edge of the screen. */
+.quick-popover.quick-edit-modal,
+.modal-overlay.da-modal-overlay {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 16px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 23, 42, 0.45);
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    animation: none;
+    transform: none;
+    transform-origin: center center;
+    z-index: 30000;
+}
+
+/* --- INDIVIDUAL EDIT (small) --- */
+.quick-popover.quick-edit-modal .quick-popover-inner {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.22);
+    width: min(420px, calc(100vw - 32px));
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    padding: 12px 14px;
+}
+.quick-edit-modal .quick-popover-header {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    margin-bottom: 2px;
+}
+.quick-edit-modal .quick-popover-student {
+    font-weight: 700; color: #0f172a; font-size: 0.9rem; line-height: 1.25;
+}
+.quick-popover-close {
+    background: transparent; border: none; font-size: 1.15rem; line-height: 1;
+    color: #94a3b8; cursor: pointer; padding: 0 4px;
+}
+.quick-popover-close:hover { color: #7A0F14; }
+.quick-popover-meta {
+    display: flex; justify-content: space-between; gap: 8px;
+    font-size: 0.72rem; color: #64748b; margin-bottom: 6px;
+}
+.quick-popover-current {
+    font-size: 0.74rem; color: #334155;
+    border-left: 3px solid #b91c1c;
+    background: #f8fafc; padding: 5px 8px; margin-bottom: 10px;
+}
+.quick-edit-modal .quick-popover-actions {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+}
+.quick-edit-modal .quick-action {
+    display: flex; align-items: center; gap: 6px;
+    border: 1px solid #e2e8f0; border-radius: 7px;
+    background: #fff; padding: 7px 9px; cursor: pointer;
+    font-size: 0.76rem; color: #334155; min-height: 38px;
+}
+.quick-edit-modal .quick-action:hover { border-color: #7A0F14; background: #fdf2f2; }
+.quick-edit-modal .quick-action.active {
+    border-color: #7A0F14; background: #fdf2f2;
+    box-shadow: inset 3px 0 0 #b91c1c;
+    font-weight: 600; color: #7A0F14;
+}
+.quick-icon { font-weight: 700; width: 16px; text-align: center; }
+.quick-edit-modal .quick-reason-input {
+    width: 100%; border: 1px solid #e2e8f0; border-radius: 6px;
+    padding: 6px 8px; font-size: 0.76rem; margin-top: 6px;
+}
+.quick-popover-footer {
+    display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px;
+}
+
+/* --- BULK / DATE HEADER (compact) --- */
+.modal-overlay.da-modal-overlay { }
+.da-modal {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.22);
+    width: min(320px, calc(100vw - 32px));
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    padding: 14px 16px;
+}
+.da-date { font-weight: 700; color: #0f172a; font-size: 0.92rem; }
+.da-meta { font-size: 0.72rem; color: #64748b; margin-top: 2px; }
+#daStudents { color: #64748b; }
+.da-note {
+    font-size: 0.72rem; color: #92400e;
+    background: #fffbeb; border: 1px solid #fde68a;
+    border-radius: 6px; padding: 5px 8px; margin-top: 8px;
+}
+.da-actions { display: block; margin-top: 12px; }
+.da-b {
+    display: block; width: 100%;
+    text-align: left; padding: 8px 12px; min-height: 40px;
+    border-radius: 7px; font-size: 0.78rem; margin-bottom: 6px;
+}
+.da-btn-present  { background: #7A0F14; border: 1px solid #7A0F14; color: #fff; font-weight: 600; }
+.da-btn-present:hover { background: #701414; }
+.da-btn-late     { background: #fff; border: 1px solid #f59e0b; color: #b45309; }
+.da-btn-late:hover { background: #fffbeb; }
+.da-btn-halfday  { background: #fff; border: 1px solid #cbd5e1; color: #475569; }
+.da-btn-halfday:hover { background: #f1f5f9; }
+.da-btn-excused  { background: #fff; border: 1px solid #cbd5e1; color: #475569; }
+.da-btn-excused:hover { background: #f1f5f9; }
+.da-btn-absent   { background: #fff; border: 1px solid #ef4444; color: #dc2626; font-weight: 600; }
+.da-btn-absent:hover { background: #fef2f2; }
+.da-cancel {
+    display: block; width: 100%; text-align: center;
+    background: transparent; border: none; color: #64748b;
+    padding: 6px 0 0; font-size: 0.75rem; cursor: pointer;
+}
+.da-cancel:hover { color: #7A0F14; }
+
+@media (max-width: 480px) {
+    .quick-popover.quick-edit-modal .quick-popover-inner,
+    .da-modal { width: calc(100vw - 24px); }
+}/* Attendance cells: subtle edit affordance for teachers */
+td.col-date.cell-editable { transition: background-color 0.12s ease, box-shadow 0.12s ease; }
+td.col-date.cell-editable:hover {
+    background-color: #fdf2f2;
+    box-shadow: inset 0 0 0 1px #e2a9a9;
+    cursor: pointer;
+}
+td.col-date.cell-editable:active {
+    background-color: #fbeaea;
+    box-shadow: inset 0 0 0 2px #7A0F14;
+}
+
+.da-confirm {
+    font-size: 0.76rem; color: #334155;
+    background: #f8fafc; border: 1px solid #e2e8f0;
+    border-radius: 7px; padding: 8px 10px; margin-top: 10px;
+}
+.da-confirm strong { color: #0f172a; }
+
+/* Student highlight from Risk Management navigation.
+   Maroon/golden AttendSync theme. Highlight is applied to the whole row
+   including sticky name/id/no cells so it is never covered by cell backgrounds. */
+.attendance-official tbody tr.sf2-student-highlight,
+.attendance-official tbody tr.sf2-student-highlight > td,
+.attendance-official tbody tr.sf2-student-highlight > td.col-no,
+.attendance-official tbody tr.sf2-student-highlight > td.col-name,
+.attendance-official tbody tr.sf2-student-highlight > td.col-id {
+    background-color: #fef3c7 !important;
+    animation: sf2HighlightFade 5s ease-out forwards !important;
+}
+.attendance-official tbody tr.sf2-student-highlight {
+    box-shadow: inset 4px 0 0 0 #7A0F14 !important;
+}
+@keyframes sf2HighlightFade {
+    0%   { background-color: #fde68a !important; }
+    25%  { background-color: #fef3c7 !important; }
+    75%  { background-color: #fef3c7 !important; }
+    100% { background-color: transparent !important; }
+}
+
+/* ============================================
+   SF2 PRINT-ONLY ELEMENTS
+   Hidden on screen, visible only in print
+   ============================================ */
+.sf2-print-header,
+.sf2-print-footer {
+    display: none !important;
+}
+
+@media print {
+    .sf2-print-header,
+    .sf2-print-footer {
+        display: block !important;
+    }
+}
+
+/* ============================================
+   ATTENDANCE/CONSOLIDATED — INSTITUTIONAL REFINEMENTS V2
+   ============================================ */
+
+/* Consolidated Spinner — maroon instead of Bootstrap blue */
+#sf2Content .spinner-border.text-primary,
+.sf4-content .spinner-border.text-primary,
+.consolidated-container .spinner-border.text-primary {
+    color: var(--school-red, #7A0F14) !important;
+}
+
+/* Consolidated Primary Buttons — maroon */
+.sf2-controls .btn-primary,
+.sf4-toolbar .btn-primary,
+#sf2Content .btn-primary {
+    background: linear-gradient(135deg, #6f161b 0%, #8b1a1a 100%) !important;
+    border: 1px solid rgba(111, 22, 27, 0.45) !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+}
+
+.sf2-controls .btn-primary:hover,
+.sf4-toolbar .btn-primary:hover,
+#sf2Content .btn-primary:hover {
+    background: linear-gradient(135deg, #551014 0%, #6f161b 100%) !important;
+}
+
+/* Consolidated Outline Buttons — institutional */
+#sf2Content .btn-outline-primary,
+.sf4-toolbar .btn-outline-primary {
+    border-color: var(--school-red, #7A0F14) !important;
+    color: var(--school-red, #7A0F14) !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+}
+
+#sf2Content .btn-outline-primary:hover,
+.sf4-toolbar .btn-outline-primary:hover {
+    background: var(--school-red, #7A0F14) !important;
+    color: #ffffff !important;
+}
+
+/* Consolidated Secondary Buttons */
+#sf2Content .btn-outline-secondary,
+.sf4-toolbar .btn-outline-secondary {
+    border-color: #e2e8f0 !important;
+    color: #475569 !important;
+    background: #ffffff !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+}
+
+#sf2Content .btn-outline-secondary:hover,
+.sf4-toolbar .btn-outline-secondary:hover {
+    background: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+}
+
+/* Consolidated Table Wrapper — institutional */
+.table-wrapper-official {
+    border: 1px solid rgba(120, 83, 58, 0.12) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 16px 36px -24px rgba(65, 28, 28, 0.18), 0 2px 6px -1px rgba(15, 23, 42, 0.03) !important;
+    overflow: hidden !important;
+}
+
+/* Consolidated Filter Select Focus — gold ring */
+.filter-select:focus {
+    border-color: #c1a84c !important;
+    box-shadow: 0 0 0 3px rgba(193, 168, 76, 0.22) !important;
+}
+
+/* Modal Custom Buttons — institutional */
+.modal-overlay .btn-primary,
+.modal-container .btn-primary {
+    background: linear-gradient(135deg, #6f161b 0%, #8b1a1a 100%) !important;
+    border: 1px solid rgba(111, 22, 27, 0.45) !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+}
+
+.modal-overlay .btn-primary:hover,
+.modal-container .btn-primary:hover {
+    background: linear-gradient(135deg, #551014 0%, #6f161b 100%) !important;
+}
+
+/* Modal Form Controls — gold focus */
+.modal-container .form-control:focus,
+.modal-container .form-select:focus {
+    border-color: #c1a84c !important;
+    box-shadow: 0 0 0 3px rgba(193, 168, 76, 0.22) !important;
+    outline: none !important;
+}
+
+/* Consolidated Pagination — maroon active */
+#sf2Content .pagination .page-item.active .page-link,
+.sf4-content .pagination .page-item.active .page-link {
+    background-color: var(--school-red, #7A0F14) !important;
+    border-color: var(--school-red, #7A0F14) !important;
+    color: #ffffff !important;
+}
+
+/* No Data Official — elevated empty state */
+.no-data-official {
+    padding: 2.5rem 1.5rem !important;
+    text-align: center !important;
+    color: #64748b !important;
+}
+
+.no-data-official i {
+    color: #cbd5e1 !important;
+    font-size: 2rem !important;
+    margin-bottom: 0.75rem !important;
+}

@@ -1,0 +1,1 @@
+﻿SELECT s.id, s.student_id, s.grade, s.section FROM students s WHERE s.status='Active' AND datetime(s.created_at) <= '2026-10-20 00:00:00' AND NOT EXISTS (SELECT 1 FROM attendance a WHERE a.student_id=s.id AND a.attendance_date='2026-10-20' AND a.session='morning') LIMIT 5000;

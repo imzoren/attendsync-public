@@ -1,0 +1,736 @@
+/* ============================================================
+   ATTENDSYNC — GLOBAL MODAL / ALERT DESIGN SYSTEM
+   Brand: maroon + gold frame, semantic state accents.
+   Used by js/core/modal.js (ModalUI) and legacy Bootstrap modals.
+   ============================================================ */
+
+:root {
+    --as-maroon: #6f161b;
+    --as-maroon-dark: #551014;
+    --as-gold: #c1a84c;
+    --as-ink: #0f172a;
+    --as-body: #475569;
+    --as-muted: #64748b;
+    --as-line: #e5eaf1;
+    --as-line-strong: #d5dde8;
+    --as-surface: #ffffff;
+    --as-canvas: #f8fafc;
+
+    --as-success: #0f9d6e;
+    --as-success-soft: #e9f8f1;
+    --as-success-line: rgba(15, 157, 110, 0.22);
+    --as-danger: #dc2626;
+    --as-danger-soft: #fef2f2;
+    --as-danger-line: rgba(220, 38, 38, 0.22);
+    --as-warning: #b7791f;
+    --as-warning-soft: #fff8e6;
+    --as-warning-line: rgba(183, 121, 31, 0.26);
+    --as-info: #2563eb;
+    --as-info-soft: #eff6ff;
+    --as-info-line: rgba(37, 99, 235, 0.22);
+    --as-pending: #4f46e5;
+    --as-pending-soft: #eef2ff;
+    --as-pending-line: rgba(79, 70, 229, 0.22);
+}
+
+/* ------------------------------------------------------------
+   1. Modal layer + surface
+   ------------------------------------------------------------ */
+.as-modal-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 10850;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    font-family: var(--font-primary, 'Inter', system-ui, -apple-system, sans-serif);
+}
+
+.as-modal-layer__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    transition: opacity 0.18s ease;
+}
+
+.as-modal-layer.is-open .as-modal-layer__backdrop {
+    opacity: 1;
+}
+
+.as-modal {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 520px;
+    max-height: calc(100vh - 48px);
+    max-height: calc(100dvh - 48px);
+    background: var(--as-surface);
+    border: 1px solid rgba(120, 83, 58, 0.14);
+    border-radius: 18px;
+    box-shadow:
+        0 32px 80px -24px rgba(15, 23, 42, 0.48),
+        0 12px 28px -16px rgba(15, 23, 42, 0.24);
+    overflow: hidden;
+    outline: none;
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+    transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.as-modal-layer.is-open .as-modal {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Brand hairline at the top of every modal */
+.as-modal::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--as-maroon) 0%, var(--as-maroon) 58%, var(--as-gold) 100%);
+    z-index: 2;
+}
+
+.as-modal--sm { max-width: 420px; }
+.as-modal--lg { max-width: 720px; }
+.as-modal--xl { max-width: 920px; }
+
+/* Semantic accent tokens per dialog type */
+.as-modal[data-type="success"] {
+    --as-accent: var(--as-success);
+    --as-accent-soft: var(--as-success-soft);
+    --as-accent-line: var(--as-success-line);
+}
+.as-modal[data-type="error"] {
+    --as-accent: var(--as-danger);
+    --as-accent-soft: var(--as-danger-soft);
+    --as-accent-line: var(--as-danger-line);
+}
+.as-modal[data-type="warning"] {
+    --as-accent: var(--as-warning);
+    --as-accent-soft: var(--as-warning-soft);
+    --as-accent-line: var(--as-warning-line);
+}
+.as-modal[data-type="info"] {
+    --as-accent: var(--as-info);
+    --as-accent-soft: var(--as-info-soft);
+    --as-accent-line: var(--as-info-line);
+}
+.as-modal[data-type="pending"] {
+    --as-accent: var(--as-pending);
+    --as-accent-soft: var(--as-pending-soft);
+    --as-accent-line: var(--as-pending-line);
+}
+.as-modal[data-type="danger"] {
+    --as-accent: var(--as-danger);
+    --as-accent-soft: var(--as-danger-soft);
+    --as-accent-line: var(--as-danger-line);
+}
+
+/* ------------------------------------------------------------
+   2. Header
+   ------------------------------------------------------------ */
+.as-modal__header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 26px 24px 0;
+}
+
+.as-modal__icon {
+    flex: 0 0 auto;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 1.3rem;
+    color: var(--as-accent, var(--as-maroon));
+    background: var(--as-accent-soft, #f6f8fb);
+    border: 1px solid var(--as-accent-line, var(--as-line));
+}
+
+.as-modal__heading {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-top: 1px;
+}
+
+.as-modal__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 4px;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--as-accent, var(--as-maroon));
+}
+
+.as-modal__title {
+    margin: 0;
+    font-size: 1.12rem;
+    font-weight: 700;
+    line-height: 1.32;
+    letter-spacing: -0.01em;
+    color: var(--as-ink);
+    word-break: break-word;
+}
+
+.as-modal__subtitle {
+    margin: 4px 0 0;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--as-muted);
+}
+
+.as-modal__close {
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.as-modal__close:hover,
+.as-modal__close:focus-visible {
+    background: #f1f5f9;
+    border-color: var(--as-line);
+    color: var(--as-ink);
+    outline: none;
+}
+
+/* ------------------------------------------------------------
+   3. Body
+   ------------------------------------------------------------ */
+.as-modal__body {
+    padding: 14px 24px 6px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    font-size: 0.885rem;
+    line-height: 1.58;
+    color: var(--as-body);
+}
+
+.as-modal__body::-webkit-scrollbar { width: 8px; }
+.as-modal__body::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 999px;
+}
+
+.as-modal__message {
+    margin: 0;
+    color: var(--as-body);
+}
+
+.as-modal__message + .as-modal__message {
+    margin-top: 8px;
+}
+
+.as-modal__note {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--as-canvas);
+    border: 1px solid var(--as-line);
+    border-left: 3px solid var(--as-accent, var(--as-maroon));
+    font-size: 0.8rem;
+    color: var(--as-muted);
+}
+
+/* Detail rows: label + value */
+.as-modal__details {
+    margin: 14px 0 2px;
+    border: 1px solid var(--as-line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--as-canvas);
+}
+
+.as-modal__row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 9px 14px;
+    font-size: 0.82rem;
+}
+
+.as-modal__row + .as-modal__row {
+    border-top: 1px solid var(--as-line);
+}
+
+.as-modal__label {
+    flex: 0 1 auto;
+    color: var(--as-muted);
+    font-weight: 500;
+}
+
+.as-modal__value {
+    flex: 0 1 auto;
+    text-align: right;
+    color: var(--as-ink);
+    font-weight: 600;
+    word-break: break-word;
+}
+
+.as-modal__value.is-success { color: #047857; }
+.as-modal__value.is-danger { color: #b91c1c; }
+.as-modal__value.is-warning { color: #92400e; }
+.as-modal__value.is-info { color: #1d4ed8; }
+.as-modal__value.is-muted { color: var(--as-muted); font-weight: 500; }
+
+.as-modal__value code {
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: #eef2f7;
+    color: var(--as-maroon);
+    font-size: 0.78rem;
+}
+
+/* Inline status pill */
+.as-modal__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--as-accent, var(--as-maroon));
+    background: var(--as-accent-soft, #f6f8fb);
+    border: 1px solid var(--as-accent-line, var(--as-line));
+}
+
+/* Custom content blocks */
+.as-modal__content {
+    margin-top: 12px;
+}
+
+.as-modal__content:first-child { margin-top: 0; }
+
+.as-modal__content .table {
+    margin-bottom: 0;
+    font-size: 0.78rem;
+}
+
+.as-modal__content .table thead th {
+    position: sticky;
+    top: 0;
+    background: #f6f8fb;
+    z-index: 1;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--as-muted);
+    border-bottom: 1px solid var(--as-line);
+}
+
+.as-modal__content .form-control,
+.as-modal__content .form-select {
+    border-radius: 9px;
+    border-color: var(--as-line-strong);
+    font-size: 0.86rem;
+}
+
+.as-modal__content .form-control:focus,
+.as-modal__content .form-select:focus {
+    border-color: var(--as-gold);
+    box-shadow: 0 0 0 3px rgba(193, 168, 76, 0.22);
+}
+
+/* Scrollable list inside a modal */
+.as-modal__scroll {
+    max-height: 260px;
+    overflow-y: auto;
+    border: 1px solid var(--as-line);
+    border-radius: 10px;
+    background: #fff;
+}
+
+/* ------------------------------------------------------------
+   4. Footer + buttons
+   ------------------------------------------------------------ */
+.as-modal__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 16px 24px 22px;
+}
+
+.as-modal__footer--split {
+    justify-content: space-between;
+}
+
+.as-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 9px 18px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    white-space: nowrap;
+}
+
+.as-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(193, 168, 76, 0.35);
+}
+
+.as-btn:disabled {
+    opacity: 0.62;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.as-btn--primary {
+    background: linear-gradient(135deg, #6f161b 0%, #8b1a1a 100%);
+    border-color: rgba(111, 22, 27, 0.5);
+    color: #fff;
+    box-shadow: 0 6px 16px -6px rgba(111, 22, 27, 0.5);
+}
+.as-btn--primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, #551014 0%, #6f161b 100%);
+    transform: translateY(-1px);
+}
+
+.as-btn--success {
+    background: linear-gradient(135deg, #0f9d6e 0%, #0b8a60 100%);
+    border-color: rgba(15, 157, 110, 0.5);
+    color: #fff;
+    box-shadow: 0 6px 16px -6px rgba(15, 157, 110, 0.5);
+}
+.as-btn--success:hover:not(:disabled) {
+    background: linear-gradient(135deg, #0b8a60 0%, #087552 100%);
+    transform: translateY(-1px);
+}
+
+.as-btn--danger {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    border-color: rgba(220, 38, 38, 0.5);
+    color: #fff;
+    box-shadow: 0 6px 16px -6px rgba(220, 38, 38, 0.5);
+}
+.as-btn--danger:hover:not(:disabled) {
+    background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+    transform: translateY(-1px);
+}
+
+.as-btn--warning {
+    background: linear-gradient(135deg, #b7791f 0%, #975f14 100%);
+    border-color: rgba(183, 121, 31, 0.5);
+    color: #fff;
+    box-shadow: 0 6px 16px -6px rgba(183, 121, 31, 0.5);
+}
+.as-btn--warning:hover:not(:disabled) {
+    background: linear-gradient(135deg, #975f14 0%, #7c4d0f 100%);
+    transform: translateY(-1px);
+}
+
+.as-btn--secondary {
+    background: #fff;
+    border-color: var(--as-line-strong);
+    color: #334155;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+.as-btn--secondary:hover:not(:disabled) {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    color: var(--as-ink);
+}
+
+.as-btn--ghost {
+    background: transparent;
+    border-color: transparent;
+    color: var(--as-muted);
+}
+.as-btn--ghost:hover:not(:disabled) {
+    background: #f1f5f9;
+    color: var(--as-ink);
+}
+
+/* ------------------------------------------------------------
+   5. Responsive + reduced motion
+   ------------------------------------------------------------ */
+@media (max-width: 575.98px) {
+    .as-modal-layer {
+        padding: 12px;
+    }
+    .as-modal {
+        max-width: none;
+        max-height: calc(100dvh - 24px);
+        border-radius: 16px;
+    }
+    .as-modal__header {
+        padding: 22px 18px 0;
+        gap: 12px;
+    }
+    .as-modal__icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        font-size: 1.15rem;
+    }
+    .as-modal__title {
+        font-size: 1.03rem;
+    }
+    .as-modal__body {
+        padding: 12px 18px 4px;
+        font-size: 0.85rem;
+    }
+    .as-modal__footer {
+        padding: 14px 18px 18px;
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+    .as-modal__footer .as-btn {
+        width: 100%;
+    }
+    .as-modal__row {
+        font-size: 0.79rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .as-modal-layer__backdrop,
+    .as-modal,
+    .as-btn {
+        transition: none !important;
+        animation: none !important;
+    }
+    .as-modal {
+        transform: none;
+    }
+}
+
+body.as-modal-open {
+    overflow: hidden !important;
+}
+
+/* ------------------------------------------------------------
+   6. Legacy Bootstrap modal alignment
+   (existing modals keep working; they inherit the same language)
+   ------------------------------------------------------------ */
+.modal-content {
+    border-radius: 18px !important;
+    border: 1px solid rgba(120, 83, 58, 0.16) !important;
+    box-shadow: 0 32px 80px -24px rgba(15, 23, 42, 0.48), 0 12px 28px -16px rgba(15, 23, 42, 0.22) !important;
+    overflow: hidden !important;
+}
+
+.modal-header {
+    background: linear-gradient(135deg, #6f161b 0%, #881e24 62%, #b3923f 140%) !important;
+    color: #fff !important;
+    padding: 16px 22px !important;
+    border-bottom: none !important;
+    align-items: center;
+}
+
+.modal-header .modal-title {
+    font-weight: 700 !important;
+    font-size: 1.02rem !important;
+    color: #fff !important;
+    letter-spacing: -0.01em;
+}
+
+.modal-header .btn-close {
+    filter: brightness(0) invert(1) !important;
+    opacity: 0.85 !important;
+}
+
+.modal-header .btn-close:hover {
+    opacity: 1 !important;
+}
+
+/* Semantic header overrides for migrated legacy modals */
+.modal-header.as-header--success { background: linear-gradient(135deg, #0f9d6e 0%, #0b8a60 100%) !important; }
+.modal-header.as-header--danger { background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important; }
+.modal-header.as-header--warning { background: linear-gradient(135deg, #b7791f 0%, #975f14 100%) !important; }
+.modal-header.as-header--info { background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important; }
+.modal-header.as-header--pending { background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%) !important; }
+
+.modal-footer {
+    background: #fbfaf8 !important;
+    border-top: 1px solid var(--as-line) !important;
+    padding: 14px 22px !important;
+    gap: 8px;
+}
+
+.modal-body {
+    color: var(--as-body);
+}
+
+/* Bootstrap modal buttons inherit the institutional system */
+.modal-footer .btn {
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.83rem;
+    padding: 8px 16px;
+}
+
+/* ------------------------------------------------------------
+   7. Global toast refresh (semantic, modern, single stack)
+   ------------------------------------------------------------ */
+body .toast-notification {
+    position: fixed !important;
+    top: 18px !important;
+    right: 18px !important;
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 11px !important;
+    min-width: 300px !important;
+    max-width: 420px !important;
+    padding: 13px 14px !important;
+    border-radius: 13px !important;
+    background: #ffffff !important;
+    color: var(--as-ink) !important;
+    border: 1px solid var(--as-line) !important;
+    border-left: 4px solid var(--as-accent, var(--as-info)) !important;
+    box-shadow: 0 18px 42px -18px rgba(15, 23, 42, 0.35), 0 4px 12px -6px rgba(15, 23, 42, 0.12) !important;
+    z-index: 10900 !important;
+    font-family: var(--font-primary, 'Inter', system-ui, sans-serif) !important;
+    font-size: 0.84rem !important;
+    line-height: 1.45 !important;
+    font-weight: 500 !important;
+    overflow: hidden !important;
+    animation: asToastIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+body .toast-notification::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 100%;
+    background: var(--as-accent, var(--as-info));
+    opacity: 0.35;
+    transform-origin: left center;
+    animation: asToastProgress var(--toast-duration, 3500ms) linear forwards;
+}
+
+body .toast-notification.toast-success { --as-accent: var(--as-success); --as-accent-soft: var(--as-success-soft); }
+body .toast-notification.toast-danger,
+body .toast-notification.toast-error { --as-accent: var(--as-danger); --as-accent-soft: var(--as-danger-soft); }
+body .toast-notification.toast-warning { --as-accent: var(--as-warning); --as-accent-soft: var(--as-warning-soft); }
+body .toast-notification.toast-info { --as-accent: var(--as-info); --as-accent-soft: var(--as-info-soft); }
+body .toast-notification.toast-pending { --as-accent: var(--as-pending); --as-accent-soft: var(--as-pending-soft); }
+
+body .toast-notification .toast-icon {
+    flex: 0 0 auto !important;
+    width: 30px !important;
+    height: 30px !important;
+    display: grid !important;
+    place-items: center !important;
+    border-radius: 9px !important;
+    background: var(--as-accent-soft, #eef2f7) !important;
+    color: var(--as-accent, var(--as-info)) !important;
+    font-size: 0.95rem !important;
+    line-height: 1 !important;
+}
+
+body .toast-notification .toast-content {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-top: 1px;
+}
+
+body .toast-notification .toast-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--as-accent, var(--as-info));
+}
+
+body .toast-notification .toast-message {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    color: #334155 !important;
+    word-break: break-word !important;
+    font-weight: 500 !important;
+}
+
+body .toast-notification .toast-close {
+    flex: 0 0 auto !important;
+    width: 26px !important;
+    height: 26px !important;
+    display: grid !important;
+    place-items: center !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 7px !important;
+    color: #94a3b8 !important;
+    font-size: 1rem !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    opacity: 1 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transition: background 0.15s ease, color 0.15s ease !important;
+}
+
+body .toast-notification .toast-close:hover,
+body .toast-notification .toast-close:focus-visible {
+    background: #f1f5f9 !important;
+    color: var(--as-ink) !important;
+    outline: none !important;
+}
+
+@keyframes asToastIn {
+    from { opacity: 0; transform: translateX(22px) scale(0.98); }
+    to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes asToastProgress {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+}
+
+@media (max-width: 576px) {
+    body .toast-notification {
+        top: 12px !important;
+        right: 12px !important;
+        left: 12px !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body .toast-notification,
+    body .toast-notification::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

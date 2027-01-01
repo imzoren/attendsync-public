@@ -1,0 +1,306 @@
+/* ============================================
+ * GLOBAL HEADER SEARCH STYLES
+ * Institutional design system - Maroon & Gold accents
+ * ============================================ */
+
+.topbar .search-wrap {
+    position: relative;
+    background: rgba(248, 250, 252, 0.9);
+    border-radius: 14px;
+    padding: 0 0.95rem;
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border-light, #e2e8f0);
+    transition: all 0.2s ease;
+    height: 48px;
+    width: min(520px, 42vw);
+}
+
+.topbar .search-wrap:focus-within {
+    border-color: var(--school-red, #8b1a1a);
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(139, 26, 26, 0.1);
+}
+
+.topbar .search-wrap input {
+    border: none;
+    background: transparent;
+    outline: none;
+    padding: 0 0.5rem;
+    width: 100%;
+    font-size: 0.9rem;
+    color: var(--text-dark, #1e293b);
+}
+
+/* Global Search Dropdown Menu */
+.global-search-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    width: 100%;
+    min-width: 360px;
+    max-height: min(440px, calc(var(--app-visual-height, 100dvh) - 32px));
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.09);
+    border-radius: 14px;
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.14), 0 4px 12px rgba(15, 23, 42, 0.06);
+    overflow-y: auto;
+    z-index: 1060;
+    padding: 6px 0;
+    overscroll-behavior: contain;
+    animation: searchDropdownFade 0.18s ease;
+}
+
+@keyframes searchDropdownFade {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Dropdown Header */
+.global-search-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #64748b;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.global-search-count-badge {
+    background: rgba(139, 26, 26, 0.08);
+    color: #8b1a1a;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+/* Results List */
+.global-search-results-list {
+    padding: 4px 0;
+}
+
+/* Result Item */
+.global-search-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 14px;
+    margin: 2px 6px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.15s ease;
+    border-left: 3px solid transparent;
+}
+
+.global-search-item:hover,
+.global-search-item.active {
+    background-color: #f8fafc;
+    border-left-color: #8b1a1a;
+}
+
+.global-search-item.active {
+    background-color: rgba(139, 26, 26, 0.04);
+}
+
+/* Avatar in dropdown */
+.global-search-avatar-wrap {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+}
+
+.global-search-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid rgba(139, 26, 26, 0.15);
+    background: #f1f5f9;
+    display: block;
+}
+
+.global-search-avatar-placeholder {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8b1a1a 0%, #6b1414 100%);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 0.5px;
+    border: 1.5px solid rgba(212, 175, 55, 0.4);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* Content in dropdown */
+.global-search-item-info {
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.global-search-item-name {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.global-search-item:hover .global-search-item-name,
+.global-search-item.active .global-search-item-name {
+    color: #8b1a1a;
+}
+
+.global-search-item-meta {
+    font-size: 0.75rem;
+    color: #64748b;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.global-search-item-meta .student-id-tag {
+    color: #8b1a1a;
+    font-weight: 600;
+    background: rgba(139, 26, 26, 0.06);
+    padding: 1px 5px;
+    border-radius: 4px;
+}
+
+.global-search-item-guardian {
+    font-size: 0.7rem;
+    color: #64748b;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.global-search-item-guardian i {
+    font-size: 0.68rem;
+    margin-right: 3px;
+    color: #d4af37;
+}
+
+.global-search-arrow {
+    color: #cbd5e1;
+    font-size: 0.8rem;
+    transition: transform 0.15s ease, color 0.15s ease;
+    flex-shrink: 0;
+}
+
+.global-search-item:hover .global-search-arrow,
+.global-search-item.active .global-search-arrow {
+    color: #8b1a1a;
+    transform: translateX(2px);
+}
+
+/* Loading state */
+.global-search-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 20px 16px;
+    color: #64748b;
+    font-size: 0.85rem;
+}
+
+.global-search-loading .spinner-border {
+    color: #8b1a1a;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-width: 2px;
+}
+
+/* Empty state */
+.global-search-empty {
+    text-align: center;
+    padding: 24px 16px;
+}
+
+.global-search-empty .empty-icon {
+    font-size: 1.5rem;
+    color: #94a3b8;
+    margin-bottom: 6px;
+}
+
+.global-search-empty .empty-title {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.global-search-empty .empty-desc {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    margin-top: 2px;
+}
+
+/* Table Row Highlight */
+@keyframes studentRowFocusPulse {
+    0% {
+        background-color: rgba(139, 26, 26, 0.22) !important;
+        box-shadow: inset 4px 0 0 #8b1a1a, 0 0 16px rgba(139, 26, 26, 0.2);
+    }
+    50% {
+        background-color: rgba(212, 175, 55, 0.28) !important;
+        box-shadow: inset 4px 0 0 #d4af37, 0 0 20px rgba(212, 175, 55, 0.35);
+    }
+    100% {
+        background-color: rgba(139, 26, 26, 0.22) !important;
+        box-shadow: inset 4px 0 0 #8b1a1a, 0 0 16px rgba(139, 26, 26, 0.2);
+    }
+}
+
+tr.highlight-student-row {
+    animation: studentRowFocusPulse 1.1s ease-in-out infinite alternate !important;
+    position: relative;
+    z-index: 10;
+    outline: 2px solid rgba(212, 175, 55, 0.7);
+    outline-offset: -2px;
+}
+
+tr.highlight-student-row > td {
+    background-color: transparent !important;
+    color: #0f172a !important;
+    font-weight: 600;
+}
+
+/* Responsive adjustment */
+@media (max-width: 991px) {
+    .topbar .search-wrap {
+        display: flex !important;
+        width: 100%;
+        max-width: 100%;
+        order: 3;
+        margin-top: 8px;
+    }
+    .global-search-dropdown {
+        position: absolute;
+        width: 100%;
+        min-width: 100%;
+    }
+}
